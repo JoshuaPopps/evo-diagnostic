@@ -59,7 +59,12 @@ test are what decide.
   tables. Real published numbers or "don't have it" — never invented.
   Also carries the Knucklehead tire pressures from the 1940–47 Service
   Manual p. 3 (no Knucklehead torque values exist in that manual, so
-  none appear).
+  none appear). v26 adds the folded-in torque tools: 14 supplemental
+  torque values verified against FSM #99482-98, a torque converter
+  with wrench guidance, a job list with six templates (JSON
+  export/import), a model filter, starring, per-row warnings
+  (conflicts and book misprints flagged), a shop-specs card, and a
+  "Not in the book" list of values the library does not have.
 - **Shop tab** — 33 garage reference cards: spark-plug reader (9
   conditions with look/cause/action), wire gauge and breaker sizes,
   gear-ratio calculator, tap & drill chart, bolt identifier, oil
@@ -239,8 +244,9 @@ price, or labor value. The rules it follows:
 | `handoff.js` | Handoffs to the Carb Journal and Bike Maintenance Log |
 | `tire.js` | Tire date-code and size reading |
 | `pg-parts-core.js` | Shared parts-core (part numbers, fitment) |
+| `torque-tools.js` | Torque-tab tools (converter, job list, supplemental rows, specs, gaps) — folded in from the staged Torque & Spec Lookup, Dec 2026 |
 | `data/nhtsa-evo-bundle.json` | Bundled NHTSA recalls / TSBs / complaints |
-| `test.js` | 2297 tests — `node test.js` |
+| `test.js` | 2408 tests — `node test.js` |
 | `styles.css` | 1990 Treatment styling (gloss black, chrome, purple), big touch targets |
 | `sw.js` / `sw-update.js` | Service worker + tap-to-update |
 | `manifest.json` | Install metadata (name, icons, colors) |

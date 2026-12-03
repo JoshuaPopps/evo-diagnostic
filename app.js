@@ -705,39 +705,298 @@
      + ordered slug list) — never a bare fastener name, so the Sportster
      and Softail values for the same fastener stay separate. The Clymer
      chapter is local (not in the core v1) and renders after the module
-     chapters, same heading + row shape. No core, no torque tables. */
+     chapters, same heading + row shape. No core, no torque tables.
+     v26 (torque-tools.js, folded in from the staged Torque & Spec
+     Lookup): supplemental rows, per-row notes, model filter, starring,
+     the job list, the converter, shop specs and the gaps list. The 71
+     core rows are NOT duplicated anywhere here — they still come from
+     the core, and the job list resolves rows through the same index. */
+  const TorqueTools = (typeof ED_TorqueTools !== "undefined") ? ED_TorqueTools : null;
+  const LS_TQ_JOB = "evo-diagnostic-torque-job-v1";
+  const LS_TQ_FAVS = "evo-diagnostic-torque-favs-v1";
+  function tqLoadJSON(key, fallback) { try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch (e) { return fallback; } }
+  function tqSaveJSON(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* storage full/blocked: state just won't persist */ } }
+  let tqJob = tqLoadJSON(LS_TQ_JOB, { version: 1, items: [] });
+  if (!tqJob || !Array.isArray(tqJob.items)) tqJob = { version: 1, items: [] };
+  let tqFavs = tqLoadJSON(LS_TQ_FAVS, []);
+  if (!Array.isArray(tqFavs)) tqFavs = [];
+  const tqState = { query: "", model: "ALL", starredOnly: false };
   function torqueRowsFor(t) {
     if (!PartsCore) return [];
     return t.slugs.map((s) => PartsCore.getTorque(t.id, s)).filter(Boolean);
   }
-  function renderTorqueRows(filter) {
-    const q = (filter || "").toLowerCase();
+  /* Flat row list for search / job list: every core row (table id +
+     title + ref attached) plus the supplemental rows, each carrying
+     its note. Clymer rows are local specs, not torque rows — they
+     stay out of the job list and out of the count. */
+  function torqueAllRows() {
+    if (!PartsCore) return [];
+    const rows = [];
+    const pushTable = (id, title, ref, list) => list.forEach((r) => rows.push({
+      tableId: id, tableTitle: title, ref, fastener: r.fastener, slug: r.slug,
+      value: r.value, models: r.models || null,
+      note: TorqueTools ? TorqueTools.noteFor(id, r.slug) : null
+    }));
+    pushTable(D.torque.sec2.id, "Specifications", "FSM §2, pp. 2-1–2-3", torqueRowsFor(D.torque.sec2));
+    D.torque.chapters.forEach((c) => pushTable(c.id, c.title, c.ref, torqueRowsFor(c)));
+    if (TorqueTools) TorqueTools.extraTables().forEach((t) => pushTable(t.id, t.title, t.ref, t.rows.map((r) => ({ fastener: r.fastener, slug: r.slug, value: r.value, models: r.models || null }))));
+    return rows;
+  }
+  function torqueRowHtml(r) {
+    const key = r.tableId + ":" + r.slug;
+    const starred = tqFavs.indexOf(key) >= 0;
+    const note = r.note ? "<p class='ed-tq-note'>" + r.note + "</p>" : "";
+    return "<div class='ed-cause'><b>" + r.fastener + "</b>" +
+      "<button type='button' class='ed-star tq-star' data-table='" + r.tableId + "' data-slug='" + r.slug + "' title='Star this fastener' aria-label='Star " + r.fastener + "'>" + (starred ? "★" : "☆") + "</button>" +
+      "<br>" + r.value + note +
+      "<p class='ed-note'>" + r.tableTitle + " — " + r.ref + (r.tableId === "fsm-99482-98-supplemental" ? " · verified Dec 2026" : "") + "</p>" +
+      "<div class='ed-tq-actions'><button type='button' class='ed-btn tq-add' data-table='" + r.tableId + "' data-slug='" + r.slug + "'>+ Job list</button></div></div>";
+  }
+  function renderTorqueRows() {
+    const q = tqState.query, model = tqState.model, starredOnly = tqState.starredOnly;
     if (!PartsCore) {
       $("torque-table").innerHTML = "<p class='ed-note'>Torque tables are not available — the shared parts core did not load. Capacities, pressures and dimensions below are unaffected.</p>";
       $("torque-chapters").innerHTML = "";
+      $("torque-count").textContent = "";
       return;
     }
-    const rows = torqueRowsFor(D.torque.sec2).filter((r) => !q || r.fastener.toLowerCase().includes(q));
-    $("torque-table").innerHTML = rows.length
-      ? rows.map((r) => "<div class='ed-cause'><b>" + r.fastener + "</b><br>" + r.value + "</div>").join("")
+    const all = torqueAllRows();
+    const found = TorqueTools ? TorqueTools.searchRows(all, q, model) : all.filter((r) => !q || r.fastener.toLowerCase().includes(q.toLowerCase()));
+    const shown = starredOnly ? found.filter((r) => tqFavs.indexOf(r.tableId + ":" + r.slug) >= 0) : found;
+    $("torque-count").textContent = shown.length + " of " + all.length + " torque values" +
+      (model !== "ALL" ? " for " + model : "") + (q ? " matching \"" + q + "\"" : "") + ".";
+    const byTable = {};
+    shown.forEach((r) => { (byTable[r.tableId] = byTable[r.tableId] || []).push(r); });
+    const sortFavs = (list) => list.slice().sort((a, b) =>
+      (tqFavs.indexOf(b.tableId + ":" + b.slug) >= 0 ? 1 : 0) - (tqFavs.indexOf(a.tableId + ":" + a.slug) >= 0 ? 1 : 0));
+    const sec2 = byTable[D.torque.sec2.id] || [];
+    $("torque-table").innerHTML = sec2.length
+      ? sortFavs(sec2).map(torqueRowHtml).join("")
       : "<p class='ed-note'>No fastener matches that search.</p>";
     const chapters = D.torque.chapters.map((c) => {
-      const cr = torqueRowsFor(c).filter((r) => !q || r.fastener.toLowerCase().includes(q));
+      const cr = byTable[c.id] || [];
       return cr.length
-        ? "<h4>" + c.title + " <span class='ed-note'>(" + c.ref + ")</span></h4>" +
-          cr.map((r) => "<div class='ed-cause'><b>" + r.fastener + "</b><br>" + r.value + "</div>").join("")
+        ? "<h4>" + c.title + " <span class='ed-note'>(" + c.ref + ")</span></h4>" + sortFavs(cr).map(torqueRowHtml).join("")
         : "";
     }).join("");
-    const cy = D.torque.clymer;
-    const cyr = cy.rows.filter((r) => !q || r.fastener.toLowerCase().includes(q));
-    const clymerHtml = cyr.length
-      ? "<h4>" + cy.title + " <span class='ed-note'>(" + cy.ref + ")</span></h4>" +
-        cyr.map((r) => "<div class='ed-cause'><b>" + r.fastener + "</b><br>" + r.value + "</div>").join("")
-      : "";
-    $("torque-chapters").innerHTML = (chapters + clymerHtml) || (q ? "<p class='ed-note'>No chapter fastener matches that search.</p>" : "");
+    /* Supplemental table (torque-tools.js) renders after the module
+       chapters, same heading + row shape. */
+    let extraHtml = "";
+    if (TorqueTools) {
+      const extra = byTable["fsm-99482-98-supplemental"] || [];
+      const t = TorqueTools.extraTables()[0];
+      if (extra.length) extraHtml = "<h4>" + t.title + " <span class='ed-note'>(" + t.ref + ")</span></h4>" + sortFavs(extra).map(torqueRowHtml).join("");
+    }
+    /* Clymer chapter: local rows, no star / job-list buttons (they are
+       specs and clearances, not torque values). Hidden when a Softail
+       model is picked — the chapter is Sportster-only. */
+    let clymerHtml = "";
+    if (model === "ALL") {
+      const cy = D.torque.clymer;
+      const cyr = cy.rows.filter((r) => !q || r.fastener.toLowerCase().includes(q.toLowerCase()));
+      clymerHtml = cyr.length
+        ? "<h4>" + cy.title + " <span class='ed-note'>(" + cy.ref + ")</span></h4>" +
+          cyr.map((r) => "<div class='ed-cause'><b>" + r.fastener + "</b><br>" + r.value + "</div>").join("")
+        : "";
+    }
+    $("torque-chapters").innerHTML = (chapters + extraHtml + clymerHtml) || (q ? "<p class='ed-note'>No chapter fastener matches that search.</p>" : "");
+    document.querySelectorAll(".tq-star").forEach((btn) => btn.addEventListener("click", () => {
+      const key = btn.getAttribute("data-table") + ":" + btn.getAttribute("data-slug");
+      const i = tqFavs.indexOf(key);
+      if (i >= 0) tqFavs.splice(i, 1); else tqFavs.push(key);
+      tqSaveJSON(LS_TQ_FAVS, tqFavs);
+      renderTorqueRows();
+    }));
+    document.querySelectorAll(".tq-add").forEach((btn) => btn.addEventListener("click", () => {
+      if (!TorqueTools) return;
+      tqJob.items = TorqueTools.jobAdd(tqJob.items, { tableId: btn.getAttribute("data-table"), slug: btn.getAttribute("data-slug") });
+      tqSaveJSON(LS_TQ_JOB, tqJob);
+      renderTorqueJob();
+      btn.textContent = "Added ✓";
+      btn.disabled = true;
+      setTimeout(() => { btn.textContent = "+ Job list"; btn.disabled = false; }, 1200);
+    }));
   }
-  renderTorqueRows("");
-  $("torque-search").addEventListener("input", (e) => renderTorqueRows(e.target.value));
+  renderTorqueRows();
+  $("torque-search").addEventListener("input", (e) => { tqState.query = e.target.value; renderTorqueRows(); });
+  $("torque-model").addEventListener("change", (e) => { tqState.model = e.target.value; renderTorqueRows(); });
+  $("torque-starred-only").addEventListener("change", (e) => { tqState.starredOnly = e.target.checked; renderTorqueRows(); });
+
+  /* ---------- torque job list (v26) ---------- */
+  function renderTorqueJob() {
+    const box = $("torque-job-list");
+    if (!TorqueTools) {
+      box.innerHTML = "<p class='ed-note'>Job list is not available — the torque tools module did not load.</p>";
+      $("torque-job-count").textContent = "";
+      return;
+    }
+    const s = TorqueTools.jobSummary(tqJob.items);
+    $("torque-job-count").textContent = s.total
+      ? s.done + " of " + s.total + " torqued — " + s.remaining + " to go."
+      : "Nothing on the list yet. Add fasteners from the tables above, or start from a template.";
+    const rows = torqueAllRows();
+    const seqs = D.torque.sequences.map((id) => PartsCore.getTorqueSequence(id)).filter(Boolean);
+    box.innerHTML = tqJob.items.map((item, i) => {
+      const resolved = TorqueTools.resolveJobItem(rows, seqs, item);
+      if (!resolved) return "<div class='ed-cause'><p class='ed-note'>Unknown item (data changed?) — " + (item.seq ? "sequence " + item.seq : item.tableId + ":" + item.slug) + "</p><div class='ed-tq-actions'><button type='button' class='ed-btn ghost tq-job-remove' data-index='" + i + "'>Remove</button></div></div>";
+      let title, value, ref;
+      if (resolved.kind === "seq") {
+        title = "Sequence: " + resolved.seq.title;
+        value = resolved.seq.passes.map((p) => p.value).join(" → ");
+        ref = resolved.seq.ref;
+      } else {
+        title = resolved.row.fastener;
+        value = resolved.row.value;
+        ref = resolved.row.tableTitle + " — " + resolved.row.ref;
+      }
+      return "<div class='ed-cause" + (item.done ? " ed-job-done" : "") + "'><label class='ed-job-check'><input type='checkbox' class='tq-job-toggle' data-index='" + i + "'" + (item.done ? " checked" : "") + "><span><b>" + title + "</b><br>" + value + "<br><span class='ed-note'>" + ref + "</span></span></label>" +
+        "<div class='ed-tq-actions'>" + (resolved.kind === "seq" ? "<button type='button' class='ed-btn ghost tq-job-goto-seq'>Open sequence</button>" : "") +
+        "<button type='button' class='ed-btn ghost tq-job-remove' data-index='" + i + "'>Remove</button></div></div>";
+    }).join("");
+    box.querySelectorAll(".tq-job-toggle").forEach((cb) => cb.addEventListener("change", () => {
+      tqJob.items = TorqueTools.jobToggle(tqJob.items, Number(cb.getAttribute("data-index")));
+      tqSaveJSON(LS_TQ_JOB, tqJob);
+      renderTorqueJob();
+    }));
+    box.querySelectorAll(".tq-job-remove").forEach((btn) => btn.addEventListener("click", () => {
+      tqJob.items = TorqueTools.jobRemove(tqJob.items, Number(btn.getAttribute("data-index")));
+      tqSaveJSON(LS_TQ_JOB, tqJob);
+      renderTorqueJob();
+    }));
+    box.querySelectorAll(".tq-job-goto-seq").forEach((btn) => btn.addEventListener("click", () => {
+      $("torque-sequences").scrollIntoView();
+    }));
+  }
+  function renderTorqueTemplates() {
+    const box = $("torque-job-templates");
+    if (!TorqueTools) { box.innerHTML = ""; return; }
+    box.innerHTML = "<p class='ed-note'>Start from a template — a whole job's worth of fasteners in one tap. Templates add to the list; they never replace what is already on it.</p>" +
+      TorqueTools.jobTemplates().map((t) =>
+        "<button type='button' class='ed-btn ghost tq-job-template' data-template='" + t.id + "'>" + t.name + " (" + t.items.length + ")</button>").join("");
+    box.querySelectorAll(".tq-job-template").forEach((btn) => btn.addEventListener("click", () => {
+      const t = TorqueTools.jobTemplates().filter((x) => x.id === btn.getAttribute("data-template"))[0];
+      if (!t) return;
+      t.items.forEach((item) => {
+        if (item.indexOf("seq:") === 0) tqJob.items = TorqueTools.jobAdd(tqJob.items, { seq: item.slice(4) });
+        else { const parts = item.split(":"); tqJob.items = TorqueTools.jobAdd(tqJob.items, { tableId: parts[0], slug: parts[1] }); }
+      });
+      tqSaveJSON(LS_TQ_JOB, tqJob);
+      renderTorqueJob();
+      $("torque-job-msg").textContent = "Added the " + t.name + " template (" + t.items.length + " items).";
+    }));
+  }
+  function tqDownloadJSON(filename, data) {
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+  $("torque-job-export").addEventListener("click", () => tqDownloadJSON("evo-torque-job-list.json", tqJob));
+  $("torque-job-copy").addEventListener("click", () => {
+    const text = JSON.stringify(tqJob, null, 2);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => { $("torque-job-msg").textContent = "Copied."; }, () => { $("torque-job-msg").textContent = "Copy failed — select the text and copy it by hand."; });
+    } else {
+      $("torque-job-msg").textContent = "Clipboard is not available in this browser.";
+    }
+  });
+  function tqImportJobText(text) {
+    try {
+      const data = JSON.parse(text);
+      if (!data || !Array.isArray(data.items)) throw new Error("not a job list");
+      const clean = data.items.filter((it) => it && ((it.seq && typeof it.seq === "string") || (it.tableId && it.slug)))
+        .map((it) => ({ tableId: it.tableId || null, slug: it.slug || null, seq: it.seq || null, done: !!it.done }));
+      tqJob = { version: 1, items: clean };
+      tqSaveJSON(LS_TQ_JOB, tqJob);
+      renderTorqueJob();
+      $("torque-job-msg").textContent = "Imported " + clean.length + " items.";
+    } catch (e) {
+      $("torque-job-msg").textContent = "Import failed: that is not a torque job list JSON file.";
+    }
+  }
+  $("torque-job-import-file").addEventListener("change", (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const rd = new FileReader();
+    rd.onload = () => { tqImportJobText(String(rd.result)); };
+    rd.readAsText(file);
+    e.target.value = "";
+  });
+  $("torque-job-import-text-btn").addEventListener("click", () => tqImportJobText($("torque-job-import-text").value));
+  $("torque-job-clear").addEventListener("click", () => {
+    if (!tqJob.items.length) return;
+    if (!window.confirm("Clear the whole job list?")) return;
+    tqJob = { version: 1, items: [] };
+    tqSaveJSON(LS_TQ_JOB, tqJob);
+    renderTorqueJob();
+    $("torque-job-msg").textContent = "Job list cleared.";
+  });
+  renderTorqueTemplates();
+  renderTorqueJob();
+
+  /* ---------- torque converter (v26) ---------- */
+  const TQ_COMMON = [
+    { label: "60 ft-lb — rear axle nut", value: 60, unit: "ft-lb" },
+    { label: "18 ft-lb — spark plug", value: 18, unit: "ft-lb" },
+    { label: "100 in-lb — brake bleeder", value: 100, unit: "in-lb" },
+    { label: "150 ft-lb — compensator nut", value: 150, unit: "ft-lb" },
+    { label: "120 in-lb — primary cover", value: 120, unit: "in-lb" },
+    { label: "10 ft-lb — crankcase pass 1", value: 10, unit: "ft-lb" }
+  ];
+  function runTorqueConverter() {
+    const raw = $("tc-value").value.trim();
+    const value = Number(raw);
+    const unit = $("tc-unit").value;
+    const out = $("tc-out");
+    if (!TorqueTools) { out.innerHTML = "<p class='ed-note'>Converter is not available — the torque tools module did not load.</p>"; return; }
+    if (raw === "" || !isFinite(value) || value < 0) {
+      out.innerHTML = "<p class='ed-note'>Type a torque value first (a number, zero or more).</p>";
+      return;
+    }
+    const all = TorqueTools.convertAll(value, unit);
+    const ftLb = TorqueTools.convertTorque(value, unit, "ft-lb");
+    const advice = TorqueTools.wrenchAdvice(ftLb);
+    out.innerHTML = "<div class='ed-cause'><b>" + value + " " + TorqueTools.UNIT_LABELS[unit] + " is</b><br>" +
+      TorqueTools.UNITS.map((u) => TorqueTools.UNIT_LABELS[u] + ": <b>" + all[u] + "</b>").join(" · ") +
+      "<br><b>Wrench:</b> " + advice.wrench + " — " + advice.note + "</div>";
+  }
+  $("tc-run").addEventListener("click", runTorqueConverter);
+  $("tc-value").addEventListener("keydown", (e) => { if (e.key === "Enter") runTorqueConverter(); });
+  $("tc-common").innerHTML = TQ_COMMON.map((c, i) =>
+    "<button type='button' class='ed-btn ghost' data-common='" + i + "'>" + c.label + "</button>").join("");
+  $("tc-common").querySelectorAll("[data-common]").forEach((btn) => btn.addEventListener("click", () => {
+    const c = TQ_COMMON[Number(btn.getAttribute("data-common"))];
+    $("tc-value").value = c.value;
+    $("tc-unit").value = c.unit;
+    runTorqueConverter();
+  }));
+
+  /* ---------- torque shop specs + gaps (v26) ---------- */
+  function renderTorqueSpecs() {
+    if (!TorqueTools) {
+      $("torque-specs").innerHTML = "<p class='ed-note'>Shop specs are not available — the torque tools module did not load.</p>";
+      return;
+    }
+    const s = TorqueTools.specs();
+    $("torque-specs").innerHTML = "<p class='ed-note'>" + s.source + "</p>" +
+      s.groups.map((g) =>
+        "<h4>" + g.title + "</h4>" +
+        g.rows.map((r) => "<div class='ed-cause'><b>" + r.item + "</b><br>" + r.value + "</div>").join("")).join("");
+  }
+  function renderTorqueGaps() {
+    if (!TorqueTools) {
+      $("torque-gaps").innerHTML = "<p class='ed-note'>Not in the book is not available — the torque tools module did not load.</p>";
+      return;
+    }
+    $("torque-gaps").innerHTML = TorqueTools.gaps().map((g) =>
+      "<div class='ed-cause'><b>" + g.item + "</b><br>" + g.reason + "</div>").join("") +
+      "<p class='ed-note'>Found a published value for one of these? Check it against the manual, then it belongs in the data — the tool only ships numbers it can cite.</p>";
+  }
+  renderTorqueSpecs();
+  renderTorqueGaps();
   $("torque-capacities").innerHTML = "<p>" + D.torque.capacities.all + "</p><p>" + D.torque.capacities.flstc + "</p><p>" + D.torque.capacities.fxstc + "</p><p>" + D.torque.capacities.sportster + "</p>";
   /* ---------- torque sequences (FSM #99482-98 §3, verified from rendered pages) ---------- */
   const SEQ_SVG_HEAD = "<svg viewBox='0 0 300 230' width='100%' role='img' aria-label='Cylinder head bolt numbering, front and rear heads'><text x='150' y='12' text-anchor='middle' fill='#c8c8c8' font-size='12' letter-spacing='2'>FRONT CYLINDER</text><rect x='10' y='18' width='280' height='80' rx='6' fill='#111111' stroke='#c8c8c8' stroke-width='2'/><g font-size='15' font-weight='bold' text-anchor='middle'><circle cx='50' cy='45' r='14' fill='#1a1a1a' stroke='#9d6bff' stroke-width='2'/><text x='50' y='50' fill='#ffffff'>1</text><circle cx='250' cy='45' r='14' fill='#1a1a1a' stroke='#9d6bff' stroke-width='2'/><text x='250' y='50' fill='#ffffff'>3</text><circle cx='50' cy='80' r='14' fill='#1a1a1a' stroke='#9d6bff' stroke-width='2'/><text x='50' y='85' fill='#ffffff'>2</text><circle cx='250' cy='80' r='14' fill='#1a1a1a' stroke='#9d6bff' stroke-width='2'/><text x='250' y='85' fill='#ffffff'>4</text></g><text x='150' y='122' text-anchor='middle' fill='#c8c8c8' font-size='12' letter-spacing='2'>REAR CYLINDER — MIRRORED</text><rect x='10' y='128' width='280' height='80' rx='6' fill='#111111' stroke='#c8c8c8' stroke-width='2'/><g font-size='15' font-weight='bold' text-anchor='middle'><circle cx='50' cy='155' r='14' fill='#1a1a1a' stroke='#9d6bff' stroke-width='2'/><text x='50' y='160' fill='#ffffff'>2</text><circle cx='250' cy='155' r='14' fill='#1a1a1a' stroke='#9d6bff' stroke-width='2'/><text x='250' y='160' fill='#ffffff'>4</text><circle cx='50' cy='190' r='14' fill='#1a1a1a' stroke='#9d6bff' stroke-width='2'/><text x='50' y='195' fill='#ffffff'>1</text><circle cx='250' cy='190' r='14' fill='#1a1a1a' stroke='#9d6bff' stroke-width='2'/><text x='250' y='195' fill='#ffffff'>3</text></g><text x='150' y='226' text-anchor='middle' fill='#c8c8c8' font-size='11'>Simplified schematic — numbering per FSM Fig. 3-16</text></svg>";
@@ -751,8 +1010,18 @@
     (s.prep ? "<p>Before you start:</p><ul>" + s.prep.map((p) => "<li>" + p + "</li>").join("") + "</ul>" : "") +
     "<ol>" + s.passes.map((p) => "<li><b>" + p.value + "</b> — order " + p.order + (p.note ? " (" + p.note + ")" : "") + "</li>").join("") + "</ol>" +
     (s.repeat ? "<p>" + s.repeat + "</p>" : "") +
-    (s.note ? "<p class='ed-note'>" + s.note + "</p>" : "") + "</div>").join("")
+    (s.note ? "<p class='ed-note'>" + s.note + "</p>" : "") +
+    "<div class='ed-tq-actions'><button type='button' class='ed-btn tq-seq-add' data-seq='" + s.id + "'>+ Job list</button></div></div>").join("")
     : "<p class='ed-note'>Torque sequences are not available — the shared parts core did not load.</p>";
+  document.querySelectorAll(".tq-seq-add").forEach((btn) => btn.addEventListener("click", () => {
+    if (!TorqueTools) return;
+    tqJob.items = TorqueTools.jobAdd(tqJob.items, { seq: btn.getAttribute("data-seq") });
+    tqSaveJSON(LS_TQ_JOB, tqJob);
+    renderTorqueJob();
+    btn.textContent = "Added ✓";
+    btn.disabled = true;
+    setTimeout(() => { btn.textContent = "+ Job list"; btn.disabled = false; }, 1200);
+  }));
   $("torque-pressures").innerHTML = "<p>" + D.torque.tire_pressures.flstc + "</p><p>" + D.torque.tire_pressures.fxstc + "</p><p class='ed-note'>" + D.torque.tire_pressures.note + "</p>";
   $("torque-dims").innerHTML = D.torque.dimensions.map((d) =>
     "<div class='ed-cause'><b>" + d.model + "</b> — " + d.length + " long · " + d.wheelbase + " wheelbase · " + d.saddle + " saddle · " + d.height + " high · " + d.dry + " dry · " + d.gvwr + " GVWR</div>").join("") +

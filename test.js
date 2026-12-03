@@ -5,6 +5,8 @@ const { execSync } = require("child_process");
 const D = require("./data.js");
 const A = require("./audio.js");
 const H = require("./handoff.js");
+const TT = require("./torque-tools.js");
+const PC = require("./pg-parts-core.js");
 
 let pass = 0, fail = 0;
 function check(name, cond) {
@@ -20,7 +22,7 @@ function eq(name, a, b) { check(name + " (got " + JSON.stringify(a) + ", want " 
    a stray backslash-quote on the wiz-results line the string checks
    could not see). */
 check("every app script parses (node --check)",
-  ["app.js", "data.js", "wizard.js", "shop.js", "gating.js", "handoff.js", "report.js", "scoring.js", "tire.js", "vin.js", "audio.js", "nhtsa.js", "sw.js", "sw-update.js", "pg-parts-core.js"].every((f) => {
+  ["app.js", "data.js", "wizard.js", "shop.js", "gating.js", "handoff.js", "report.js", "scoring.js", "tire.js", "vin.js", "audio.js", "nhtsa.js", "sw.js", "sw-update.js", "pg-parts-core.js", "torque-tools.js"].every((f) => {
     try { execSync("node --check " + path.join(__dirname, f), { stdio: "ignore" }); return true; }
     catch (e) { return false; }
   }));
@@ -560,8 +562,9 @@ check("manifest wires icon-192", (manifest.icons || []).some((i) => i.sizes === 
 check("manifest wires icon-512", (manifest.icons || []).some((i) => i.sizes === "512x512"));
 check("icon-512.png is real PNG bytes", fs.readFileSync(path.join(__dirname, "icon-512.png")).slice(0, 8).toString("hex") === "89504e470d0a1a0a");
 check("icon-192.png is real PNG bytes", fs.readFileSync(path.join(__dirname, "icon-192.png")).slice(0, 8).toString("hex") === "89504e470d0a1a0a");
-check("sw.js caches v25", fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("evo-diagnostic-v25"));
-check("sw.js no longer names the v22 cache", !fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("evo-diagnostic-v22"));
+check("sw.js caches v26", fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("evo-diagnostic-v26"));
+check("sw.js no longer names the v25 cache", !fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("evo-diagnostic-v25"));
+check("sw.js precaches torque-tools.js", fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("torque-tools.js"));
 check("sw.js precaches tire.js + nhtsa.js + handoff.js + sw-update.js + shop.js + wizard.js + report.js + gating.js", fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("tire.js") && fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("nhtsa.js") && fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("handoff.js") && fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("sw-update.js") && fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("shop.js") && fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("wizard.js") && fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("report.js") && fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("gating.js"));
 check("index.html loads tire.js + nhtsa.js + handoff.js + shop.js + wizard.js + report.js", html.includes('src="tire.js"') && html.includes('src="nhtsa.js"') && html.includes('src="handoff.js"') && html.includes('src="shop.js"') && html.includes('src="wizard.js"') && html.includes('src="report.js"'));
 check("index.html loads wizard.js + report.js before app.js", html.indexOf('src="wizard.js"') < html.indexOf('src="app.js"') && html.indexOf('src="report.js"') < html.indexOf('src="app.js"'));
@@ -2141,6 +2144,155 @@ check("app.js wires the Knucklehead decode button and renders the tire card",
 check("no Knucklehead torque value anywhere — the manual has none",
   !JSON.stringify(D.knucklehead_tire_pressures).toLowerCase().includes("ft-lb") &&
   !fs.readFileSync(path.join(__dirname, "vin.js"), "utf8").toLowerCase().includes("ft-lb"));
+
+/* --- v26: torque tools fold-in (converter, job list, supplemental
+   rows, specs, gaps, model filter, starring) --- */
+const coreSlugs = D.torque.sec2.slugs.concat(D.torque.chapters.flatMap((c) => c.slugs));
+eq("core torque slugs", coreSlugs.length, 71);
+check("torque-tools validates against the diagnostic index", TT.validate(coreSlugs, D.torque.sequences));
+eq("supplemental rows", TT.extraTables()[0].rows.length, 14);
+eq("supplemental table id", TT.extraTables()[0].id, "fsm-99482-98-supplemental");
+function tqTestRows() {
+  const rows = [];
+  const push = (id, title, ref, list) => list.forEach((r) => rows.push({ tableId: id, tableTitle: title, ref, fastener: r.fastener, slug: r.slug, value: r.value, models: r.models || null, note: TT.noteFor(id, r.slug) }));
+  push(D.torque.sec2.id, "Specifications", "FSM §2", D.torque.sec2.slugs.map((s) => PC.getTorque(D.torque.sec2.id, s)).filter(Boolean));
+  D.torque.chapters.forEach((c) => push(c.id, c.title, c.ref, c.slugs.map((s) => PC.getTorque(c.id, s)).filter(Boolean)));
+  TT.extraTables().forEach((t) => push(t.id, t.title, t.ref, t.rows));
+  return rows;
+}
+const tqRows = tqTestRows();
+eq("flat torque rows: 71 core + 14 supplemental", tqRows.length, 85);
+check("no duplicate tableId:slug in the flat rows", new Set(tqRows.map((r) => r.tableId + ":" + r.slug)).size === tqRows.length);
+
+/* converter — exact factors, display rounding, wrench guidance */
+eq("1 ft-lb = 12 in-lb", TT.convertTorque(1, "ft-lb", "in-lb"), 12);
+check("1 ft-lb = 1.3558179483314004 Nm", Math.abs(TT.convertTorque(1, "ft-lb", "Nm") - 1.3558179483314004) < 1e-12);
+eq("60 ft-lb -> 720 in-lb", TT.convertAll(60, "ft-lb")["in-lb"], 720);
+eq("60 ft-lb -> 81.3 Nm", TT.convertAll(60, "ft-lb").Nm, 81.3);
+eq("100 in-lb -> 8.33 ft-lb", TT.convertAll(100, "in-lb")["ft-lb"], 8.33);
+eq("100 in-lb -> 11.3 Nm", TT.convertAll(100, "in-lb").Nm, 11.3);
+eq("100 in-lb -> 1.15 kgf-m", TT.convertAll(100, "in-lb")["kgf-m"], 1.15);
+check("round trip ft-lb -> Nm -> ft-lb within 1e-9", Math.abs(TT.convertTorque(TT.convertTorque(60, "ft-lb", "Nm"), "Nm", "ft-lb") - 60) < 1e-9);
+eq("round >=100 whole", TT.roundForDisplay(150.4), 150);
+eq("round 10-100 one decimal", TT.roundForDisplay(81.349), 81.3);
+eq("round <10 two decimals", TT.roundForDisplay(8.29), 8.29);
+eq("wrench under 1 ft-lb", TT.wrenchAdvice(0.5).wrench, "in-lb wrench");
+check("wrench 12 ft-lb names 144 in-lbs", TT.wrenchAdvice(12).note.includes("144 in-lbs"));
+eq("wrench 20 ft-lb is a ft-lb wrench", TT.wrenchAdvice(20).wrench, "ft-lb wrench");
+eq("wrench 150 ft-lb is a ft-lb wrench", TT.wrenchAdvice(150).wrench, "ft-lb wrench");
+eq("wrench 151 ft-lb warns high range", TT.wrenchAdvice(151).wrench, "ft-lb wrench (high range)");
+check("convertTorque throws on negative", (() => { try { TT.convertTorque(-1, "ft-lb", "Nm"); return false; } catch (e) { return true; } })());
+check("convertTorque throws on unknown unit", (() => { try { TT.convertTorque(1, "ft-lb", "parsec"); return false; } catch (e) { return true; } })());
+check("convertTorque throws on non-number", (() => { try { TT.convertTorque("60", "ft-lb", "Nm"); return false; } catch (e) { return true; } })());
+check("wrenchAdvice throws on negative", (() => { try { TT.wrenchAdvice(-1); return false; } catch (e) { return true; } })());
+
+/* model filter */
+const frontAxleTele = tqRows.find((r) => r.slug === "front-axle-nut-fxstc-flstc-flstf");
+const frontAxleSpring = tqRows.find((r) => r.slug === "front-axle-nut-fxsts-fxstsb-flsts");
+check("telescopic front axle applies to FLSTF", TT.modelApplies(frontAxleTele, "FLSTF"));
+check("telescopic front axle does not apply to FXSTS", !TT.modelApplies(frontAxleTele, "FXSTS"));
+check("springer front axle applies to FXSTS", TT.modelApplies(frontAxleSpring, "FXSTS"));
+check("springer front axle does not apply to FLSTF", !TT.modelApplies(frontAxleSpring, "FLSTF"));
+const hornNut = tqRows.find((r) => r.slug === "horn-nut-all-except-flsts");
+check("all-except row excludes FLSTS only", !TT.modelApplies(hornNut, "FLSTS") && TT.modelApplies(hornNut, "FLSTF"));
+const tubeCaps = tqRows.find((r) => r.slug === "fork-tube-caps");
+check("fork tube caps apply to FLSTF", TT.modelApplies(tubeCaps, "FLSTF"));
+check("fork tube caps do not apply to FXSTS", !TT.modelApplies(tubeCaps, "FXSTS"));
+const springerStud = tqRows.find((r) => r.slug === "springer-rigid-fork-leg-studs");
+check("springer studs apply to FLSTS", TT.modelApplies(springerStud, "FLSTS"));
+check("springer studs do not apply to FLSTF", !TT.modelApplies(springerStud, "FLSTF"));
+const rearAxle = tqRows.find((r) => r.slug === "rear-axle-nut");
+check("rear axle nut applies to every model", TT.modelApplies(rearAxle, "FLSTF") && TT.modelApplies(rearAxle, "FXSTS"));
+const neutral97 = tqRows.find((r) => r.slug === "neutral-switch-1997-models");
+check("year-split row applies to every model", TT.modelApplies(neutral97, "FLSTF") && TT.modelApplies(neutral97, "FXSTS"));
+check("modelApplies throws on unknown model", (() => { try { TT.modelApplies(rearAxle, "FXDWG"); return false; } catch (e) { return true; } })());
+
+/* search */
+eq("empty query returns all 85", TT.searchRows(tqRows, "", "ALL").length, 85);
+eq("rear axle nut narrows to one", TT.searchRows(tqRows, "rear axle nut", "ALL").length, 1);
+check("rear axle nut is 60-65 ft-lbs", TT.searchRows(tqRows, "rear axle nut", "ALL")[0].value.includes("60"));
+check("search is case-insensitive", TT.searchRows(tqRows, "REAR AXLE", "ALL").length >= 1);
+check("search matches note text", TT.searchRows(tqRows, "left-hand", "ALL").some((r) => r.slug === "clutch-hub-nut-left-hand-threads"));
+eq("model + query: one front axle nut per model", TT.searchRows(tqRows, "front axle nut", "FLSTF").length, 1);
+eq("no-match returns empty", TT.searchRows(tqRows, "zzzznope", "ALL").length, 0);
+
+/* notes */
+check("every note points at a real slug", Object.keys(TT.notes()).every((s) => tqRows.some((r) => r.slug === s)));
+eq("spark-plug note withheld on the Sportster table", TT.noteFor("sportster-86-03", "spark-plug"), null);
+check("spark-plug note present on the Softail table", (TT.noteFor("fsm-99482-98-ch3", "spark-plug") || "").includes("18–22"));
+check("upper-engine-bracket note flags the conflict", (TT.noteFor("fsm-99482-98-ch3", "upper-engine-mounting-bracket-to-frame") || "").includes("45–50"));
+check("springer pinch bolt note flags the Nm misprint", (TT.noteFor("fsm-99482-98-supplemental", "springer-upper-triple-clamp-pinch-bolt") || "").includes("34–41"));
+
+/* supplemental spot values (verified against the manual text Dec 2, 2026) */
+const supRow = (slug) => TT.extraTables()[0].rows.find((r) => r.slug === slug);
+eq("rear fork pivot bolts", supRow("rear-fork-pivot-bolts").value, "120-150 ft-lbs (163-203 Nm)");
+eq("throttle housing screws ship the procedure value", supRow("throttle-cable-housing-screws").value, "18-24 in-lbs (2.0-2.7 Nm)");
+eq("muffler support bracket bolts", supRow("exhaust-muffler-support-bracket-bolts").value, "19 ft-lbs (26 Nm)");
+eq("springer pinch bolt ships the ft-lb value, not the misprinted Nm", supRow("springer-upper-triple-clamp-pinch-bolt").value, "25-30 ft-lbs (book prints 23-30 Nm — see note)");
+
+/* job list ops */
+let tqJl = [];
+tqJl = TT.jobAdd(tqJl, { tableId: "fsm-99482-98-sec2", slug: "rear-axle-nut" });
+eq("job add one", tqJl.length, 1);
+tqJl = TT.jobAdd(tqJl, { tableId: "fsm-99482-98-sec2", slug: "rear-axle-nut" });
+eq("job add dedupes", tqJl.length, 1);
+tqJl = TT.jobAdd(tqJl, { seq: "head-bolts" });
+eq("job add sequence", tqJl.length, 2);
+tqJl = TT.jobToggle(tqJl, 0);
+eq("job summary after one toggle", TT.jobSummary(tqJl).done, 1);
+tqJl = TT.jobRemove(tqJl, 0);
+eq("job remove", tqJl.length, 1);
+check("jobRemove throws out of range", (() => { try { TT.jobRemove(tqJl, 9); return false; } catch (e) { return true; } })());
+const tqSeqs = D.torque.sequences.map((id) => PC.getTorqueSequence(id)).filter(Boolean);
+eq("job resolve row", TT.resolveJobItem(tqRows, tqSeqs, { tableId: "fsm-99482-98-sec2", slug: "rear-axle-nut" }).kind, "row");
+eq("job resolve sequence", TT.resolveJobItem(tqRows, tqSeqs, { seq: "head-bolts" }).kind, "seq");
+eq("job resolve missing is null", TT.resolveJobItem(tqRows, tqSeqs, { tableId: "nope", slug: "nope" }), null);
+
+/* job templates */
+eq("six job templates", TT.jobTemplates().length, 6);
+check("every template item resolves", TT.jobTemplates().every((t) => t.items.every((item) => {
+  if (item.indexOf("seq:") === 0) return tqSeqs.some((s) => s.id === item.slice(4));
+  const parts = item.split(":");
+  return tqRows.some((r) => r.tableId === parts[0] && r.slug === parts[1]);
+})));
+eq("rear-wheel template has 7 items", TT.jobTemplates().find((t) => t.id === "rear-wheel").items.length, 7);
+
+/* specs + gaps */
+const tqSpecs = TT.specs();
+eq("specs groups (fluids + tire pressures deliberately not duplicated)", tqSpecs.groups.length, 3);
+check("specs source cites the FSM", tqSpecs.source.includes("99482-98"));
+check("CV40 49-state jets", tqSpecs.groups.find((g) => g.title.includes("CV40")).rows.find((r) => r.item === "49-state").value.includes("170"));
+check("CV40 California jets", tqSpecs.groups.find((g) => g.title.includes("CV40")).rows.find((r) => r.item === "California").value.includes("175"));
+check("CV40 HDI jets", tqSpecs.groups.find((g) => g.title.includes("CV40")).rows.find((r) => r.item === "HDI").value.includes("180"));
+check("gear ratios", tqSpecs.groups.find((g) => g.title === "Drive & gearing").rows.find((r) => r.item === "Gear ratios").value.includes("10.11"));
+check("ignition coil", tqSpecs.groups.find((g) => g.title === "Ignition & electrical").rows.find((r) => r.item === "Ignition coil").value.includes("2.5–3.1"));
+check("no fluids group duplicated", !tqSpecs.groups.some((g) => g.title.includes("Fluids")));
+check("no tire pressures group duplicated", !tqSpecs.groups.some((g) => g.title.includes("Tire pressures")));
+eq("seven gaps listed", TT.gaps().length, 7);
+check("gaps name the riser bolts", TT.gaps().some((g) => g.item.includes("riser")));
+check("gaps name the Knucklehead", TT.gaps().some((g) => g.item.includes("Knucklehead")));
+check("every gap has a reason", TT.gaps().every((g) => g.item && g.reason));
+
+/* cross-table slug collisions stay table-qualified */
+const softClutch = PC.getTorque("fsm-99482-98-ch6", "clutch-inspection-cover-screws");
+const sportClutch = PC.getTorque("sportster-86-03", "clutch-inspection-cover-screws");
+check("clutch cover screws differ by table (Softail 50-70 vs Sportster 84-108)", softClutch.value.includes("50") && sportClutch.value.includes("84"));
+const softPlug = PC.getTorque("fsm-99482-98-ch3", "spark-plug");
+const sportPlug = PC.getTorque("sportster-86-03", "spark-plug");
+check("spark plug differs by table (Softail 18-22 vs Sportster 11-18)", softPlug.value.includes("18") && sportPlug.value.includes("11"));
+
+/* v26 wiring: index.html carries the new UI, app.js wires it */
+check("index.html loads torque-tools.js before app.js", html.indexOf("torque-tools.js") > 0 && html.indexOf("torque-tools.js") < html.indexOf("app.js"));
+["torque-model", "torque-starred-only", "torque-count", "torque-gaps", "torque-job-templates", "torque-job-list", "torque-job-count", "torque-job-export", "torque-job-copy", "torque-job-clear", "torque-job-import-file", "torque-job-import-text", "torque-job-import-text-btn", "torque-job-msg", "tc-value", "tc-unit", "tc-run", "tc-out", "tc-common", "torque-specs"].forEach((id) => check("index.html has #" + id, html.includes('id="' + id + '"')));
+check("index.html styles the star button", html.includes(".ed-star"));
+const appjsV26 = fs.readFileSync(path.join(__dirname, "app.js"), "utf8");
+check("app.js wires the torque tools module", appjsV26.includes("ED_TorqueTools") && appjsV26.includes("torqueAllRows"));
+check("app.js wires model filter + starred-only", appjsV26.includes("torque-model") && appjsV26.includes("torque-starred-only"));
+check("app.js wires the converter", appjsV26.includes("tc-run") && appjsV26.includes("runTorqueConverter"));
+check("app.js wires the job list", appjsV26.includes("renderTorqueJob") && appjsV26.includes("evo-diagnostic-torque-job-v1"));
+check("app.js stores favorites under a diagnostic key", appjsV26.includes("evo-diagnostic-torque-favs-v1"));
+check("app.js renders specs + gaps", appjsV26.includes("renderTorqueSpecs") && appjsV26.includes("renderTorqueGaps"));
+check("app.js adds sequences to the job list", appjsV26.includes("tq-seq-add"));
 
 console.log(pass + "/" + (pass + fail) + " tests passed");
 if (fail) process.exit(1);

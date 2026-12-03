@@ -56,6 +56,16 @@
   .ed-safety b{color:#ffe1a1}
   /* House buttons jump 2px on :hover — on a touch-first app that shift sticks after a tap and looks broken. Hold our buttons still. */
   .ed-btn:hover, .ed-tree-btn:hover, .ed-tab:hover { transform: none !important; }
+  /* Torque tab (v26): star + job-list buttons on torque rows, job-list check-offs. */
+  .ed-star{background:transparent;border:0;color:var(--purple,#9d6bff);font-size:1.35em;line-height:1;padding:2px 8px;margin:0 0 0 6px;cursor:pointer;vertical-align:middle}
+  .ed-star:hover{transform:none !important;box-shadow:none}
+  .ed-tq-actions{margin-top:6px}
+  .ed-tq-actions .ed-btn{padding:6px 12px;font-size:.9em}
+  .ed-tq-note{color:#e8c96a;font-size:.92em;margin:6px 0 0}
+  .ed-job-done{opacity:.6}
+  .ed-job-done b{text-decoration:line-through}
+  .ed-job-check{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+  .ed-job-check input{width:22px;height:22px;flex:0 0 22px;margin-top:2px;accent-color:var(--purple,#9d6bff)}
 </style>
 </head>
 <body>
@@ -446,13 +456,69 @@
       <p class="ed-note">Factory values from the Softail 1997&ndash;1998 service manual. Covers FXSTC, FXSTS, FXSTSB, FLSTC, FLSTF, FLSTS. Nothing here is guessed — a value that isn&rsquo;t in the manual doesn&rsquo;t appear. Cylinder head and crankcase bolts use a torque sequence in FSM §3, not a single value — the full sequences, with the bolt-numbering diagrams, are below the tables. The generic bolt-size table (FSM §1, p. 1-10) isn&rsquo;t included; the specific tables below govern.</p>
       <label for="torque-search">Find a fastener</label>
       <input type="text" id="torque-search" placeholder="e.g. axle, brake, shock" autocomplete="off">
+      <label for="torque-model">Your model — narrows the tables to your fork and frame</label>
+      <select id="torque-model">
+        <option value="ALL">All models — show everything</option>
+        <option value="FXSTC">FXSTC Softail Custom</option>
+        <option value="FXSTS">FXSTS Springer Softail</option>
+        <option value="FXSTSB">FXSTSB Bad Boy</option>
+        <option value="FLSTC">FLSTC Heritage Softail Classic</option>
+        <option value="FLSTF">FLSTF Fat Boy</option>
+        <option value="FLSTS">FLSTS Heritage Springer</option>
+      </select>
+      <label><input type="checkbox" id="torque-starred-only" style="width:auto"> Starred fasteners only</label>
+      <p class="ed-note" id="torque-count"></p>
       <div id="torque-table"></div>
       <div id="torque-chapters"></div>
+    </div>
+    <div class="ed-card">
+      <h3>Not in the book</h3>
+      <p class="ed-note">What this tab does <em>not</em> know — listed on purpose, so a missing value reads as missing instead of looking like an oversight. A torque wrench with no number to aim at is worse than no torque wrench at all.</p>
+      <div id="torque-gaps"></div>
+    </div>
+    <div class="ed-card">
+      <h3>Job list</h3>
+      <p class="ed-note">Tap <strong>+ Job list</strong> on any torque row to add it here, then check each one off as you torque it — with greasy hands, a checked list beats memory. Sequences (head bolts, crankcase) go on the list too, and open in the Sequences card below. The list lives on this device only.</p>
+      <div id="torque-job-templates"></div>
+      <div id="torque-job-list"></div>
+      <p class="ed-note" id="torque-job-count"></p>
+      <button type="button" class="ed-btn" id="torque-job-export">Download JSON</button>
+      <button type="button" class="ed-btn ghost" id="torque-job-copy">Copy JSON</button>
+      <button type="button" class="ed-btn ghost" id="torque-job-clear">Clear the whole list</button>
+      <label for="torque-job-import-file">Import JSON (replaces the current list)</label>
+      <input type="file" id="torque-job-import-file" accept=".json,application/json">
+      <label for="torque-job-import-text">&hellip;or paste JSON here</label>
+      <textarea id="torque-job-import-text" rows="3" placeholder='{"version":1,"items":[...]}'></textarea>
+      <button type="button" class="ed-btn ghost" id="torque-job-import-text-btn">Import pasted JSON</button>
+      <p class="ed-note" id="torque-job-msg"></p>
+    </div>
+    <div class="ed-card">
+      <h3>Torque converter</h3>
+      <p class="ed-note">The manual mixes ft-lbs, in-lbs, and Nm — and your wrench reads one of them. Type the number, pick the unit it is in, and get all four, plus which wrench to reach for. Exact conversion factors, not rounded guesses.</p>
+      <label for="tc-value">Value</label>
+      <input type="number" id="tc-value" min="0" step="any" inputmode="decimal" placeholder="e.g. 60">
+      <label for="tc-unit">That value is in</label>
+      <select id="tc-unit">
+        <option value="ft-lb">ft-lbs</option>
+        <option value="in-lb">in-lbs</option>
+        <option value="Nm">Nm</option>
+        <option value="kgf-m">kgf&middot;m</option>
+      </select>
+      <button type="button" class="ed-btn" id="tc-run">Convert it</button>
+      <div id="tc-out"></div>
+      <p class="ed-note">Common ones, already done — tap one to load it:</p>
+      <div id="tc-common"></div>
+      <p class="ed-note">Wrench rule of thumb (shop practice, not a spec): below 20 ft-lbs, reach for the in-lb wrench — a ft-lb click wrench is unreliable that low, and most of the small fasteners on this bike live under 20 ft-lbs. Never trust the bottom 20% of any click wrench&rsquo;s range.</p>
     </div>
     <div class="ed-card">
       <h3>Torque sequences</h3>
       <p class="ed-note">Step-by-step, from FSM §3. The diagrams are simplified schematics traced from the factory figures — the numbering is the point, not the drawing.</p>
       <div id="torque-sequences"></div>
+    </div>
+    <div class="ed-card">
+      <h3>Shop specs</h3>
+      <p class="ed-note">The numbers that sit next to the torque values in the manual, not already on this tab — fluids and tire pressures live on the Capacities and Tire pressures cards below.</p>
+      <div id="torque-specs"></div>
     </div>
     <div class="ed-card">
       <h3>Capacities</h3>
@@ -696,6 +762,7 @@
 <script src="report.js"></script>
 <script src="sw-update.js"></script>
 <script src="pg-parts-core.js"></script>
+<script src="torque-tools.js"></script>
 <script src="app.js"></script>
 <script>
 if ("serviceWorker" in navigator) {
