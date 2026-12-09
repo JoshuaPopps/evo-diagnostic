@@ -65,6 +65,21 @@ test are what decide.
   export/import), a model filter, starring, per-row warnings
   (conflicts and book misprints flagged), a shop-specs card, and a
   "Not in the book" list of values the library does not have.
+- **Cams tab** — camshaft math from the staged Camshaft Calculator,
+  folded in Dec 2026 (v27): a 118-cam catalog with complete published
+  numbers (41 Evo Big Twin, 18 Evo Sportster, 58 Twin Cam, 1 M8 — plus
+  9 more listed with what is missing), valve-event math (IVO/IVC/EVO/
+  EVC, centerlines, overlap) from duration, LSA, and intake closing,
+  a custom cam-card entry, dynamic compression from bore, stroke, rod
+  length, static ratio, and intake closing, an A/B compare with a
+  .050-vs-.053 basis warning, and a Reference card (meanings, sources,
+  "Not in the book"). Durations are measured at the lift shown: Harley
+  measures at .053 in., most aftermarket cards at .050 in. Motor
+  presets carry bore, stroke, and static CR from the manuals; rod
+  lengths come from S&S publications only — Sportster and 1999–2006
+  Twin Cam have no verified rod length, so the app asks you. Nothing
+  is invented: a cam without a published LSA or intake closing point
+  cannot produce events, and the app says so instead of guessing.
 - **Shop tab** — 33 garage reference cards: spark-plug reader (9
   conditions with look/cause/action), wire gauge and breaker sizes,
   gear-ratio calculator, tap & drill chart, bolt identifier, oil
@@ -231,7 +246,7 @@ price, or labor value. The rules it follows:
 
 | File | What it is |
 |---|---|
-| `index.html` | App shell (Diagnose / Atlas / Listen / VIN / Recalls / Torque / Shop / Data) |
+| `index.html` | App shell (Diagnose / Atlas / Listen / VIN / Recalls / Torque / Cams / Shop / Data) |
 | `data.js` | All trees, causes, atlas parts, specs, and Shop reference data (source of truth) |
 | `app.js` | UI — trees, results, tabs, sessions, handoffs |
 | `shop.js` | Shop-tab calculators and reference cards |
@@ -245,8 +260,10 @@ price, or labor value. The rules it follows:
 | `tire.js` | Tire date-code and size reading |
 | `pg-parts-core.js` | Shared parts-core (part numbers, fitment) |
 | `torque-tools.js` | Torque-tab tools (converter, job list, supplemental rows, specs, gaps) — folded in from the staged Torque & Spec Lookup, Dec 2026 |
+| `cam-data.js` | Cam catalog: 127 cams vendored verbatim from the Popps's Garage Dyno catalog, each with its published source; motor + rod presets |
+| `cam-tools.js` | Cams-tab tools (valve events, dynamic compression, compare, reference) — folded in from the staged Camshaft Calculator, Dec 2026 |
 | `data/nhtsa-evo-bundle.json` | Bundled NHTSA recalls / TSBs / complaints |
-| `test.js` | 2408 tests — `node test.js` |
+| `test.js` | 3585 tests — `node test.js` |
 | `styles.css` | 1990 Treatment styling (gloss black, chrome, purple), big touch targets |
 | `sw.js` / `sw-update.js` | Service worker + tap-to-update |
 | `manifest.json` | Install metadata (name, icons, colors) |

@@ -108,7 +108,7 @@
   D.trees.forEach((t) => {
     const b = document.createElement("button");
     b.className = "ed-tree-btn";
-    b.innerHTML = "<b>" + t.title + "</b><br><span class='ed-note'>" + t.system + "</span>";
+    b.innerHTML = "<span class='tree-main'><b>" + t.title + "</b><span class='tree-sys'>" + t.system + "</span></span><span class='tree-chev' aria-hidden='true'>›</span>";
     b.addEventListener("click", () => startTree(t));
     treeList.appendChild(b);
   });
@@ -126,7 +126,7 @@
       ? "<p class='ed-note'>Roadside: if it is not safe to ride, do not ride — run the tree parked. Trees with a critical-urgency cause are listed first.</p>"
       : "";
     $("wiz-results").innerHTML = "<p><b>Suggested for " + desc + ":</b></p>" + note +
-      suggested.map((t) => "<button class='ed-tree-btn' data-wiz='" + t.id + "'><b>" + t.title + "</b><br><span class='ed-note'>" + t.system + "</span></button>").join("") +
+      suggested.map((t) => "<button class='ed-tree-btn' data-wiz='" + t.id + "'><span class='tree-main'><b>" + t.title + "</b><span class='tree-sys'>" + t.system + "</span></span><span class='tree-chev' aria-hidden='true'>›</span></button>").join("") +
       "<p class='ed-note'>Every tree is still below — the wizard only suggests.</p>";
     $("wiz-results").querySelectorAll("[data-wiz]").forEach((btn) => btn.addEventListener("click", () => {
       const t = D.trees.find((x) => x.id === btn.dataset.wiz);
@@ -144,10 +144,11 @@
     $("wizard-card").style.display = "none";
     $("resume-banner").style.display = "none";
     $("tree-list").style.display = "none";
+    $("tree-kicker").style.display = "none";
     $("roadside-symptoms").innerHTML = ED_Wizard.ROADSIDE_SYMPTOMS.map((s) =>
       "<button class='ed-roadside-btn' data-roadside='" + s.id + "'><b>" + s.label + "</b><span class='ed-note'>" + s.sub + "</span></button>").join("");
     $("roadside-others").innerHTML = ED_Wizard.roadside(D.trees).others.map((t) =>
-      "<button class='ed-tree-btn' data-roadside-tree='" + t.id + "'><b>" + t.title + "</b><br><span class='ed-note'>" + t.system + "</span></button>").join("");
+      "<button class='ed-tree-btn' data-roadside-tree='" + t.id + "'><span class='tree-main'><b>" + t.title + "</b><span class='tree-sys'>" + t.system + "</span></span><span class='tree-chev' aria-hidden='true'>›</span></button>").join("");
     $("roadside-symptoms").querySelectorAll("[data-roadside]").forEach((btn) => btn.addEventListener("click", () => {
       const s = ED_Wizard.ROADSIDE_SYMPTOMS.find((x) => x.id === btn.dataset.roadside);
       const t = s && D.trees.find((x) => x.id === s.tree);
@@ -164,6 +165,7 @@
     $("roadside-view").style.display = "none";
     $("wizard-card").style.display = "block";
     $("tree-list").style.display = "block";
+    $("tree-kicker").style.display = "block";
     renderResume();
   }
   $("roadside-enter").addEventListener("click", enterRoadside);
@@ -1709,7 +1711,7 @@
     el.innerHTML = rows.map((r) => {
       const bike = allBikes().find((b) => b.id === r.s.bike);
       const tree = D.trees.find((t) => t.id === r.s.tree);
-      return "<button class='ed-tree-btn' data-hist='" + r.i + "'><b>" + (tree ? tree.title : r.s.tree) + "</b><br><span class='ed-note'>" + (bike ? bike.name : r.s.bike) + " · " + new Date(r.s.when).toLocaleString() + " · top cause: " + (r.s.ranked && r.s.ranked[0] ? r.s.ranked[0] : "—") + "</span></button>";
+      return "<button class='ed-tree-btn' data-hist='" + r.i + "'><span class='tree-main'><b>" + (tree ? tree.title : r.s.tree) + "</b><span class='ed-note'>" + (bike ? bike.name : r.s.bike) + " · " + new Date(r.s.when).toLocaleString() + " · top cause: " + (r.s.ranked && r.s.ranked[0] ? r.s.ranked[0] : "—") + "</span></span><span class='tree-chev' aria-hidden='true'>›</span></button>";
     }).reverse().join("");
     el.querySelectorAll("[data-hist]").forEach((btn) => btn.addEventListener("click", () => {
       viewedHist = parseInt(btn.dataset.hist, 10);
@@ -1759,4 +1761,9 @@
     };
     rd.readAsText(f);
   });
+
+  /* ---------- camshaft tools (v27) ---------- */
+  /* Guarded like the torque tools: if the module failed to load, the
+   * Cams tab stays empty and the rest of the app keeps working. */
+  if (typeof ED_CamTools !== "undefined") ED_CamTools.init();
 })();

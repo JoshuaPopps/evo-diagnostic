@@ -6,19 +6,21 @@
 <title>The Evo Diagnostic — Pocket Garage</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#070709">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="stylesheet" href="styles.css">
 <style>
   .ed-wrap{max-width:860px;margin:0 auto;padding:0 14px 90px}
-  .ed-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
-  .ed-tab{padding:9px 13px;border:1px solid var(--chrome,#888);border-radius:8px;background:#111;color:#eee;cursor:pointer;font:inherit}
+  .ed-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:16px 0 4px}
+  .ed-tab{min-height:44px;display:flex;align-items:center;justify-content:center;padding:8px 4px;border:1px solid #2b2b33;border-radius:8px;background:#121218;color:#eee;cursor:pointer;font:inherit;font-size:15px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
   .ed-tab[aria-selected="true"]{background:var(--purple,#9d6bff);color:#070709;border-color:var(--purple,#9d6bff)}
   .ed-panel{display:none}
   .ed-panel.active{display:block}
-  .ed-card{border:1px solid #333;border-radius:10px;padding:14px;margin:12px 0;background:#0d0d10}
-  .ed-card h3{margin:0 0 8px}
-  .ed-btn{padding:10px 16px;border-radius:8px;border:1px solid var(--purple,#9d6bff);background:var(--purple,#9d6bff);color:#070709;font:inherit;cursor:pointer;margin:4px 6px 4px 0}
+  .ed-card{border:1px solid #2b2b33;border-radius:10px;padding:16px;margin:14px 0;background:#0d0d10;box-shadow:0 4px 18px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.06)}
+  .ed-card h3{margin:0 0 8px;font-size:26px;line-height:1.05}
+  .ed-card h4{font-size:20px;margin:0 0 4px}
+  .ed-btn{padding:12px 18px;min-height:48px;border-radius:8px;border:1px solid var(--purple,#9d6bff);background:var(--purple,#9d6bff);color:#070709;font:inherit;font-size:16px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;margin:6px 6px 4px 0}
   .ed-btn.ghost{background:transparent;color:#eee;border-color:#555}
-  .ed-cause{border-left:4px solid var(--purple,#9d6bff);padding:8px 10px;margin:8px 0;background:#141419}
+  .ed-cause{border-left:4px solid var(--purple,#9d6bff);padding:10px 12px;margin:8px 0;background:#15151b;border-radius:0 8px 8px 0}
   .ed-cause.critical{border-left-color:#e5484d}
   .ed-cause.high{border-left-color:#f5a524}
   .ed-verdict{font-size:1.15em;font-weight:700;padding:10px;border-radius:8px;margin:10px 0}
@@ -32,12 +34,13 @@
   .ed-mono{font-family:monospace}
   .ed-big{font-size:2.2em;font-weight:700}
   .ed-note{color:#bbb;font-size:.92em}
-  .ed-tree-btn{display:block;width:100%;text-align:left;padding:12px;margin:6px 0;border:1px solid #444;border-radius:8px;background:#141419;color:#eee;font:inherit;cursor:pointer}
+  .ed-tree-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:12px 14px;margin:8px 0;border:1px solid #2b2b33;border-left:3px solid var(--purple,#9d6bff);border-radius:10px;background:#121218;color:#eee;font-size:17px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.35)}
   .ed-tree-btn:hover{border-color:var(--purple,#9d6bff)}
   .ed-roadside-btn{display:block;width:100%;text-align:left;padding:18px;margin:10px 0;border:2px solid var(--purple,#9d6bff);border-radius:10px;background:#141419;color:#eee;font:inherit;cursor:pointer}
   .ed-roadside-btn b{font-size:1.35em;display:block;margin-bottom:2px}
-  select,input[type=text]{font:inherit;padding:9px;border-radius:8px;border:1px solid #555;background:#111;color:#eee;width:100%;box-sizing:border-box}
-  label{display:block;margin:10px 0 4px;font-weight:600}
+  select,input[type=text],input[type=search]{font:inherit;font-size:17px;min-height:48px;padding:10px 12px;border-radius:8px;border:1px solid #3a3a44;background:#17171d;color:#eee;width:100%;box-sizing:border-box}
+  select{appearance:none;padding-right:36px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239d6bff' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+  label{display:block;margin:12px 0 4px;font-weight:600;font-size:15px;letter-spacing:.04em;color:#c9c9d2}
   .ed-meter{height:14px;background:#222;border-radius:7px;overflow:hidden}
   .ed-meter>div{height:100%;background:var(--purple,#9d6bff)}
   .ed-part{cursor:pointer}
@@ -52,7 +55,7 @@
   .ed-bar-row .ed-bar-label{flex:0 0 45%}
   .ed-bar-row .ed-bar-track{flex:1;height:10px;background:#222;border-radius:5px;overflow:hidden}
   .ed-bar-row .ed-bar-track>div{height:100%;background:var(--purple,#9d6bff)}
-  .ed-safety{border-left:4px solid #f5a524;padding:8px 10px;margin:8px 0;background:#1a1a10}
+  .ed-safety{border-left:4px solid #f5a524;padding:10px 12px;margin:8px 0;background:#1a1a10;border-radius:0 8px 8px 0}
   .ed-safety b{color:#ffe1a1}
   /* House buttons jump 2px on :hover — on a touch-first app that shift sticks after a tap and looks broken. Hold our buttons still. */
   .ed-btn:hover, .ed-tree-btn:hover, .ed-tab:hover { transform: none !important; }
@@ -62,6 +65,18 @@
   .ed-tq-actions{margin-top:6px}
   .ed-tq-actions .ed-btn{padding:6px 12px;font-size:.9em}
   .ed-tq-note{color:#e8c96a;font-size:.92em;margin:6px 0 0}
+  /* Cams tab (v27): catalog chips + rows, compare deltas. */
+  .ed-cam-chip-row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+  .ed-cam-chip{padding:8px 14px;border:1px solid #3a3a44;border-radius:8px;background:#17171d;color:#eee;font:inherit;font-size:15px;font-weight:700;cursor:pointer;margin:0}
+  .ed-cam-chip.on{background:var(--purple,#9d6bff);color:#070709;border-color:var(--purple,#9d6bff)}
+  .ed-cam-row h3{margin:0;font-size:22px}
+  .ed-cam-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px}
+  .ed-cam-head h3{flex:1 1 auto}
+  .ed-cam-specs{margin:8px 0 4px}
+  .ed-cam-specs strong{color:var(--accent-bright,#c4a6ff);font-variant-numeric:tabular-nums}
+  .ed-cam-src{font-size:.9rem;margin:8px 0 0}
+  .ed-cam-delta-pos{color:var(--accent-bright,#c4a6ff);font-weight:700}
+  .ed-cam-delta-neg{color:#e5483c;font-weight:700}
   .ed-job-done{opacity:.6}
   .ed-job-done b{text-decoration:line-through}
   .ed-job-check{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
@@ -71,9 +86,10 @@
 <body>
 <div class="ed-wrap">
   <header>
-    <p class="ed-note">Pocket Garage &middot; Shop Sheet N&ordm; 8</p>
+    <p class="ed-note eyebrow">Pocket Garage &middot; Shop Sheet N&ordm; 8</p>
     <h1>The Evo Diagnostic</h1>
-    <p class="ed-note">Photo, video and sound diagnostics for Evo-era Harleys. Guided trees from the factory manuals, parts ID from a traced atlas, idle RPM from sound, VIN decode, and a Shop tab of garage references and calculators — plug reading, wire and breaker sizes, gear ratios, tap drills, bolt ID, oil grades, compression ratio, carb CFM, sag, parts interchange, tire reading, unit conversion, belt adjustment, clutch adjustment, primary chain adjustment, storage, brake pad replacement, fork oil change, first 500-mile service, engine oil change, transmission oil change, primary oil change, brake fluid bleed &amp; flush, CV carburetor rebuild, and the pre-ride check. Offline-first. No account. The app ranks possibilities and names the confirming test &mdash; it never declares a verdict from a photo or sound alone.</p>
+    <div class="hero-rule"></div>
+    <p class="ed-note intro">Photo, video and sound diagnostics for Evo-era Harleys. Guided trees from the factory manuals, parts ID from a traced atlas, idle RPM from sound, VIN decode, a Cams tab of camshaft math — valve events, overlap, and dynamic compression from 118 published cams — and a Shop tab of garage references and calculators — plug reading, wire and breaker sizes, gear ratios, tap drills, bolt ID, oil grades, compression ratio, carb CFM, sag, parts interchange, tire reading, unit conversion, belt adjustment, clutch adjustment, primary chain adjustment, storage, brake pad replacement, fork oil change, first 500-mile service, engine oil change, transmission oil change, primary oil change, brake fluid bleed &amp; flush, CV carburetor rebuild, and the pre-ride check. Offline-first. No account. The app ranks possibilities and names the confirming test &mdash; it never declares a verdict from a photo or sound alone.</p>
     <label for="bike">Bike</label>
     <select id="bike"></select>
   </header>
@@ -85,12 +101,13 @@
     <button class="ed-tab" role="tab" data-tab="vin" aria-selected="false">VIN</button>
     <button class="ed-tab" role="tab" data-tab="recalls" aria-selected="false">Recalls</button>
     <button class="ed-tab" role="tab" data-tab="torque" aria-selected="false">Torque</button>
+    <button class="ed-tab" role="tab" data-tab="cams" aria-selected="false">Cams</button>
     <button class="ed-tab" role="tab" data-tab="shop" aria-selected="false">Shop</button>
     <button class="ed-tab" role="tab" data-tab="data" aria-selected="false">Data</button>
   </nav>
 
   <section class="ed-panel active" id="panel-diagnose">
-    <div class="ed-card" id="wizard-card">
+    <div class="ed-card wizard-card" id="wizard-card">
       <h3>What is it doing?</h3>
       <p class="ed-note">Three quick questions narrow the trees to the ones that fit. Or skip it and tap any tree below — every tree stays directly accessible.</p>
       <label for="wiz-area">Where on the bike?</label>
@@ -117,7 +134,7 @@
         <option value="soon">Soon — fix before a real ride</option>
         <option value="roadside">Roadside — right now</option>
       </select>
-      <button class="ed-btn" id="wiz-go">Suggest trees</button>
+      <button class="ed-btn wiz-go" id="wiz-go">Suggest trees</button>
       <div id="wiz-results"></div>
     </div>
     <div class="ed-card" id="resume-banner" style="display:none">
@@ -126,10 +143,10 @@
       <button class="ed-btn" id="resume-btn">Resume</button>
       <button class="ed-btn ghost" id="resume-discard">Discard it</button>
     </div>
-    <div class="ed-card" id="roadside-card">
+    <div class="ed-card roadside-card" id="roadside-card">
       <h3>Roadside mode</h3>
       <p class="ed-note">Stuck at the side of the road? Big buttons, no scrolling through the list. Roadside mode is the same wizard with bigger buttons and the roadside trees first — it does not add new diagnoses.</p>
-      <button class="ed-btn" id="roadside-enter">Roadside mode</button>
+      <button class="ed-btn roadside-enter" id="roadside-enter">Roadside mode</button>
     </div>
     <div id="roadside-view" style="display:none">
       <div class="ed-card">
@@ -143,6 +160,7 @@
         <button class="ed-btn ghost" id="roadside-exit">Exit roadside mode</button>
       </div>
     </div>
+    <div id="tree-kicker"><p class="sec-kicker">Diagnostic trees &middot; 20</p><div class="sec-rule"></div></div>
     <div id="tree-list"></div>
     <div id="session" style="display:none">
       <div class="ed-card">
@@ -156,6 +174,7 @@
       </div>
       <div class="ed-card" id="results" style="display:none"></div>
     </div>
+    <p class="sec-kicker">Shop reference</p><div class="sec-rule"></div>
     <div class="ed-card">
       <h3>Add another bike</h3>
       <p class="ed-note">The app starts with Joshua&rsquo;s three bikes. Any rider can add theirs — pick from 106 common models or type a name. Specs stay labeled Evo 1340; the app never invents a spec for a bike it doesn&rsquo;t know.</p>
@@ -554,6 +573,108 @@
     </div>
   </section>
 
+  <section class="ed-panel" id="panel-cams">
+    <div class="ed-card" id="cam-catalog-card">
+      <h3>Cam catalog</h3>
+      <p class="ed-note">118 cams with complete published numbers (duration, lift, lobe separation, intake closing) — 41 Evolution Big Twin, 18 Evolution Sportster, 58 Twin Cam, 1 Milwaukee-Eight. Nine more are listed with what is missing, so a gap reads as a gap. Durations are measured at the lift shown: Harley measures at .053 in., most aftermarket cards at .050 in.</p>
+      <div class="grid2">
+        <div>
+          <label for="c-search">Search</label>
+          <input type="search" id="c-search" placeholder="e.g. EV27, Wood 22XE, stock Evo" autocomplete="off">
+        </div>
+        <div>
+          <label for="c-family">Family</label>
+          <select id="c-family">
+            <option value="ALL">All families</option>
+            <option value="Evolution Big Twin">Evolution Big Twin</option>
+            <option value="Evolution Sportster">Evolution Sportster</option>
+            <option value="Twin Cam">Twin Cam</option>
+            <option value="Milwaukee-Eight">Milwaukee-Eight</option>
+          </select>
+        </div>
+      </div>
+      <div class="ed-cam-chip-row" id="c-chips"></div>
+      <p class="ed-note" id="c-count"></p>
+      <div id="cam-results"></div>
+    </div>
+    <div class="ed-card" id="cam-events-card">
+      <h3>Valve events</h3>
+      <p class="ed-note">When each valve opens and closes, in crankshaft degrees, from the cam&rsquo;s published numbers. The intake closing point comes straight off the cam card — the rest is arithmetic from duration and lobe separation, checked against the catalog (every cam&rsquo;s closing point re-derives exactly).</p>
+      <div id="events-cam"></div>
+      <div id="events-out"></div>
+    </div>
+    <div class="ed-card">
+      <h3>Or type in a cam card</h3>
+      <p class="ed-note">Numbers off your own cam card — the calculator runs the same math and never touches the catalog. Duration and intake closing must be at the <em>same</em> lift (the basis you pick below); mixing a .050 duration with a .053 closing point gives wrong events.</p>
+      <div class="grid2">
+        <div><label for="x-dur-i">Intake duration (deg)</label><input type="number" id="x-dur-i" inputmode="decimal" placeholder="e.g. 236"></div>
+        <div><label for="x-dur-e">Exhaust duration (deg)</label><input type="number" id="x-dur-e" inputmode="decimal" placeholder="e.g. 240"></div>
+        <div><label for="x-lsa">Lobe separation (deg)</label><input type="number" id="x-lsa" inputmode="decimal" placeholder="e.g. 101"></div>
+        <div><label for="x-ic">Intake closing (deg ABDC)</label><input type="number" id="x-ic" inputmode="decimal" placeholder="e.g. 36"></div>
+        <div><label for="x-lift-i">Intake lift (in., optional)</label><input type="number" id="x-lift-i" inputmode="decimal" step="0.001" placeholder="e.g. 0.495"></div>
+        <div><label for="x-lift-e">Exhaust lift (in., optional)</label><input type="number" id="x-lift-e" inputmode="decimal" step="0.001" placeholder="e.g. 0.495"></div>
+        <div><label for="x-basis">Measured at (lift basis)</label><select id="x-basis">
+          <option value=".053">.053 in. (Harley factory cards)</option>
+          <option value=".050">.050 in. (most aftermarket cards)</option>
+          <option value="unstated">Unstated on the card</option>
+        </select></div>
+      </div>
+      <button type="button" class="ed-btn" id="x-run">Compute events</button>
+      <p class="warn" id="x-err" hidden></p>
+      <div id="x-out"></div>
+    </div>
+    <div class="ed-card">
+      <h3>Dynamic compression ratio</h3>
+      <p class="ed-note">The intake valve closes partway up the compression stroke, so the motor only squeezes the air trapped above the piston at intake closing. Later closing bleeds off more — that is why a big cam on a stock-compression motor can feel soft down low. Pick a motor preset (bore, stroke, and static ratio from the manuals), a rod length, and the cam&rsquo;s intake closing point.</p>
+      <div class="grid2">
+        <div><label for="d-motor">Motor</label><select id="d-motor"></select></div>
+        <div><label for="d-rod-preset">Rod length</label><select id="d-rod-preset"></select></div>
+        <div><label for="d-bore">Bore (in.)</label><input type="number" id="d-bore" inputmode="decimal" step="0.001"></div>
+        <div><label for="d-stroke">Stroke (in.)</label><input type="number" id="d-stroke" inputmode="decimal" step="0.001"></div>
+        <div><label for="d-scr">Static compression ratio (:1)</label><input type="number" id="d-scr" inputmode="decimal" step="0.1"></div>
+        <div><label for="d-rod">Rod length, center to center (in.)</label><input type="number" id="d-rod" inputmode="decimal" step="0.001"></div>
+        <div><label for="d-ivc">Intake closing (deg ABDC)</label><input type="number" id="d-ivc" inputmode="decimal" step="0.5"></div>
+      </div>
+      <button type="button" class="ed-btn" id="d-run">Compute dynamic compression</button>
+      <p class="warn" id="d-err" hidden></p>
+      <div id="d-out"></div>
+      <p class="ed-note" id="d-src"></p>
+    </div>
+    <div class="ed-card">
+      <h3>Compare two cams</h3>
+      <p class="ed-note">Same math, side by side. Deltas are shown intake-first: a later intake closing costs dynamic compression, more overlap roughs up the idle. The tool states what changes — it does not tell you which cam to buy.</p>
+      <div class="grid2">
+        <div><label for="cmp-a">Cam A</label><select id="cmp-a"></select></div>
+        <div><label for="cmp-b">Cam B</label><select id="cmp-b"></select></div>
+      </div>
+      <p class="warn" id="cmp-basis-warn" hidden></p>
+      <div id="cmp-out"></div>
+    </div>
+    <div class="ed-card">
+      <h3>Reference</h3>
+      <h4>What the numbers mean</h4>
+      <div id="cam-meanings"></div>
+      <h4>Where the numbers come from</h4>
+      <ul>
+        <li><strong>Cam catalog</strong> — 127 cams, vendored verbatim from the Popps&rsquo;s Garage Dyno catalog (dyno.js DATA.CAMS). Each record keeps its published source: V-Twin catalog pages, Nightrider master cam tables, Andrews / S&amp;S / Wood / Feuling / Leinweber catalogs, and the factory figures where they exist. Nothing is estimated.</li>
+        <li><strong>Motor presets</strong> — bore, stroke, and static compression from the manuals in the garage library: Evo 1340 from FSM #99482-98 &sect;1; Sportster 883/1100/1200/1200S from Clymer Sportster 1986–2003 Table 1 (p. 193); Twin Cam 88/103 from Clymer Softail 2000–2005 Table 1 (p. 199) and Touring 1999–2005 Table 6 (p. 583). Each preset names its source in the app.</li>
+        <li><strong>Rod lengths</strong> — the factory manuals do not publish rod length, so these come from S&amp;S Cycle publications: Big Twin stock 7.440 in. center-to-center (&ldquo;equals stock Big Twin rods from 1974–&rsquo;99&rdquo;, S&amp;S Sidewinder manual); Twin Cam 2007-up stock 7.659 in. (S&amp;S / Biker&rsquo;s Choice catalog). Anything else, you measure or check your build sheet.</li>
+        <li><strong>The math</strong> — standard cam-timing arithmetic: intake centerline = IVC + 180 &minus; duration/2; exhaust centerline = 2 &times; LSA &minus; intake centerline; overlap = IVO + EVC. Dynamic compression is the trapped-volume method: piston height at intake closing from slider-crank geometry, trapped volume over clearance volume. The test suite re-derives every catalog cam&rsquo;s intake closing point from its computed events, so a wrong formula fails loudly instead of shipping a wrong number.</li>
+      </ul>
+      <h4>Not in the book</h4>
+      <div id="cam-gaps"></div>
+      <h4>What it isn&rsquo;t</h4>
+      <ul>
+        <li>Not a cam recommendation. Overlap and dynamic compression describe what a cam <em>does</em>; whether that suits your motor, heads, exhaust, and riding is a judgment call the tool does not make.</li>
+        <li>Not a degreeing guide. The library holds no cam-degreeing procedure, so none is shipped — install and degree the cam per your cam maker&rsquo;s sheet, and check piston-to-valve clearance on the build.</li>
+        <li>Not a dyno. It computes timing and compression from your inputs; it does not estimate horsepower. For that, use the Popps&rsquo;s Garage Dyno — which shares this same cam catalog.</li>
+        <li>Dynamic compression is a computed value from your inputs, not a factory spec. If your rod length is a guess, the DCR is a guess too — the app says so on the result.</li>
+      </ul>
+      <h4>Privacy</h4>
+      <p class="ed-note">Everything runs on your device — plain JavaScript, no server, no network, no account. The selected cam and your custom-cam and DCR inputs live in this browser&rsquo;s local storage and never leave it. They are not part of the Data tab export — back them up by writing them down. Camshaft Calculator, folded into the Evo Diagnostic as the Cams tab, v27 — December 2026.</p>
+    </div>
+  </section>
+
   <section class="ed-panel" id="panel-shop">
     <div class="ed-card">
       <h3>Plug reader — read the plug, read the motor</h3>
@@ -745,7 +866,7 @@
     </div>
     <div class="ed-card">
       <h3>Sources &amp; credits</h3>
-      <p class="ed-note">Specs and procedures: FSM #99482-98 (1997&ndash;98 Softail Service Manual), 1984&ndash;1999 Softail Repair Manual, S&amp;S instruction 51-1012, Easyriders ER_153 / ER_166, factory bulletin P-20 (Nov 18, 1991). Knucklehead serial decode and tire pressures: Knucklehead 1940&ndash;1947 Service Manual, p. 3. Shop tab: plug conditions (Repair Manual Ch. 3, p. 112), tap drill (Repair Manual Table 7, p. 32; Clymer Table 11, pp. 33&ndash;34), gear ratios (FSM §6 p. 6-1; Clymer five-speed specs), oil grades (FSM §1 p. 1-9), compression ratios (Repair Manual Ch. 5 p. 179; Sportster p. 193), wire gauges and breaker ratings (FSM §8 p. 8-1; App. A Table 2), pre-ride checks (Clymer Ch. 3, p. 74; Sportster Ch. 3, pp. 113&ndash;114), shock preload (FSM §2 p. 2-73), drive belt (FSM §1 pp. 1-43&ndash;1-44), clutch adjustment (FSM §1 p. 1-40), primary chain (FSM §1 pp. 1-38&ndash;1-39), storage (FSM §1 p. 1-8), brake pads (FSM §2 pp. 2-40&ndash;2-43, 2-47&ndash;2-48), fork oil (FSM §1 p. 1-42; fluid §1 p. 1-9; capacities §1 p. 1-36), first 500-mile service (FSM §1 p. 1-1; Scheduled Service Table pp. 1-34&ndash;1-37), engine oil (FSM §1 p. 1-38), transmission lubricant (FSM §1 p. 1-41), primary chaincase lubricant (FSM §1 pp. 1-39&ndash;1-40), brake fluid bleed (FSM §2 p. 2-49; reservoir §1 p. 1-42), CV carburetor rebuild (FSM §4 pp. 4-14–4-18). Recalls, bulletins and complaint counts: NHTSA (U.S. federal public domain). Photos: Wikimedia Commons, credited on each photo. Diagrams are hand-traced simplifications, never factory art. Torque and spec values are published facts, each labeled with its source; unverified items stay flagged.</p>
+      <p class="ed-note">Specs and procedures: FSM #99482-98 (1997&ndash;98 Softail Service Manual), 1984&ndash;1999 Softail Repair Manual, S&amp;S instruction 51-1012, Easyriders ER_153 / ER_166, factory bulletin P-20 (Nov 18, 1991). Knucklehead serial decode and tire pressures: Knucklehead 1940&ndash;1947 Service Manual, p. 3. Shop tab: plug conditions (Repair Manual Ch. 3, p. 112), tap drill (Repair Manual Table 7, p. 32; Clymer Table 11, pp. 33&ndash;34), gear ratios (FSM §6 p. 6-1; Clymer five-speed specs), oil grades (FSM §1 p. 1-9), compression ratios (Repair Manual Ch. 5 p. 179; Sportster p. 193), wire gauges and breaker ratings (FSM §8 p. 8-1; App. A Table 2), pre-ride checks (Clymer Ch. 3, p. 74; Sportster Ch. 3, pp. 113&ndash;114), shock preload (FSM §2 p. 2-73), drive belt (FSM §1 pp. 1-43&ndash;1-44), clutch adjustment (FSM §1 p. 1-40), primary chain (FSM §1 pp. 1-38&ndash;1-39), storage (FSM §1 p. 1-8), brake pads (FSM §2 pp. 2-40&ndash;2-43, 2-47&ndash;2-48), fork oil (FSM §1 p. 1-42; fluid §1 p. 1-9; capacities §1 p. 1-36), first 500-mile service (FSM §1 p. 1-1; Scheduled Service Table pp. 1-34&ndash;1-37), engine oil (FSM §1 p. 1-38), transmission lubricant (FSM §1 p. 1-41), primary chaincase lubricant (FSM §1 pp. 1-39&ndash;1-40), brake fluid bleed (FSM §2 p. 2-49; reservoir §1 p. 1-42), CV carburetor rebuild (FSM §4 pp. 4-14–4-18). Cam catalog: 127 cams vendored from the Popps&rsquo;s Garage Dyno catalog, each with its published source; motor presets from FSM #99482-98 §1 and Clymer tables; rod lengths from S&amp;S publications — see the Cams tab Reference card. Recalls, bulletins and complaint counts: NHTSA (U.S. federal public domain). Photos: Wikimedia Commons, credited on each photo. Diagrams are hand-traced simplifications, never factory art. Torque and spec values are published facts, each labeled with its source; unverified items stay flagged.</p>
     </div>
   </section>
 </div>
@@ -763,6 +884,8 @@
 <script src="sw-update.js"></script>
 <script src="pg-parts-core.js"></script>
 <script src="torque-tools.js"></script>
+<script src="cam-data.js"></script>
+<script src="cam-tools.js"></script>
 <script src="app.js"></script>
 <script>
 if ("serviceWorker" in navigator) {

@@ -6,6 +6,7 @@ const D = require("./data.js");
 const A = require("./audio.js");
 const H = require("./handoff.js");
 const TT = require("./torque-tools.js");
+const CT = require("./cam-tools.js");
 const PC = require("./pg-parts-core.js");
 
 let pass = 0, fail = 0;
@@ -22,7 +23,7 @@ function eq(name, a, b) { check(name + " (got " + JSON.stringify(a) + ", want " 
    a stray backslash-quote on the wiz-results line the string checks
    could not see). */
 check("every app script parses (node --check)",
-  ["app.js", "data.js", "wizard.js", "shop.js", "gating.js", "handoff.js", "report.js", "scoring.js", "tire.js", "vin.js", "audio.js", "nhtsa.js", "sw.js", "sw-update.js", "pg-parts-core.js", "torque-tools.js"].every((f) => {
+  ["app.js", "data.js", "wizard.js", "shop.js", "gating.js", "handoff.js", "report.js", "scoring.js", "tire.js", "vin.js", "audio.js", "nhtsa.js", "sw.js", "sw-update.js", "pg-parts-core.js", "torque-tools.js", "cam-data.js", "cam-tools.js"].every((f) => {
     try { execSync("node --check " + path.join(__dirname, f), { stdio: "ignore" }); return true; }
     catch (e) { return false; }
   }));
@@ -562,11 +563,13 @@ check("manifest wires icon-192", (manifest.icons || []).some((i) => i.sizes === 
 check("manifest wires icon-512", (manifest.icons || []).some((i) => i.sizes === "512x512"));
 check("icon-512.png is real PNG bytes", fs.readFileSync(path.join(__dirname, "icon-512.png")).slice(0, 8).toString("hex") === "89504e470d0a1a0a");
 check("icon-192.png is real PNG bytes", fs.readFileSync(path.join(__dirname, "icon-192.png")).slice(0, 8).toString("hex") === "89504e470d0a1a0a");
-check("sw.js caches v26", fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("evo-diagnostic-v26"));
-check("sw.js no longer names the v25 cache", !fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("evo-diagnostic-v25"));
+check("sw.js caches v27", fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("evo-diagnostic-v27"));
+check("sw.js no longer names the v26 cache", !fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("evo-diagnostic-v26"));
 check("sw.js precaches torque-tools.js", fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("torque-tools.js"));
+check("sw.js precaches cam-data.js + cam-tools.js", fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("cam-data.js") && fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("cam-tools.js"));
 check("sw.js precaches tire.js + nhtsa.js + handoff.js + sw-update.js + shop.js + wizard.js + report.js + gating.js", fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("tire.js") && fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("nhtsa.js") && fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("handoff.js") && fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("sw-update.js") && fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("shop.js") && fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("wizard.js") && fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("report.js") && fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("gating.js"));
 check("index.html loads tire.js + nhtsa.js + handoff.js + shop.js + wizard.js + report.js", html.includes('src="tire.js"') && html.includes('src="nhtsa.js"') && html.includes('src="handoff.js"') && html.includes('src="shop.js"') && html.includes('src="wizard.js"') && html.includes('src="report.js"'));
+check("index.html loads cam-data.js + cam-tools.js before app.js", html.includes('src="cam-data.js"') && html.includes('src="cam-tools.js"') && html.indexOf('src="cam-data.js"') < html.indexOf('src="app.js"') && html.indexOf('src="cam-tools.js"') < html.indexOf('src="app.js"'));
 check("index.html loads wizard.js + report.js before app.js", html.indexOf('src="wizard.js"') < html.indexOf('src="app.js"') && html.indexOf('src="report.js"') < html.indexOf('src="app.js"'));
 check("index.html has the new sections", ["part-detail", "flash-input", "tire-input", "clip-record", "history-list", "add-bike-model"].every((id) => html.includes('id="' + id + '"')));
 D.cc_photos.forEach((p) => check("CC photo present: " + p.file, fs.existsSync(path.join(__dirname, p.file))));
@@ -2293,6 +2296,263 @@ check("app.js wires the job list", appjsV26.includes("renderTorqueJob") && appjs
 check("app.js stores favorites under a diagnostic key", appjsV26.includes("evo-diagnostic-torque-favs-v1"));
 check("app.js renders specs + gaps", appjsV26.includes("renderTorqueSpecs") && appjsV26.includes("renderTorqueGaps"));
 check("app.js adds sequences to the job list", appjsV26.includes("tq-seq-add"));
+
+/* --- camshaft tools (v27, ported from the staged calculator suite) --- */
+/* Local helpers in the calculator's argument order. */
+function approxC(label, a, b, tol) { check(label, Math.abs(a - b) <= tol); }
+function throwsC(label, fn) {
+  try { fn(); check(label, false); } catch (e) { check(label, true); }
+}
+const CAMS = CT.cams();
+const MOTORS = CT.motorPresets();
+const RODS = CT.rodPresets();
+const CAM_KEYS = Object.keys(CAMS);
+
+/* 1. Valve-event math: stock Evo "L" cam, hand-computed. */
+const evoL = CAMS["stock-evo"];
+eq("stock Evo L durations", evoL.dur_i + "/" + evoL.dur_e, "218/232");
+const evL = CT.valveEvents(evoL);
+eq("stock Evo L ICL", evL.icl, 108);
+eq("stock Evo L IVO", evL.ivo, 1);
+eq("stock Evo L IVC", evL.ivc, 37);
+eq("stock Evo L ECL", evL.ecl, 117);
+eq("stock Evo L EVO", evL.evo, 53);
+eq("stock Evo L EVC", evL.evc, -1);
+eq("stock Evo L overlap", evL.overlap, 0);
+check("stock Evo L computable", CT.computable(evoL));
+
+/* Andrews EV27, hand-computed (dur 236/240, LSA 102, IC 36). */
+const ev27 = CT.valveEvents(CAMS["andrews-ev27"]);
+eq("EV27 ICL", ev27.icl, 98);
+eq("EV27 IVO", ev27.ivo, 20);
+eq("EV27 IVC", ev27.ivc, 36);
+eq("EV27 ECL", ev27.ecl, 104);
+eq("EV27 EVO", ev27.evo, 44);
+eq("EV27 EVC", ev27.evc, 16);
+eq("EV27 overlap", ev27.overlap, 36);
+eq("EV27 IVC round-trip", CT.ivcFromEvents(ev27), 36);
+
+/* Leinweber E3S, hand-computed (dur 250/250 @ .050, LSA 106, IC 62). */
+const e3s = CT.valveEvents(CAMS["leinweber-e3s"]);
+eq("E3S ICL", e3s.icl, 117);
+eq("E3S IVO", e3s.ivo, 8);
+eq("E3S IVC", e3s.ivc, 62);
+eq("E3S ECL", e3s.ecl, 95);
+eq("E3S EVO", e3s.evo, 40);
+eq("E3S EVC", e3s.evc, 30);
+eq("E3S overlap", e3s.overlap, 38);
+
+/* S&S 585 (Twin Cam), from the catalog (dur 245/260, LSA 106.25, IC 45). */
+const s585 = CT.valveEvents(CAMS["ss-585"]);
+eq("S&S 585 ICL", s585.icl, 102.5);
+eq("S&S 585 IVO", s585.ivo, 20);
+eq("S&S 585 IVC", s585.ivc, 45);
+eq("S&S 585 ECL", s585.ecl, 110);
+eq("S&S 585 EVO", s585.evo, 60);
+eq("S&S 585 EVC", s585.evc, 20);
+eq("S&S 585 overlap", s585.overlap, 40);
+
+/* 2. Negative overlap is real, not a bug: stock M8 174/199. */
+const m8 = CAMS["stock-m8"];
+check("stock M8 is in the catalog", !!m8);
+const evM8 = CT.valveEvents(m8);
+eq("stock M8 overlap is negative (gap, not error)", evM8.overlap, -21);
+eq("stock M8 IVO (opens after TDC)", evM8.ivo, -7);
+eq("stock M8 EVC (closes before TDC)", evM8.evc, -14);
+
+/* 3. Validation rejects bad input. */
+throwsC("validateCam rejects duration 0", () => CT.valveEvents({ dur_i: 0, dur_e: 240, lsa: 102, ic: 36 }));
+throwsC("validateCam rejects duration 400", () => CT.valveEvents({ dur_i: 400, dur_e: 240, lsa: 102, ic: 36 }));
+throwsC("validateCam rejects LSA 80", () => CT.valveEvents({ dur_i: 236, dur_e: 240, lsa: 80, ic: 36 }));
+throwsC("validateCam rejects LSA 140", () => CT.valveEvents({ dur_i: 236, dur_e: 240, lsa: 140, ic: 36 }));
+throwsC("validateCam rejects IC 100", () => CT.valveEvents({ dur_i: 236, dur_e: 240, lsa: 102, ic: 100 }));
+throwsC("validateCam rejects missing duration", () => CT.valveEvents({ dur_e: 240, lsa: 102, ic: 36 }));
+throwsC("validateCam rejects null cam", () => CT.valveEvents(null));
+throwsC("validateCam rejects lift 2 in.", () => CT.valveEvents({ dur_i: 236, dur_e: 240, lsa: 102, ic: 36, lift_i: 2 }));
+check("validateCam accepts a full cam", CT.validateCam({ dur_i: 236, dur_e: 240, lsa: 102, ic: 36, lift_i: 0.495, lift_e: 0.495 }) === true);
+check("validateCam accepts a cam without lift", CT.validateCam({ dur_i: 236, dur_e: 240, lsa: 102, ic: 36 }) === true);
+check("validateCam accepts null lift fields", CT.validateCam({ dur_i: 236, dur_e: 240, lsa: 102, ic: 36, lift_i: null }) === true);
+check("validateCam accepts boundary durations 120/360", CT.validateCam({ dur_i: 120, dur_e: 360, lsa: 102, ic: 36 }) === true);
+check("validateCam accepts boundary LSA 90/130", CT.validateCam({ dur_i: 236, dur_e: 240, lsa: 90, ic: 36 }) === true);
+check("validateCam accepts boundary IC 0/90", CT.validateCam({ dur_i: 236, dur_e: 240, lsa: 102, ic: 0 }) === true);
+
+/* 4. Event labels: sign convention travels with the number. */
+eq("formatEvent 37 ABDC", CT.formatEvent(37, "ABDC", "ATDC"), "37° ABDC");
+eq("formatEvent -1 ATDC", CT.formatEvent(-1, "BTDC", "ATDC"), "1° ATDC");
+eq("formatEvent 0 on center", CT.formatEvent(0, "BTDC", "ATDC"), "0° (on center)");
+eq("formatEvent -14 BTDC", CT.formatEvent(-14, "ATDC", "BTDC"), "14° BTDC");
+eq("formatEvent null is a dash", CT.formatEvent(null, "BTDC", "ATDC"), "—");
+
+/* 5. Catalog shape: 127 cams, 118 complete, 9 partial. */
+eq("cam catalog has 127 cams", CAM_KEYS.length, 127);
+const fullKeys = CAM_KEYS.filter((k) => CT.computable(CAMS[k]));
+const partialKeys = CAM_KEYS.filter((k) => !CT.computable(CAMS[k]));
+eq("118 cams have complete numbers", fullKeys.length, 118);
+eq("9 cams are missing numbers", partialKeys.length, 9);
+eq("41 Evo Big Twin cams", CAM_KEYS.filter((k) => CAMS[k].families.includes("Evolution Big Twin")).length, 41);
+eq("18 Evo Sportster cams", CAM_KEYS.filter((k) => CAMS[k].families.includes("Evolution Sportster")).length, 18);
+eq("61 Twin Cam cams", CAM_KEYS.filter((k) => CAMS[k].families.includes("Twin Cam")).length, 61);
+eq("2 M8 cams", CAM_KEYS.filter((k) => CAMS[k].families.includes("Milwaukee-Eight")).length, 2);
+eq("58 Twin Cam cams have complete numbers", fullKeys.filter((k) => CAMS[k].families.includes("Twin Cam")).length, 58);
+eq("1 M8 cam has complete numbers", fullKeys.filter((k) => CAMS[k].families.includes("Milwaukee-Eight")).length, 1);
+check("5 cams sit outside the four families (the unsourced stock grinds)", CAM_KEYS.filter((k) => !["Evolution Big Twin", "Evolution Sportster", "Twin Cam", "Milwaukee-Eight"].some((f) => CAMS[k].families.includes(f))).length === 5);
+check("every cam has a name", CAM_KEYS.every((k) => typeof CAMS[k].name === "string" && CAMS[k].name.length > 0));
+check("every cam has a source", CAM_KEYS.every((k) => typeof CAMS[k].source === "string" && CAMS[k].source.length > 0));
+check("every cam has a family", CAM_KEYS.every((k) => Array.isArray(CAMS[k].families) && CAMS[k].families.length > 0));
+check("every complete cam has a duration basis", fullKeys.every((k) => [".050", ".053", "unstated", "unstated (likely .050)"].includes(CAMS[k].dur_basis)));
+check("every complete cam has lift", fullKeys.every((k) => typeof CAMS[k].lift_i === "number" && typeof CAMS[k].lift_e === "number"));
+check("every partial cam is flagged unsourced or missing", partialKeys.every((k) => CAMS[k].unsourced || CAMS[k].dur_i === null || CAMS[k].lsa === null || CAMS[k].ic === null));
+check("stock cams are flagged stock", CAM_KEYS.filter((k) => CAMS[k].name.indexOf("Stock") === 0).every((k) => CAMS[k].stock === true));
+check("TC96 and TC103 share one catalog name (same published numbers, two keys)", CAMS["stock-tc96"].name === CAMS["stock-tc103"].name);
+
+/* 6. Every complete cam round-trips: events re-derive the catalog IVC. */
+fullKeys.forEach((k) => {
+  const ev = CT.valveEvents(CAMS[k]);
+  approxC("IVC round-trip: " + CAMS[k].name, CT.ivcFromEvents(ev), CAMS[k].ic, 0.1);
+  approxC("ICL+ECL = 2*LSA: " + CAMS[k].name, ev.icl + ev.ecl, 2 * CAMS[k].lsa, 0.1);
+  approxC("duration re-derives (intake): " + CAMS[k].name, ev.ivo + 180 + ev.ivc, CAMS[k].dur_i, 0.1);
+  approxC("duration re-derives (exhaust): " + CAMS[k].name, ev.evo + 180 + ev.evc, CAMS[k].dur_e, 0.1);
+  check("overlap in sane range: " + CAMS[k].name, ev.overlap >= -40 && ev.overlap <= 90);
+  check("overlap equals IVO+EVC: " + CAMS[k].name, Math.abs(ev.overlap - (ev.ivo + ev.evc)) < 0.1);
+});
+
+/* 7. Partial cams refuse to compute, and say why. */
+partialKeys.forEach((k) => {
+  check("partial cam not computable: " + CAMS[k].name, !CT.computable(CAMS[k]));
+  throwsC("partial cam throws: " + CAMS[k].name, () => CT.valveEvents(CAMS[k]));
+  const missing = [];
+  if (CAMS[k].dur_i === null || CAMS[k].dur_i === undefined) missing.push("duration");
+  if (CAMS[k].lift_i === null || CAMS[k].lift_i === undefined) missing.push("lift");
+  if (CAMS[k].lsa === null || CAMS[k].lsa === undefined) missing.push("LSA");
+  if (CAMS[k].ic === null || CAMS[k].ic === undefined) missing.push("intake closing");
+  check("partial cam is missing at least one number: " + CAMS[k].name, missing.length > 0);
+});
+check("flathead 45 is listed but not computable", !CT.computable(CAMS["stock-flathead-45"]));
+check("knucklehead stock is listed but not computable", !CT.computable(CAMS["stock-knuckle"]));
+check("TC96 stock is listed but not computable", !CT.computable(CAMS["stock-tc96"]));
+check("TC103 stock is listed but not computable", !CT.computable(CAMS["stock-tc103"]));
+check("Comp Cams Mega 8 is listed but not computable", !CT.computable(CAMS["comp-mega8"]));
+
+/* 8. Motor presets: bore/stroke/CR, and displacements check out. */
+eq("7 motor presets", MOTORS.length, 7);
+const cidWant = { "evo-1340": 81.6, "xl-883": 53.9, "xl-1100": 67.2, "xl-1200": 73.3, "xl-1200s": 73.3, "tc-88": 88.4, "tc-103": 103.0 };
+MOTORS.forEach((m) => {
+  check("motor preset has bore/stroke/CR: " + m.id, typeof m.bore === "number" && typeof m.stroke === "number" && typeof m.scr === "number" && m.bore > 0 && m.stroke > 0 && m.scr > 1);
+  check("motor preset names its source: " + m.id, typeof m.source === "string" && m.source.length > 20);
+  approxC("preset CID " + m.id, CT.displacementCi(m.bore, m.stroke, 2), cidWant[m.id], 0.5);
+});
+const evo1340 = MOTORS.filter((m) => m.id === "evo-1340")[0];
+eq("Evo 1340 bore", evo1340.bore, 3.498);
+eq("Evo 1340 stroke", evo1340.stroke, 4.25);
+eq("Evo 1340 static CR", evo1340.scr, 8.5);
+eq("Evo 1340 displacement", CT.displacementCi(3.498, 4.25, 2), 81.7);
+const tc88 = MOTORS.filter((m) => m.id === "tc-88")[0];
+eq("Twin Cam 88 static CR is 9.0:1 (library, not the dyno's 8.9)", tc88.scr, 9);
+eq("Twin Cam 88 displacement", CT.displacementCi(tc88.bore, tc88.stroke, 2), 88.4);
+const s1200 = MOTORS.filter((m) => m.id === "xl-1200")[0];
+eq("Sportster 1200 bore", s1200.bore, 3.498);
+eq("Sportster 1200 stroke", s1200.stroke, 3.812);
+eq("Sportster 1200 static CR", s1200.scr, 9);
+eq("Sportster 1200 displacement", CT.displacementCi(3.498, 3.812, 2), 73.3);
+const s883 = MOTORS.filter((m) => m.id === "xl-883")[0];
+eq("Sportster 883 displacement", CT.displacementCi(s883.bore, s883.stroke, 2), 53.9);
+
+/* 9. Rod presets: S&S only — no invented lengths. */
+eq("2 rod presets", RODS.length, 2);
+RODS.forEach((r) => {
+  check("rod preset has a length and a source: " + r.id, typeof r.length === "number" && r.length > 0 && typeof r.source === "string" && r.source.length > 0);
+});
+const btRod = RODS.filter((r) => r.id === "bt-7440")[0];
+eq("Big Twin rod is 7.440 in. c-c (S&S), NOT the 7.667 forum figure", btRod.length, 7.44);
+check("Big Twin rod cites S&S", btRod.source.indexOf("S&S") >= 0);
+const tcRod = RODS.filter((r) => r.id === "tc-07up")[0];
+eq("Twin Cam 2007-up rod is 7.659 in. c-c", tcRod.length, 7.659);
+check("no Sportster rod preset ships", !RODS.some((r) => r.id.indexOf("sportster") === 0 || r.id.indexOf("xl-") === 0));
+check("no 1999–2006 Twin Cam rod preset ships", !RODS.some((r) => r.id.indexOf("tc-early") === 0 || r.id === "tc-88"));
+
+/* 10. Dynamic compression: hand-checked, then rules. */
+const dcrStock = CT.dynamicCR({ bore: 3.498, stroke: 4.25, scr: 8.5, rod: 7.44, ivc: 37 });
+approxC("stock Evo DCR ~7.94", dcrStock.dcr, 7.94, 0.05);
+approxC("stock Evo trapped volume ~37.79 ci", dcrStock.trappedCi, 37.79, 0.1);
+approxC("stock Evo piston height at IVC ~3.932 in.", dcrStock.pistonHeightIn, 3.932, 0.005);
+check("DCR is always below static CR", dcrStock.dcr < 8.5);
+const dcrEv27 = CT.dynamicCR({ bore: 3.498, stroke: 4.25, scr: 8.5, rod: 7.44, ivc: 36 });
+eq("EV27 DCR (same motor, IVC 36)", dcrEv27.dcr, 7.97);
+check("earlier IVC raises DCR (EV27 vs stock L)", dcrEv27.dcr > dcrStock.dcr);
+check("DCR rises with static CR", CT.dynamicCR({ bore: 3.498, stroke: 4.25, scr: 10, rod: 7.44, ivc: 37 }).dcr > dcrStock.dcr);
+check("trapped volume grows with bore", CT.dynamicCR({ bore: 3.875, stroke: 4.25, scr: 8.5, rod: 7.44, ivc: 37 }).trappedCi > dcrStock.trappedCi);
+check("piston height at IVC 0 is the full stroke", Math.abs(CT.pistonHeightAtIVC(4.25, 7.44, 0) - 4.25) < 0.001);
+approxC("piston height at IVC 90 geometry", CT.pistonHeightAtIVC(4.25, 7.44, 90), 2.125 + 7.44 - Math.sqrt(7.44 * 7.44 - 2.125 * 2.125), 1e-9);
+check("piston height falls as IVC rises", CT.pistonHeightAtIVC(4.25, 7.44, 60) < CT.pistonHeightAtIVC(4.25, 7.44, 30));
+/* DCR rules across every full cam's IVC on the stock Evo motor. */
+let prevDcr = null;
+fullKeys.map((k) => CAMS[k].ic).sort((a, b) => a - b).forEach((ivc) => {
+  const d = CT.dynamicCR({ bore: 3.498, stroke: 4.25, rod: 7.44, scr: 8.5, ivc });
+  check("DCR in sane range at IVC " + ivc, d.dcr <= 8.5 && d.dcr > 5);
+  if (prevDcr !== null) check("later IVC never raises DCR (IVC " + ivc + ")", d.dcr <= prevDcr + 0.001);
+  prevDcr = d.dcr;
+});
+throwsC("dynamicCR rejects rod 0", () => CT.dynamicCR({ bore: 3.498, stroke: 4.25, scr: 8.5, rod: 0, ivc: 37 }));
+throwsC("dynamicCR rejects SCR 1", () => CT.dynamicCR({ bore: 3.498, stroke: 4.25, scr: 1, rod: 7.44, ivc: 37 }));
+throwsC("dynamicCR rejects IVC 100", () => CT.dynamicCR({ bore: 3.498, stroke: 4.25, scr: 8.5, rod: 7.44, ivc: 100 }));
+throwsC("dynamicCR rejects missing rod", () => CT.dynamicCR({ bore: 3.498, stroke: 4.25, scr: 8.5, ivc: 37 }));
+throwsC("dynamicCR rejects negative bore", () => CT.dynamicCR({ bore: -3.498, stroke: 4.25, scr: 8.5, rod: 7.44, ivc: 37 }));
+throwsC("displacementCi rejects 0 cylinders", () => CT.displacementCi(3.498, 4.25, 0));
+throwsC("pistonHeightAtIVC rejects rod 0", () => CT.pistonHeightAtIVC(4.25, 0, 37));
+throwsC("pistonHeightAtIVC rejects IVC 120", () => CT.pistonHeightAtIVC(4.25, 7.44, 120));
+
+/* 11. The basis warning fires exactly when the bases differ. */
+check("stock M8 (.050) vs stock Evo (.053) differ in basis", CAMS["stock-m8"].dur_basis !== CAMS["stock-evo"].dur_basis);
+check("two .050 cams share a basis", CAMS["stock-m8"].dur_basis === CAMS["leinweber-e3s"].dur_basis);
+check("two .053 cams share a basis", CAMS["stock-evo"].dur_basis === CAMS["stock-sport"].dur_basis);
+check("Andrews EV27 is a .053 cam (Harley standard), not .050", CAMS["andrews-ev27"].dur_basis === ".053");
+eq("Feuling 543 basis stays unstated (likely .050)", CAMS["feuling-543"].dur_basis, "unstated (likely .050)");
+eq("stock M8 is a .050 cam", CAMS["stock-m8"].dur_basis, ".050");
+
+/* 12. Compare deltas: EV27 vs stock Evo, hand-checked. */
+const cmpA = CT.valveEvents(CAMS["stock-evo"]);
+const cmpB = CT.valveEvents(CAMS["andrews-ev27"]);
+eq("compare: EV27 overlap delta", Math.round((cmpB.overlap - cmpA.overlap) * 10) / 10, 36);
+eq("compare: EV27 IVC delta", Math.round((cmpB.ivc - cmpA.ivc) * 10) / 10, -1);
+eq("compare: EV27 duration delta", CAMS["andrews-ev27"].dur_i - CAMS["stock-evo"].dur_i, 18);
+
+/* 13. Integration: catalog events feed DCR; a custom cam computes. */
+const ev27dcr = CT.dynamicCR({ bore: 3.498, stroke: 4.25, scr: 8.5, rod: 7.44, ivc: ev27.ivc });
+eq("EV27 catalog events feed DCR", ev27dcr.dcr, 7.97);
+const custom = CT.valveEvents({ dur_i: 236, dur_e: 240, lsa: 101, ic: 36, lift_i: 0.495, lift_e: 0.495 });
+eq("custom cam ICL", custom.icl, 98);
+eq("custom cam IVO", custom.ivo, 20);
+eq("custom cam overlap", custom.overlap, 36);
+const customDcr = CT.dynamicCR({ bore: 3.498, stroke: 4.25, scr: 8.5, rod: 7.44, ivc: custom.ivc });
+eq("custom cam DCR", customDcr.dcr, 7.97);
+const dcrM8 = CT.dynamicCR({ bore: 4.375, stroke: 4.5, scr: 10.5, rod: 7.659, ivc: 18 });
+check("M8 DCR computes with the TC rod preset", dcrM8.dcr > 8 && dcrM8.dcr < 10.5);
+
+/* 14. Reference content ships in the module. */
+check("meanings list has 6 entries", CT.meanings().length === 6);
+check("meanings cover duration, lift, LSA, IVC, overlap, DCR", CT.meanings().map((m) => m[0]).join(" ").includes("Duration") && CT.meanings().map((m) => m[0]).join(" ").includes("Dynamic compression"));
+check("gaps list has 6 entries", CT.gaps().length === 6);
+check("gaps name the flatheads", CT.gaps().some((g) => g[0].includes("Flathead")));
+check("gaps name the rod-length gap", CT.gaps().some((g) => g[0].includes("Rod lengths")));
+check("gaps say cam degreeing is not in the book", CT.gaps().some((g) => g[0].includes("Cam degreeing")));
+
+/* 15. The cam module loads cleanly in Node without touching the DOM. */
+check("cam-tools exports valveEvents", typeof CT.valveEvents === "function");
+check("cam-tools exports dynamicCR", typeof CT.dynamicCR === "function");
+check("cam-tools exports cams()", typeof CT.cams === "function");
+check("cam-tools exports init", typeof CT.init === "function");
+check("cam-tools version is 1", CT.version === 1);
+
+/* v27 wiring: index.html carries the Cams tab, app.js wires it */
+check("index.html has a Cams tab button", html.includes('data-tab="cams"'));
+check("index.html has the Cams panel", html.includes('id="panel-cams"'));
+["c-search", "c-family", "c-chips", "c-count", "cam-results", "events-cam", "events-out", "x-dur-i", "x-dur-e", "x-lsa", "x-ic", "x-lift-i", "x-lift-e", "x-basis", "x-run", "x-err", "x-out", "d-motor", "d-rod-preset", "d-bore", "d-stroke", "d-scr", "d-rod", "d-ivc", "d-run", "d-err", "d-out", "d-src", "cmp-a", "cmp-b", "cmp-basis-warn", "cmp-out", "cam-meanings", "cam-gaps"].forEach((id) => check("index.html has #" + id, html.includes('id="' + id + '"')));
+check("index.html styles the cam chips", html.includes(".ed-cam-chip"));
+check("index.html styles the cam rows", html.includes(".ed-cam-row"));
+check("index.html styles the compare deltas", html.includes(".ed-cam-delta-pos") && html.includes(".ed-cam-delta-neg"));
+check("app.js initializes the cam tools", appjsV26.includes("ED_CamTools") && appjsV26.includes("ED_CamTools.init"));
+check("cam-tools.js never registers a service worker", !fs.readFileSync(path.join(__dirname, "cam-tools.js"), "utf8").includes("serviceWorker"));
+check("cam-data.js exports the ED_CamData global", fs.readFileSync(path.join(__dirname, "cam-data.js"), "utf8").includes("ED_CamData"));
 
 console.log(pass + "/" + (pass + fail) + " tests passed");
 if (fail) process.exit(1);

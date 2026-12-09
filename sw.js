@@ -1,7 +1,9 @@
 /* The Evo Diagnostic — service worker. Cache-first, offline-first. */
-const CACHE = "evo-diagnostic-v26";
+/* Cache bumped Dec 9, 2026 (v27: look polish + Cams tab): new name so
+ * the waiting worker installs and the Update button offers the new files. */
+const CACHE = "evo-diagnostic-v27";
 const ASSETS = [
-  ".", "index.html", "styles.css", "manifest.json", "data.js", "vin.js", "scoring.js", "gating.js", "app.js", "sw-update.js", "pg-parts-core.js", "torque-tools.js", "audio.js", "tire.js", "shop.js", "nhtsa.js", "handoff.js", "wizard.js", "report.js",
+  ".", "index.html", "styles.css", "manifest.json", "data.js", "vin.js", "scoring.js", "gating.js", "app.js", "sw-update.js", "pg-parts-core.js", "torque-tools.js", "cam-data.js", "cam-tools.js", "audio.js", "tire.js", "shop.js", "nhtsa.js", "handoff.js", "wizard.js", "report.js",
   "icon-192.png", "icon-512.png", "data/nhtsa-evo-bundle.json",
   "assets/fat-boy-1992.jpg", "assets/fat-boy-1990-museum.jpg",
   "assets/heritage-softail-classic.jpg", "assets/xlh-1200-modded.jpg",
