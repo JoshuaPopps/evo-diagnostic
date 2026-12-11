@@ -1,9 +1,11 @@
 /* The Evo Diagnostic — service worker. Cache-first, offline-first. */
-/* Cache bumped Dec 9, 2026 (v27: look polish + Cams tab): new name so
- * the waiting worker installs and the Update button offers the new files. */
-const CACHE = "evo-diagnostic-v27";
+/* Cache bumped Dec 11, 2026 (v28: app-sweep fixes — mic guard, SW
+ * cache scoping, bundled fonts, cam dedupe): new name so the waiting
+ * worker installs and the Update button offers the new files. */
+const CACHE = "evo-diagnostic-v28";
+const CACHE_PREFIX = "evo-diagnostic-";
 const ASSETS = [
-  ".", "index.html", "styles.css", "manifest.json", "data.js", "vin.js", "scoring.js", "gating.js", "app.js", "sw-update.js", "pg-parts-core.js", "torque-tools.js", "cam-data.js", "cam-tools.js", "audio.js", "tire.js", "shop.js", "nhtsa.js", "handoff.js", "wizard.js", "report.js",
+  "index.html", "styles.css", "manifest.json", "data.js", "vin.js", "scoring.js", "gating.js", "app.js", "sw-update.js", "pg-parts-core.js", "torque-tools.js", "cam-data.js", "cam-tools.js", "audio.js", "tire.js", "shop.js", "nhtsa.js", "handoff.js", "wizard.js", "report.js",
   "icon-192.png", "icon-512.png", "data/nhtsa-evo-bundle.json",
   "assets/fat-boy-1992.jpg", "assets/fat-boy-1990-museum.jpg",
   "assets/heritage-softail-classic.jpg", "assets/xlh-1200-modded.jpg",
@@ -21,13 +23,18 @@ self.addEventListener("message", (e) => {
   if (e.data && e.data.type === "SKIP_WAITING") self.skipWaiting();
 });
 self.addEventListener("activate", (e) => {
-  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+  /* Delete only THIS app's old caches — Cache Storage is per-origin
+   * and sibling Pocket Garage apps share the origin; deleting every
+   * other cache would wipe their offline shells. */
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith(CACHE_PREFIX) && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
   e.respondWith(caches.match(e.request).then((hit) => hit || fetch(e.request).then((res) => {
-    const copy = res.clone();
-    caches.open(CACHE).then((c) => c.put(e.request, copy));
+    if (res.ok) { /* never cache an error / captive-portal response */
+      const copy = res.clone();
+      caches.open(CACHE).then((c) => c.put(e.request, copy));
+    }
     return res;
-  }).catch(() => caches.match("index.html"))));
+  }).catch(() => e.request.mode === "navigate" ? caches.match("index.html") : Response.error())));
 });

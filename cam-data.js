@@ -154,26 +154,9 @@ var CAMS = {
   "stock": true,
   "unsourced": false
  },
- "stock-tc103": {
-  "name": "Stock Twin Cam 96/103 (2007–13)",
-  "families": [
-   "Twin Cam"
-  ],
-  "adv_i": null,
-  "adv_e": null,
-  "dur_i": 196,
-  "dur_e": 219,
-  "dur_basis": "unstated",
-  "lift_i": 0.473,
-  "lift_e": 0.474,
-  "lsa": null,
-  "ic": null,
-  "source": "HarleyTechTalk / Big Boyz. Duration basis unstated; LSA and intake closing not published.",
-  "stock": true,
-  "unsourced": false
- },
+
  "stock-tc110": {
-  "name": "Stock Twin Cam 103HO (2014–16 Rushmore)",
+  "name": "Stock Twin Cam 103HO (2014–16 Rushmore; 110 reference)",
   "families": [
    "Twin Cam"
   ],

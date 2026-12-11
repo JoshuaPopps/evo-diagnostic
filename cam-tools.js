@@ -276,8 +276,10 @@
           '<button type="button" class="ed-btn" data-cam="' + esc(k) + '">Valve events &rarr;</button>';
       } else {
         var missing = [];
-        if (c.dur_i === null || c.dur_i === undefined) missing.push("duration");
-        if (c.lift_i === null || c.lift_i === undefined) missing.push("lift");
+        if (c.dur_i === null || c.dur_i === undefined) missing.push("intake duration");
+        if (c.dur_e === null || c.dur_e === undefined) missing.push("exhaust duration");
+        if (c.lift_i === null || c.lift_i === undefined) missing.push("intake lift");
+        if (c.lift_e === null || c.lift_e === undefined) missing.push("exhaust lift");
         if (c.lsa === null || c.lsa === undefined) missing.push("LSA");
         if (c.ic === null || c.ic === undefined) missing.push("intake closing");
         html += '<p class="warn">No published ' + esc(missing.join(", ")) +
@@ -421,20 +423,30 @@
         }).join("");
     }
 
+    /* One helper rebuilds the source label from the current motor +
+       rod selections, so neither citation wipes or duplicates the other. */
+    function refreshDcrSources() {
+      var m = MOTORS.filter(function (x) { return x.id === $("d-motor").value; })[0];
+      var r = RODS.filter(function (x) { return x.id === $("d-rod-preset").value; })[0];
+      var parts = [];
+      if (m) parts.push("Motor: " + m.source);
+      if (r) parts.push("Rod: " + r.source);
+      $("d-src").textContent = parts.join(" ");
+    }
+
     function applyMotor(id) {
       var m = MOTORS.filter(function (x) { return x.id === id; })[0];
-      if (!m) { $("d-src").textContent = ""; return; }
+      if (!m) { refreshDcrSources(); return; }
       $("d-bore").value = m.bore;
       $("d-stroke").value = m.stroke;
       $("d-scr").value = m.scr;
-      $("d-src").textContent = "Motor: " + m.source;
+      refreshDcrSources();
     }
 
     function applyRod(id) {
       var r = RODS.filter(function (x) { return x.id === id; })[0];
-      if (!r) return;
-      $("d-rod").value = r.length;
-      $("d-src").textContent = ($("d-src").textContent ? $("d-src").textContent + " " : "") + "Rod: " + r.source;
+      if (r) $("d-rod").value = r.length;
+      refreshDcrSources();
     }
 
     $("d-motor").addEventListener("change", function () { applyMotor($("d-motor").value); saveDcr(); });
@@ -512,7 +524,7 @@
       function row(label, va, vb, unit, fmtFn) {
         var f = fmtFn || function (x) { return fmt(x, 1); };
         var d = vb - va;
-        var ds = (d > 0 ? "+" : "") + fmt(d, 1);
+        var ds = (d > 0 ? "+" : "") + f(d); /* delta at the row's own precision — lift deltas need 3 decimals */
         var cls = d > 0 ? "ed-cam-delta-pos" : (d < 0 ? "ed-cam-delta-neg" : "");
         return "<tr><td><strong>" + label + "</strong></td><td class=\"num\">" + f(va) + unit +
           "</td><td class=\"num\">" + f(vb) + unit + "</td><td class=\"num " + cls + "\">" + ds + unit + "</td></tr>";
@@ -561,8 +573,16 @@
     renderEvents();
     renderCompare();
     if (dcrSaved) {
-      if (dcrSaved.motor) { $("d-motor").value = dcrSaved.motor; applyMotor(dcrSaved.motor); }
-      if (dcrSaved.rodPreset) { $("d-rod-preset").value = dcrSaved.rodPreset; }
+      if (dcrSaved.motor && MOTORS.some(function (m) { return m.id === dcrSaved.motor; })) {
+        $("d-motor").value = dcrSaved.motor; applyMotor(dcrSaved.motor);
+      } else if (dcrSaved.motor === "custom") {
+        $("d-motor").value = "custom"; refreshDcrSources();
+      } else if (dcrSaved.motor) {
+        /* Stale saved motor id: fall back to the default preset instead
+           of silently keeping mismatched bore/stroke/SCR values. */
+        $("d-motor").value = "evo-1340"; applyMotor("evo-1340");
+      }
+      if (dcrSaved.rodPreset) { $("d-rod-preset").value = dcrSaved.rodPreset; applyRod(dcrSaved.rodPreset); }
       if (dcrSaved.bore) $("d-bore").value = dcrSaved.bore;
       if (dcrSaved.stroke) $("d-stroke").value = dcrSaved.stroke;
       if (dcrSaved.scr) $("d-scr").value = dcrSaved.scr;

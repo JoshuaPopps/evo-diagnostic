@@ -51,7 +51,9 @@ test are what decide.
 - **Recalls tab** — NHTSA recalls (12 campaigns), technical service
   bulletins (83 rows, 1995–1999), and owner-complaint counts (61
   complaints across 14 component families), bundled in the app so it
-  works offline. Complaint counts are shown honestly at the component
+  works offline. The bundle is a snapshot built Nov 24, 2026 — the
+  Recalls tab shows that date; newer campaigns appear only when the
+  bundle is rebuilt. Complaint counts are shown honestly at the component
   family level, never as per-fault counts, and the app links out to
   nhtsa.gov/recalls for per-VIN repair status — no open API reports
   whether a specific VIN was fixed.
@@ -260,7 +262,7 @@ price, or labor value. The rules it follows:
 | `tire.js` | Tire date-code and size reading |
 | `pg-parts-core.js` | Shared parts-core (part numbers, fitment) |
 | `torque-tools.js` | Torque-tab tools (converter, job list, supplemental rows, specs, gaps) — folded in from the staged Torque & Spec Lookup, Dec 2026 |
-| `cam-data.js` | Cam catalog: 127 cams vendored verbatim from the Popps's Garage Dyno catalog, each with its published source; motor + rod presets |
+| `cam-data.js` | Cam catalog: 126 cams vendored from the Popps's Garage Dyno catalog (duplicate stock TC96/103 row collapsed Dec 11, 2026), each with its published source; motor + rod presets |
 | `cam-tools.js` | Cams-tab tools (valve events, dynamic compression, compare, reference) — folded in from the staged Camshaft Calculator, Dec 2026 |
 | `data/nhtsa-evo-bundle.json` | Bundled NHTSA recalls / TSBs / complaints |
 | `test.js` | 3585 tests — `node test.js` |

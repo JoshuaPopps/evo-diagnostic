@@ -5,6 +5,19 @@
   "use strict";
   const D = ED_DATA;
   const $ = (id) => document.getElementById(id);
+  /* Escape user-typed / imported text before it goes into innerHTML. */
+  const escHtml = (v) => String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  /* Optional modules, guarded like PartsCore/PG_SWUpdate: if a module
+     file ever fails to load, its feature says so instead of throwing. */
+  const Wizard = (typeof ED_Wizard !== "undefined") ? ED_Wizard : null;
+  const Scoring = (typeof ED_Scoring !== "undefined") ? ED_Scoring : null;
+  const Report = (typeof ED_Report !== "undefined") ? ED_Report : null;
+  const Handoff = (typeof ED_Handoff !== "undefined") ? ED_Handoff : null;
+  const NHTSAmod = (typeof ED_NHTSA !== "undefined") ? ED_NHTSA : null;
+  const Tire = (typeof ED_Tire !== "undefined") ? ED_Tire : null;
+  const VIN = (typeof ED_VIN !== "undefined") ? ED_VIN : null;
+  const Audio = (typeof ED_Audio !== "undefined") ? ED_Audio : null;
+  const Shop = (typeof ED_Shop !== "undefined") ? ED_Shop : null;
   /* Shared parts + torque core (pg-parts-core.js): every price and every
      FSM torque value comes from here — data.js holds only the keys (atlas
      part keys, torque table ids + slugs). Guarded like PG_SWUpdate: if
@@ -13,7 +26,7 @@
   const PartsCore = (typeof PG_PartsCore !== "undefined") ? PG_PartsCore : null;
   const store = {
     load() { try { return JSON.parse(localStorage.getItem("evo-diagnostic") || "{}"); } catch (e) { return {}; } },
-    save(s) { localStorage.setItem("evo-diagnostic", JSON.stringify(s)); }
+    save(s) { try { localStorage.setItem("evo-diagnostic", JSON.stringify(s)); } catch (e) { /* storage full/blocked: state just won't persist */ } }
   };
   let state = store.load();
   state.sessions = state.sessions || [];
@@ -66,7 +79,7 @@
   function gateNoteHtml(hidden) {
     const b = currentBike(); const y = currentBikeYear();
     return (hidden && b && y)
-      ? "<p class='ed-note'>Showing only the " + y + " checks for your " + b.name + " — other model years hidden.</p>"
+      ? "<p class='ed-note'>Showing only the " + y + " checks for your " + escHtml(b.name) + " — other model years hidden.</p>"
       : "";
   }
 
@@ -91,7 +104,7 @@
     const picked = addModelSel.value;
     const name = custom || picked;
     if (!name) { $("add-bike-status").textContent = "Pick a model or type a name first."; return; }
-    const bike = { id: "u" + Date.now(), name, base: picked || name, carb: null, timing: name };
+    const bike = { id: "u" + ((window.crypto && crypto.randomUUID) ? crypto.randomUUID() : Date.now() + "-" + Math.random().toString(36).slice(2)), name, base: picked || name, carb: null, timing: name };
     state.bikes.push(bike);
     state.bike = bike.id;
     store.save(state);
@@ -119,9 +132,10 @@
      and how urgent it is are shown back and saved with the diagnosis;
      they do not filter trees (no library data supports that). */
   $("wiz-go").addEventListener("click", () => {
+    if (!Wizard) { $("wiz-results").innerHTML = "<p class='ed-note'>The wizard module did not load — every tree is still below.</p>"; return; }
     const wizard = { area: $("wiz-area").value, when: $("wiz-when").value, urgency: $("wiz-urgency").value };
-    const suggested = ED_Wizard.suggest(wizard.area, wizard.urgency, D.trees);
-    const desc = ED_Wizard.describe(wizard.area, wizard.when, wizard.urgency);
+    const suggested = Wizard.suggest(wizard.area, wizard.urgency, D.trees);
+    const desc = Wizard.describe(wizard.area, wizard.when, wizard.urgency);
     const note = wizard.urgency === "roadside"
       ? "<p class='ed-note'>Roadside: if it is not safe to ride, do not ride — run the tree parked. Trees with a critical-urgency cause are listed first.</p>"
       : "";
@@ -141,16 +155,17 @@
      buttons open existing trees, and nothing new is diagnosed here. */
   const roadsideWizard = { area: "electrical", when: "always", urgency: "roadside" };
   function enterRoadside() {
+    if (!Wizard) { $("roadside-symptoms").innerHTML = "<p class='ed-note'>Roadside mode is not available — the wizard module did not load. The trees below still work.</p>"; $("roadside-view").style.display = "block"; return; }
     $("wizard-card").style.display = "none";
     $("resume-banner").style.display = "none";
     $("tree-list").style.display = "none";
     $("tree-kicker").style.display = "none";
-    $("roadside-symptoms").innerHTML = ED_Wizard.ROADSIDE_SYMPTOMS.map((s) =>
+    $("roadside-symptoms").innerHTML = Wizard.ROADSIDE_SYMPTOMS.map((s) =>
       "<button class='ed-roadside-btn' data-roadside='" + s.id + "'><b>" + s.label + "</b><span class='ed-note'>" + s.sub + "</span></button>").join("");
-    $("roadside-others").innerHTML = ED_Wizard.roadside(D.trees).others.map((t) =>
+    $("roadside-others").innerHTML = Wizard.roadside(D.trees).others.map((t) =>
       "<button class='ed-tree-btn' data-roadside-tree='" + t.id + "'><span class='tree-main'><b>" + t.title + "</b><span class='tree-sys'>" + t.system + "</span></span><span class='tree-chev' aria-hidden='true'>›</span></button>").join("");
     $("roadside-symptoms").querySelectorAll("[data-roadside]").forEach((btn) => btn.addEventListener("click", () => {
-      const s = ED_Wizard.ROADSIDE_SYMPTOMS.find((x) => x.id === btn.dataset.roadside);
+      const s = Wizard.ROADSIDE_SYMPTOMS.find((x) => x.id === btn.dataset.roadside);
       const t = s && D.trees.find((x) => x.id === s.tree);
       if (t) startTree(t, roadsideWizard);
     }));
@@ -183,7 +198,7 @@
     $("session-testcase").textContent = t.test_case || "";
     $("photo-preview").innerHTML = "";
     renderStep();
-    $("session").scrollIntoView();
+    $("session").scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
   /* ---------- resumable trees (batch 2): progress is saved to localStorage
      on every answer (and on start). Reopening the app offers Resume on an
@@ -210,7 +225,7 @@
     const t = D.trees.find((x) => x.id === p.tree);
     if (!t) { state.in_progress = null; store.save(state); banner.style.display = "none"; return; }
     $("resume-text").textContent = t.title + " — step " + (Math.min(p.step, t.steps.length - 1) + 1) + " of " + t.steps.length +
-      (p.wizard ? " (" + ED_Wizard.describe(p.wizard.area, p.wizard.when, p.wizard.urgency) + ")" : "") +
+      (p.wizard && Wizard ? " (" + Wizard.describe(p.wizard.area, p.wizard.when, p.wizard.urgency) + ")" : "") +
       ", started " + new Date(p.started || Date.now()).toLocaleString() + ".";
     banner.style.display = "block";
   }
@@ -231,7 +246,7 @@
     $("photo-preview").innerHTML = "";
     $("resume-banner").style.display = "none";
     renderStep();
-    $("session").scrollIntoView();
+    $("session").scrollIntoView({ behavior: "smooth", block: "nearest" });
   });
   $("resume-discard").addEventListener("click", () => { clearProgress(); });
   $("abandon-tree").addEventListener("click", () => {
@@ -257,11 +272,12 @@
     $("ans-no").addEventListener("click", () => answer(false));
   }
   function answer(yes) {
+    if (!current) return; // stale click after the tree finished
     const t = current.tree;
     if (current.step >= t.steps.length) return; // stale click after the tree finished
     const s = t.steps[current.step];
     current.answers.push({ q: s.q, a: yes ? "yes" : "no" });
-    current.weights = ED_Scoring.applyAnswer(current.weights, t.causes, s.yes, yes);
+    if (Scoring) current.weights = Scoring.applyAnswer(current.weights, t.causes, s.yes, yes);
     current.step++;
     saveProgress();
     renderStep();
@@ -275,7 +291,7 @@
     const parts = String(iso || "").split("-");
     if (parts.length !== 3) return String(iso || "");
     const m = parseInt(parts[1], 10);
-    return months[m - 1] + " " + parseInt(parts[2], 10) + ", " + parts[0];
+    return (months[m - 1] || "") + " " + parseInt(parts[2], 10) + ", " + parts[0];
   }
   function priceHtml(keys) {
     if (!PartsCore) return "";
@@ -301,7 +317,8 @@
     });
     const multi = Array.isArray(keys) && keys.length > 1;
     const label = multi ? "Parts that fix this (the test says which one):" : "Part:";
-    const diy = priced.length === 1
+    const diy = priced.length === 0 ? ""
+      : priced.length === 1
       ? "DIY about $" + priced[0].price.toFixed(2) + " in parts"
       : "DIY $" + Math.min(...priced.map((r) => r.price)).toFixed(2) + "–$" + Math.max(...priced.map((r) => r.price)).toFixed(2) + " in parts, depending which one the test points to";
     return "<br>" + label + " " + lines.join("<br>") + "<br>" + diy + " · Shop: parts + ask your shop for labor — no shop publishes a labor rate for this.";
@@ -332,12 +349,12 @@
       gateNoteHtml(anyGated);
     ranked.forEach((c, i) => {
       const pct = Math.round((c.score / total) * 100);
-      const nhtsa = bundle ? ED_NHTSA.complaintForCause(bundle.complaint_counts_by_component, t.system, c.cause) : null;
+      const nhtsa = (bundle && NHTSAmod) ? NHTSAmod.complaintForCause(bundle.complaint_counts_by_component, t.system, c.cause) : null;
       html += "<div class='ed-cause " + c.urgency + "'><b>" + c.cause + "</b> — " + pct + "%" +
         "<br>Confirming test: " + gated[i].text +
         "<br>Fix: " + c.fix +
         (c.source ? "<br><span class='ed-note'>Source: " + c.source + "</span>" : "") +
-        (nhtsa ? "<br><span class='ed-note'>NHTSA: " + ED_NHTSA.complaintLabel(nhtsa) + " — of " + bundle.complaint_total + " owner complaints in the bundle.</span>" : "") +
+        (nhtsa ? "<br><span class='ed-note'>NHTSA: " + NHTSAmod.complaintLabel(nhtsa) + " — of " + bundle.complaint_total + " owner complaints in the bundle.</span>" : "") +
         (c.part ? priceHtml(c.part) : "") +
         "<br>Urgency: " + c.urgency + "</div>";
     });
@@ -355,13 +372,19 @@
     $("copy-diag").addEventListener("click", () => copyDiagnosis(t, ranked, verdict.text));
     $("send-carb").addEventListener("click", () => sendDiagnosis(t, ranked, verdict.text, "diagnosis-to-carb"));
     $("send-log").addEventListener("click", () => sendDiagnosis(t, ranked, verdict.text, "diagnosis-to-task"));
+    const savedAnswers = current.answers, savedWizard = current.wizard || null;
+    let diagSaved = false;
     $("save-diag").addEventListener("click", () => {
-      state.sessions.push({ when: new Date().toISOString(), bike: state.bike, tree: t.id, answers: current.answers, ranked: ranked.map((c) => c.cause), verdict: verdict.text, result: top.cause, wizard: current.wizard || null });
+      if (diagSaved) return; // double-tap must not write duplicate history
+      diagSaved = true;
+      state.sessions.push({ when: new Date().toISOString(), bike: state.bike, tree: t.id, answers: savedAnswers, ranked: ranked.map((c) => c.cause), verdict: verdict.text, result: top.cause, wizard: savedWizard });
       store.save(state);
       renderHistory();
       $("save-diag").textContent = "Saved";
+      $("save-diag").disabled = true;
     });
-    res.scrollIntoView();
+    current = null; // finished: no in-progress tree left to answer or re-save
+    res.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
   /* ---------- shareable report (batch 2): plain text, built by ED_Report —
      bike, date, symptom, severity, safe-to-ride verdict, ranked causes
@@ -369,7 +392,8 @@
      fallback. No PDF, no network. */
   function buildReportText(t, ranked, verdict) {
     const bike = allBikes().find((b) => b.id === state.bike);
-    return ED_Report.build({
+    if (!Report) return "Evo Diagnostic — " + (bike ? bike.name : state.bike) + "\n" + t.title + "\n" + verdict + "\n" + ranked.map((c, i) => (i + 1) + ". " + c.cause).join("\n");
+    return Report.build({
       bike: bike ? bike.name : state.bike,
       date: new Date().toLocaleString(),
       tree: t, ranked, verdict
@@ -390,9 +414,23 @@
   function sendDiagnosis(t, ranked, verdict, kind) {
     const top = ranked[0];
     const bike = allBikes().find((b) => b.id === state.bike);
-    const url = ED_Handoff.buildUrl(kind, { rosterKey: state.bike, name: bike ? bike.name : state.bike }, t, top, ranked, verdict);
+    if (!Handoff) { alert("Handoff is not available — the handoff module did not load. Copy the report instead."); return; }
+    const url = Handoff.buildUrl(kind, { rosterKey: state.bike, name: bike ? bike.name : state.bike }, t, top, ranked, verdict);
     window.location.href = url;
   }
+
+  /* Schematics are 420-unit viewBoxes with 10-13px text — illegible at
+     phone width. Render them wider than the card and scroll sideways. */
+  document.querySelectorAll('svg[viewBox^="0 0 420"]').forEach((svg) => {
+    const wrap = document.createElement("div");
+    wrap.className = "ed-schematic-scroll";
+    svg.parentNode.insertBefore(wrap, svg);
+    wrap.appendChild(svg);
+    const hint = document.createElement("p");
+    hint.className = "ed-note";
+    hint.textContent = "Diagram is enlarged — scroll sideways to read it. Tap a labeled box for the part.";
+    wrap.parentNode.insertBefore(hint, wrap.nextSibling);
+  });
 
   /* ---------- atlas: tap-to-identify ---------- */
   document.querySelectorAll(".ed-part").forEach((el) => {
@@ -435,6 +473,7 @@
         "This is a rough average of the whole photo, not a lab reading — lighting changes everything. " +
         "As a plug read: " + plug + "</p>";
     };
+    img.onloadend = () => { if (img.src.indexOf("blob:") === 0) URL.revokeObjectURL(img.src); };
     img.src = URL.createObjectURL(f);
   });
 
@@ -474,7 +513,7 @@
   $("local-list").innerHTML = D.local_shops.map((s) =>
     "<div class='ed-cause'><b>" + s.name + "</b> — " + s.kind +
     "<br>" + s.address +
-    "<br><a href='tel:" + s.phone.replace(/[^0-9]/g, "") + "'>" + s.phone + "</a>" +
+    (s.phone ? "<br><a href='tel:" + String(s.phone).replace(/[^0-9]/g, "") + "'>" + s.phone + "</a>" : "") +
     (s.url ? " · <a href='" + s.url + "'>Website</a>" : "") +
     "<br><span class='ed-note'>" + s.note + "</span></div>").join("");
 
@@ -518,12 +557,13 @@
   let listening = false;
   $("rpm-start").addEventListener("click", () => {
     if (listening) return;
+    if (!Audio) { $("rpm-verdict").textContent = "The audio module did not load — the RPM meter is not available."; return; }
     listening = true;
-    const ok = ED_Audio.start((rpm) => {
+    const ok = Audio.start((rpm) => {
       $("rpm").textContent = rpm == null ? "—" : rpm;
       if (rpm != null) {
         $("rpm-bar").style.width = Math.min(100, (rpm / 2000) * 100) + "%";
-        const v = ED_Audio.inIdleSpec(rpm, D.specs.idle_rpm);
+        const v = Audio.inIdleSpec(rpm, D.specs.idle_rpm);
         $("rpm-verdict").textContent = v === "in-spec" ? "In spec: 1000-1050 rpm. That is a healthy Evo idle."
           : v === "low" ? "Below the 1000-1050 rpm factory idle. Check the idle speed screw and the lean-idle tree."
           : "Above the 1000-1050 rpm factory idle. Check for an intake leak or a stuck enrichener.";
@@ -533,22 +573,29 @@
     }, (err) => { $("rpm-verdict").textContent = err; listening = false; });
     if (!ok) listening = false;
   });
-  $("rpm-stop").addEventListener("click", () => { ED_Audio.stop(); listening = false; $("rpm").textContent = "—"; });
+  $("rpm-stop").addEventListener("click", () => { if (Audio) Audio.stop(); listening = false; $("rpm").textContent = "—"; });
 
   $("quick-start").addEventListener("click", () => {
+    if (listening) { $("quick-status").textContent = "Already listening — stop the current listen first."; return; }
+    if (!Audio) { $("quick-status").textContent = "The audio module did not load — quick-listen is not available."; return; }
+    listening = true;
     $("quick-status").textContent = "Listening for 10 seconds — hold still near the exhaust…";
     $("quick-results").innerHTML = "";
     const samples = [];
     const specFrames = [];
     let specSr = 0, specFft = 0;
-    ED_Audio.start((rpm) => { if (rpm != null) samples.push(rpm); }, (err) => { $("quick-status").textContent = err; },
+    let quickTimer = null;
+    const quickOk = Audio.start((rpm) => { if (rpm != null) samples.push(rpm); },
+      (err) => { $("quick-status").textContent = err; listening = false; if (quickTimer) clearTimeout(quickTimer); },
       (frame, sr, fft) => { specFrames.push(frame); specSr = sr; specFft = fft; });
-    setTimeout(() => {
-      ED_Audio.stop();
+    if (!quickOk) { listening = false; return; }
+    quickTimer = setTimeout(() => {
+      Audio.stop();
+      listening = false;
       if (!samples.length) { $("quick-status").textContent = "No clear pulse in 10 seconds. Try again closer to the exhaust."; return; }
       const avg = Math.round(samples.reduce((a, b) => a + b, 0) / samples.length);
       const sd = Math.round(Math.sqrt(samples.reduce((a, b) => a + (b - avg) * (b - avg), 0) / samples.length));
-      const v = ED_Audio.inIdleSpec(avg, D.specs.idle_rpm);
+      const v = Audio.inIdleSpec(avg, D.specs.idle_rpm);
       const stable = sd < 40;
       const hints = [];
       if (!stable) hints.push({ s: "Misfire pops / uneven firing", test: "Plug + coil checks (see Ignition tree)" });
@@ -556,9 +603,9 @@
       if (v === "high") hints.push({ s: "Intake leak or stuck enrichener", test: "Carb-cleaner spray test at the seals" });
       hints.push({ s: "Lifter tick (half engine speed)", test: "Check lifter bleed-down and oil" });
       $("quick-status").textContent = "RPM " + avg + " (stability ±" + sd + " rpm) — " + (stable ? "steady idle" : "uneven idle") + ".";
-      const nowBands = ED_Audio.spectrumToBands(ED_Audio.averageSpectrum(specFrames), specSr, specFft);
+      const nowBands = Audio.spectrumToBands(Audio.averageSpectrum(specFrames), specSr, specFft);
       const base = state.baselines[state.bike];
-      const cmp = base ? ED_Audio.compareBaseline({ rpm: avg, sd, spectrum: nowBands }, base) : null;
+      const cmp = base ? Audio.compareBaseline({ rpm: avg, sd, spectrum: nowBands }, base) : null;
       $("quick-results").innerHTML = "<h3>Top likely sounds</h3><p class='ed-note'>Hints from 10 seconds of sound, never a verdict. Each names its confirming test.</p>" +
         (cmp ? "<div class='ed-verdict " + (cmp.verdict === "close" ? "ok" : "soon") + "'>vs your baseline: " + (cmp.rpmDelta >= 0 ? "+" : "") + cmp.rpmDelta + " rpm" + (cmp.sdDelta != null ? ", stability " + (cmp.sdDelta >= 0 ? "+" : "") + cmp.sdDelta : "") + " — " + cmp.text + "</div>" : "<p class='ed-note'>No baseline for this bike yet — save one in Healthy baselines and future listens compare against it.</p>") +
         spectrumHtml(cmp, base, nowBands) +
@@ -649,9 +696,10 @@
         stream.getTracks().forEach((t) => t.stop());
         const blob = new Blob(chunks, { type: rec.mimeType || "video/webm" });
         const url = URL.createObjectURL(blob);
+        if (preview.src && preview.src.indexOf("blob:") === 0) URL.revokeObjectURL(preview.src);
         preview.src = url; preview.style.display = "block";
         const bike = allBikes().find((b) => b.id === state.bike);
-        dl.innerHTML = "<a href='" + url + "' download='evo-clip-" + type + ".webm'>Download this clip</a> <span class='ed-note'>(" + type + ", " + (bike ? bike.name : "") + ", " + new Date().toLocaleString() + " — clips live in this visit only)</span>";
+        dl.innerHTML = "<a href='" + url + "' download='evo-clip-" + escHtml(type) + ".webm'>Download this clip</a> <span class='ed-note'>(" + escHtml(type) + ", " + escHtml(bike ? bike.name : "") + ", " + new Date().toLocaleString() + " — clips live in this visit only)</span>";
         status.textContent = "Recorded. Play it back, download it, and attach the file when you share a diagnosis.";
       };
       rec.start();
@@ -666,20 +714,27 @@
   });
 
   $("baseline-save").addEventListener("click", () => {
+    if (listening) { $("baseline-list").innerHTML = "<p class='ed-note'>Already listening — stop the current listen first.</p>"; return; }
+    if (!Audio) { $("baseline-list").innerHTML = "<p class='ed-note'>The audio module did not load — baselines are not available.</p>"; return; }
+    listening = true;
     $("baseline-list").innerHTML = "<p class='ed-note'>Recording 10 seconds of idle…</p>";
     const samples = [];
     const specFrames = [];
     let specSr = 0, specFft = 0;
-    ED_Audio.start((rpm) => { if (rpm != null) samples.push(rpm); }, (err) => { $("baseline-list").textContent = err; },
+    let baseTimer = null;
+    const baseOk = Audio.start((rpm) => { if (rpm != null) samples.push(rpm); },
+      (err) => { $("baseline-list").textContent = err; listening = false; if (baseTimer) clearTimeout(baseTimer); },
       (frame, sr, fft) => { specFrames.push(frame); specSr = sr; specFft = fft; });
-    setTimeout(() => {
-      ED_Audio.stop();
+    if (!baseOk) { listening = false; return; }
+    baseTimer = setTimeout(() => {
+      Audio.stop();
+      listening = false;
       if (!samples.length) { $("baseline-list").innerHTML = "<p class='ed-note'>No clear pulse. Try again closer to the exhaust.</p>"; return; }
       const avg = Math.round(samples.reduce((a, b) => a + b, 0) / samples.length);
       const sd = Math.round(Math.sqrt(samples.reduce((a, b) => a + (b - avg) * (b - avg), 0) / samples.length));
-      const spectrum = ED_Audio.spectrumToBands(ED_Audio.averageSpectrum(specFrames), specSr, specFft);
+      const spectrum = Audio.spectrumToBands(Audio.averageSpectrum(specFrames), specSr, specFft);
       state.baselines[state.bike] = { rpm: avg, sd, when: new Date().toISOString() };
-      if (spectrum) { state.baselines[state.bike].spectrum = spectrum; state.baselines[state.bike].spectrumVersion = ED_Audio.SPECTRUM_VERSION; }
+      if (spectrum) { state.baselines[state.bike].spectrum = spectrum; state.baselines[state.bike].spectrumVersion = Audio.SPECTRUM_VERSION; }
       store.save(state);
       renderBaselines();
     }, 10000);
@@ -688,7 +743,7 @@
     const el = $("baseline-list");
     const rows = Object.entries(state.baselines).map(([bid, b]) => {
       const bike = allBikes().find((x) => x.id === bid);
-      return "<p>" + (bike ? bike.name : bid) + ": " + b.rpm + " rpm" + (b.sd != null ? " (±" + b.sd + ")" : "") + ", recorded " + new Date(b.when).toLocaleDateString() +
+      return "<p>" + escHtml(bike ? bike.name : bid) + ": " + b.rpm + " rpm" + (b.sd != null ? " (±" + b.sd + ")" : "") + ", recorded " + new Date(b.when).toLocaleDateString() +
         (b.spectrum ? " · spectrum stored" : " · no spectrum yet — re-save to add one") + "</p>";
     });
     el.innerHTML = rows.length ? rows.join("") : "<p class='ed-note'>No baselines yet.</p>";
@@ -866,7 +921,7 @@
       renderTorqueJob();
     }));
     box.querySelectorAll(".tq-job-goto-seq").forEach((btn) => btn.addEventListener("click", () => {
-      $("torque-sequences").scrollIntoView();
+      $("torque-sequences").scrollIntoView({ behavior: "smooth", block: "nearest" });
     }));
   }
   function renderTorqueTemplates() {
@@ -909,12 +964,25 @@
     try {
       const data = JSON.parse(text);
       if (!data || !Array.isArray(data.items)) throw new Error("not a job list");
-      const clean = data.items.filter((it) => it && ((it.seq && typeof it.seq === "string") || (it.tableId && it.slug)))
-        .map((it) => ({ tableId: it.tableId || null, slug: it.slug || null, seq: it.seq || null, done: !!it.done }));
-      tqJob = { version: 1, items: clean };
+      if (!TorqueTools) throw new Error("torque tools unavailable");
+      const rows = torqueAllRows();
+      const seqs = PartsCore ? D.torque.sequences.map((id) => PartsCore.getTorqueSequence(id)).filter(Boolean) : [];
+      let items = [], skipped = 0;
+      data.items.forEach((it) => {
+        const item = (it && typeof it.seq === "string" && it.seq) ? { seq: it.seq }
+          : (it && typeof it.tableId === "string" && typeof it.slug === "string" && it.tableId && it.slug)
+            ? { tableId: it.tableId, slug: it.slug } : null;
+        if (!item || !TorqueTools.resolveJobItem(rows, seqs, item)) { skipped++; return; }
+        const before = items.length;
+        items = TorqueTools.jobAdd(items, item); // dedupes like manual add
+        if (items.length === before) skipped++;
+        else if (it.done) items[items.length - 1].done = true;
+      });
+      tqJob = { version: 1, items };
       tqSaveJSON(LS_TQ_JOB, tqJob);
       renderTorqueJob();
-      $("torque-job-msg").textContent = "Imported " + clean.length + " items.";
+      $("torque-job-msg").textContent = "Imported " + items.length + " items." +
+        (skipped ? " Skipped " + skipped + " duplicate or unknown item" + (skipped === 1 ? "" : "s") + "." : "");
     } catch (e) {
       $("torque-job-msg").textContent = "Import failed: that is not a torque job list JSON file.";
     }
@@ -954,8 +1022,12 @@
     const unit = $("tc-unit").value;
     const out = $("tc-out");
     if (!TorqueTools) { out.innerHTML = "<p class='ed-note'>Converter is not available — the torque tools module did not load.</p>"; return; }
-    if (raw === "" || !isFinite(value) || value < 0) {
-      out.innerHTML = "<p class='ed-note'>Type a torque value first (a number, zero or more).</p>";
+    if (!/^\d+(\.\d+)?$/.test(raw) || !isFinite(value) || value < 0) {
+      out.innerHTML = "<p class='ed-note'>Type a torque value first (a plain decimal number, zero or more).</p>";
+      return;
+    }
+    if (TorqueTools.convertTorque(value, unit, "ft-lb") > 1000) {
+      out.innerHTML = "<p class='ed-note'>That is over 1000 ft-lbs — bigger than any fastener here. Check the value and unit.</p>";
       return;
     }
     const all = TorqueTools.convertAll(value, unit);
@@ -1065,7 +1137,7 @@
      bolt ID, oil, compression ratio, carb CFM, sag, interchange, pre-ride,
      tire reader, unit converter, belt, clutch, primary chain, storage,
      brake pads, fork oil, first 500-mile service.
-     All reference numbers live in ED_DATA.shop; all math in ED_Shop. --- */
+     All reference numbers live in ED_DATA.shop; all math in Shop. --- */
   const SH = D.shop;
   /* 1. Plug reader */
   $("plug-reader").innerHTML =
@@ -1103,18 +1175,19 @@
     "<p class='ed-note'>Source: " + SH.gear_ratio.ref + "</p>" +
     "<p class='ed-note'><b>Book contradiction — read this:</b> " + SH.gear_ratio.flag + "</p>";
   function renderGear() {
+    if (!Shop) return;
     const comp = parseFloat($("gr-comp").value), clutch = parseFloat($("gr-clutch").value);
     const trans = parseFloat($("gr-trans").value), rear = parseFloat($("gr-rear").value);
     const gearIdx = parseInt($("gr-gear").value, 10) - 1;
     const yearSet = SH.gear_ratio.internal[parseInt($("gr-years").value, 10)];
     const tire = parseFloat($("gr-tire").value);
     const mph = parseFloat($("gr-speed").value), rpm = parseFloat($("gr-rpm").value);
-    const primary = ED_Shop.primaryRatio(comp, clutch);
-    const fin = ED_Shop.finalRatio(trans, rear);
+    const primary = Shop.primaryRatio(comp, clutch);
+    const fin = Shop.finalRatio(trans, rear);
     const internal = yearSet ? yearSet.gears[gearIdx] : null;
-    const overall = ED_Shop.overallRatio(primary, internal, fin);
-    const rpmAt = ED_Shop.rpmAtSpeed(mph, overall, tire);
-    const mphAt = ED_Shop.speedAtRpm(rpm, overall, tire);
+    const overall = Shop.overallRatio(primary, internal, fin);
+    const rpmAt = Shop.rpmAtSpeed(mph, overall, tire);
+    const mphAt = Shop.speedAtRpm(rpm, overall, tire);
     $("gr-result").innerHTML = (primary === null || fin === null || internal === null || overall === null)
       ? "<p>Enter all four sprocket counts to see the ratios.</p>"
       : "<div class='ed-cause'><b>Primary</b> " + clutch + "/" + comp + " = " + primary.toFixed(2) + " : 1" +
@@ -1142,7 +1215,8 @@
     SH.tap_drill.notes.map((n) => "<p class='ed-note'>" + n + "</p>").join("") +
     "<p class='ed-note'>Source: " + SH.tap_drill.ref + "</p>";
   function renderTap() {
-    $("td-inch-out").innerHTML = "<b>" + $("td-inch").value + "</b> — tap drill <b>" + ED_Shop.tapDrillInch($("td-inch").value, SH.tap_drill.inch) + "</b>";
+    if (!Shop) return;
+    $("td-inch-out").innerHTML = "<b>" + $("td-inch").value + "</b> — tap drill <b>" + Shop.tapDrillInch($("td-inch").value, SH.tap_drill.inch) + "</b>";
     const m = SH.tap_drill.metric.find((r) => r.thread === $("td-metric").value);
     $("td-metric-out").innerHTML = m ? "<b>M" + m.thread + "</b> — tap drill <b>" + m.drill + "</b> (" + m.decimal + " in)" : "";
   }
@@ -1162,12 +1236,13 @@
     "<p id='bi-m-out'></p>" +
     "<p class='ed-note'>SAE series (" + SH.bolt_id.sae.length + " threads) and metric series (" + SH.bolt_id.metric.length + " threads) come from the tap-drill tables. Source: " + SH.bolt_id.ref + "</p>";
   function renderBolt() {
+    if (!Shop) return;
     const sd = parseFloat($("bi-sae-dia").value), st = parseFloat($("bi-sae-tpi").value);
-    const hit = ED_Shop.boltIdSae(sd, st, SH.bolt_id.sae);
+    const hit = Shop.boltIdSae(sd, st, SH.bolt_id.sae);
     $("bi-sae-out").innerHTML = !$("bi-sae-dia").value || !$("bi-sae-tpi").value ? "" :
       hit ? "That measures as <b>" + hit + "</b>." : "No match in the library tables for " + sd + " in / " + st + " TPI — re-measure, or it is a thread outside these tables.";
     const md = parseFloat($("bi-m-dia").value), mp = parseFloat($("bi-m-pitch").value);
-    const mhit = ED_Shop.boltIdMetric(md, mp, SH.bolt_id.metric);
+    const mhit = Shop.boltIdMetric(md, mp, SH.bolt_id.metric);
     $("bi-m-out").innerHTML = !$("bi-m-dia").value || !$("bi-m-pitch").value ? "" :
       mhit ? "That measures as <b>M" + mhit + "</b>." : "No match in the library tables for M" + md + " x " + mp + " — re-measure, or it is a thread outside these tables.";
   }
@@ -1194,9 +1269,10 @@
     "<p class='ed-note'>" + SH.compression_ratio.note + "</p>" +
     "<p class='ed-note'>Source: " + SH.compression_ratio.ref + "</p>";
   function renderCr() {
+    if (!Shop) return;
     const bore = parseFloat($("cr-bore").value), stroke = parseFloat($("cr-stroke").value), chamber = parseFloat($("cr-chamber").value);
-    const swept = ED_Shop.sweptCcPerCyl(bore, stroke);
-    const ratio = ED_Shop.compressionRatio(bore, stroke, chamber);
+    const swept = Shop.sweptCcPerCyl(bore, stroke);
+    const ratio = Shop.compressionRatio(bore, stroke, chamber);
     $("cr-result").innerHTML = ratio === null ? "<p>Enter bore, stroke and a measured chamber volume.</p>"
       : "<div class='ed-cause'>Swept volume per cylinder: <b>" + swept.toFixed(1) + " cc</b> (" + (swept / 16.387).toFixed(2) + " cu. in.)" +
         "<br>Compression ratio: <b>" + ratio.toFixed(2) + " : 1</b></div>";
@@ -1213,7 +1289,8 @@
     "<p class='ed-note'>" + SH.carb_cfm.note + "</p>" +
     "<p class='ed-note'>Source: " + SH.carb_cfm.ref + "</p>";
   function renderCfm() {
-    const cfm = ED_Shop.carbCfm(parseFloat($("cfm-cid").value), parseFloat($("cfm-rpm").value), parseFloat($("cfm-ve").value));
+    if (!Shop) return;
+    const cfm = Shop.carbCfm(parseFloat($("cfm-cid").value), parseFloat($("cfm-rpm").value), parseFloat($("cfm-ve").value));
     $("cfm-result").innerHTML = cfm === null ? "<p>Enter displacement, rpm and VE (0-100%).</p>"
       : "<div class='ed-cause'>Airflow the engine needs: <b>" + cfm + " CFM</b></div>";
   }
@@ -1235,8 +1312,9 @@
     "<p class='ed-note'><b>No target here on purpose:</b> " + SH.sag.no_target + "</p>" +
     "<p class='ed-note'>Source: " + SH.sag.ref + "</p>";
   function renderSag() {
-    const f = ED_Shop.sagDrop(parseFloat($("sag-fu").value), parseFloat($("sag-fl").value));
-    const r = ED_Shop.sagDrop(parseFloat($("sag-ru").value), parseFloat($("sag-rl").value));
+    if (!Shop) return;
+    const f = Shop.sagDrop(parseFloat($("sag-fu").value), parseFloat($("sag-fl").value));
+    const r = Shop.sagDrop(parseFloat($("sag-ru").value), parseFloat($("sag-rl").value));
     $("sag-result").innerHTML =
       (f === null && r === null) ? "" :
       "<div class='ed-cause'>" +
@@ -1275,8 +1353,9 @@
     SH.tire_reader.notes.map((n) => "<p class='ed-note'>" + n + "</p>").join("") +
     "<p class='ed-note'>Source: " + SH.tire_reader.ref + "</p>";
   function renderTireReader() {
-    const size = ED_Shop.tireSizeDecode($("tr-sidewall").value, SH.tire_reader.alpha);
-    const svc = ED_Shop.tireServiceDecode($("tr-sidewall").value, SH.tire_reader.load_index, SH.tire_reader.speed_rating);
+    if (!Shop || !Tire) return;
+    const size = Shop.tireSizeDecode($("tr-sidewall").value, SH.tire_reader.alpha);
+    const svc = Shop.tireServiceDecode($("tr-sidewall").value, SH.tire_reader.load_index, SH.tire_reader.speed_rating);
     let html = "";
     if (size.error) {
       html = "<p>" + size.error + "</p>";
@@ -1298,7 +1377,7 @@
     }
     const dot = $("tr-dot").value.trim();
     if (dot) {
-      const d = ED_Tire.decode(dot, new Date());
+      const d = Tire.decode(dot, new Date());
       if (d.error) html += "<p>" + d.error + "</p>";
       else {
         const cls = d.verdict === "green" ? "ok" : d.verdict === "amber" ? "soon" : "no";
@@ -1321,6 +1400,7 @@
     UC.notes.map((n) => "<p class='ed-note'>" + n + "</p>").join("") +
     "<p class='ed-note'>Source: " + UC.ref + "</p>";
   function renderUcUnits() {
+    if (!Shop) return;
     const cat = UC.categories.find((c) => c.id === $("uc-cat").value) || UC.categories[0];
     $("uc-from").innerHTML = cat.units.map((u) => "<option value='" + u.code + "'>" + u.label + " (" + u.code + ")</option>").join("");
     $("uc-to").innerHTML = cat.units.map((u) => "<option value='" + u.code + "'>" + u.label + " (" + u.code + ")</option>").join("");
@@ -1332,9 +1412,10 @@
     renderUc();
   }
   function renderUc() {
+    if (!Shop) return;
     const cat = UC.categories.find((c) => c.id === $("uc-cat").value) || UC.categories[0];
     const v = parseFloat($("uc-value").value);
-    const out = ED_Shop.unitConvert(v, $("uc-from").value, $("uc-to").value, cat.units);
+    const out = Shop.unitConvert(v, $("uc-from").value, $("uc-to").value, cat.units);
     $("uc-result").innerHTML = out === null ? "<p>Enter a value and pick two units.</p>"
       : "<div class='ed-cause'><b>" + v + " " + $("uc-from").value + " = " + (Math.round(out * 10000) / 10000) + " " + $("uc-to").value + "</b></div>";
   }
@@ -1607,7 +1688,8 @@
 
   /* ---------- VIN (pure decode lives in vin.js, tested in test.js) ---------- */
   $("vin-decode").addEventListener("click", () => {
-    const r = ED_VIN.decode($("vin-input").value);
+    if (!VIN) { $("vin-result").innerHTML = "<p>The VIN module did not load.</p>"; return; }
+    const r = VIN.decode($("vin-input").value);
     const el = $("vin-result");
     if (r.error) { el.innerHTML = "<p>" + r.error + "</p>"; return; }
     el.innerHTML = "<p>Check digit: " + (r.checkDigitOk ? "valid" : "INVALID — expected " + r.checkDigit + ", found " + r.vin[8] + ". Double-check the VIN.") + "</p>" +
@@ -1621,7 +1703,8 @@
      from the 17-digit VIN above. Pure decode lives in vin.js, tested in
      test.js. Evo-era year codes never apply here. ---------- */
   $("knuck-decode").addEventListener("click", () => {
-    const r = ED_VIN.decodeKnucklehead($("knuck-input").value);
+    if (!VIN) { $("knuck-result").innerHTML = "<p>The VIN module did not load.</p>"; return; }
+    const r = VIN.decodeKnucklehead($("knuck-input").value);
     const el = $("knuck-result");
     if (r.error) { el.innerHTML = "<p>" + r.error + "</p>"; return; }
     el.innerHTML = "<p>Year: <b>" + r.year + "</b> (leading two digits &ldquo;" + r.yearDigits + "&rdquo;)</p>" +
@@ -1644,7 +1727,8 @@
   });
   $("tire-lookup").addEventListener("click", () => {
     const el = $("tire-result");
-    const r = ED_Tire.decode($("tire-input").value.trim());
+    if (!Tire) { $("tire-result").innerHTML = "<p>The tire module did not load.</p>"; return; }
+    const r = Tire.decode($("tire-input").value.trim());
     if (r.error) { el.innerHTML = "<p>" + r.error + "</p>"; return; }
     const cls = r.verdict === "green" ? "ok" : r.verdict === "amber" ? "soon" : "no";
     el.innerHTML = "<div class='ed-verdict " + cls + "'>" + r.text + "</div>" +
@@ -1652,19 +1736,33 @@
   });
 
   /* ---------- recalls ---------- */
-  let bundle = null;
-  fetch("data/nhtsa-evo-bundle.json").then((r) => r.json()).then((j) => { bundle = j; }).catch(() => {});
+  let bundle = null, bundleFailed = false;
+  fetch("data/nhtsa-evo-bundle.json")
+    .then((r) => { if (!r.ok) throw new Error("bundle fetch " + r.status); return r.json(); })
+    .then((j) => {
+      bundle = j;
+      const note = $("recall-bundle-date");
+      if (note && j.built) note.textContent = "Recall data as of " + formatCheckDate(j.built) + " — bundled snapshot, not live. Newer campaigns will not appear until the bundle is rebuilt.";
+    })
+    .catch(() => { bundleFailed = true; });
   $("recall-lookup").addEventListener("click", () => {
     const el = $("recall-results");
-    if (!bundle) { el.innerHTML = "<p class='ed-note'>Bundle still loading — tap again in a moment.</p>"; return; }
+    if (!bundle) {
+      el.innerHTML = bundleFailed
+        ? "<p class='ed-note'>The recall bundle failed to load — recalls, bulletins and complaint counts are unavailable. Check per-VIN at nhtsa.gov/recalls.</p>"
+        : "<p class='ed-note'>Bundle still loading — tap again in a moment.</p>";
+      return;
+    }
+    if (!NHTSAmod) { el.innerHTML = "<p class='ed-note'>The recalls module did not load.</p>"; return; }
     const model = $("recall-model").value;
     const year = parseInt($("recall-year").value, 10);
     const hits = bundle.recalls.filter((r) => r.model === model && r.model_years.includes(year));
-    const tsbs = ED_NHTSA.matchTsbs(bundle.tsbs_harley_1995_1999, year);
-    const unyearned = ED_NHTSA.unyearnedCount(bundle.tsbs_harley_1995_1999);
-    const bars = ED_NHTSA.complaintBars(bundle.complaint_counts_by_component);
+    const tsbs = NHTSAmod.matchTsbs(bundle.tsbs_harley_1995_1999, year);
+    const unyearned = NHTSAmod.unyearnedCount(bundle.tsbs_harley_1995_1999);
+    const bars = NHTSAmod.complaintBars(bundle.complaint_counts_by_component);
     const maxBar = bars.length ? bars[0].count : 1;
-    let html = "<h3>Recalls — " + model + " " + (year || "?") + "</h3>";
+    let html = "<h3>Recalls — " + escHtml(model) + " " + (year || "?") + "</h3>" +
+      (bundle.built ? "<p class='ed-note'>Recall data as of " + formatCheckDate(bundle.built) + " — bundled snapshot, not live.</p>" : "");
     html += hits.length ? hits.map((r) =>
       "<div class='ed-cause'><b>" + r.campaign + "</b> — " + (r.component || "") +
       "<br>" + (r.summary || "") +
@@ -1696,7 +1794,7 @@
     const filterSel = $("history-bike");
     const cur = filterSel.value || "";
     filterSel.innerHTML = "<option value=''>All bikes</option>" +
-      allBikes().map((b) => "<option value='" + b.id + "'" + (b.id === cur ? " selected" : "") + ">" + b.name + "</option>").join("");
+      allBikes().map((b) => "<option value='" + escHtml(b.id) + "'" + (b.id === cur ? " selected" : "") + ">" + escHtml(b.name) + "</option>").join("");
     if (!state.sessions.length) {
       el.innerHTML = "<p class='ed-note'>No saved sessions yet — run a tree and tap Save session.</p>";
       detail.innerHTML = "";
@@ -1711,19 +1809,19 @@
     el.innerHTML = rows.map((r) => {
       const bike = allBikes().find((b) => b.id === r.s.bike);
       const tree = D.trees.find((t) => t.id === r.s.tree);
-      return "<button class='ed-tree-btn' data-hist='" + r.i + "'><span class='tree-main'><b>" + (tree ? tree.title : r.s.tree) + "</b><span class='ed-note'>" + (bike ? bike.name : r.s.bike) + " · " + new Date(r.s.when).toLocaleString() + " · top cause: " + (r.s.ranked && r.s.ranked[0] ? r.s.ranked[0] : "—") + "</span></span><span class='tree-chev' aria-hidden='true'>›</span></button>";
+      return "<button class='ed-tree-btn' data-hist='" + r.i + "'><span class='tree-main'><b>" + escHtml(tree ? tree.title : r.s.tree) + "</b><span class='ed-note'>" + escHtml(bike ? bike.name : r.s.bike) + " · " + new Date(r.s.when).toLocaleString() + " · top cause: " + escHtml(r.s.ranked && r.s.ranked[0] ? r.s.ranked[0] : "—") + "</span></span><span class='tree-chev' aria-hidden='true'>›</span></button>";
     }).reverse().join("");
     el.querySelectorAll("[data-hist]").forEach((btn) => btn.addEventListener("click", () => {
       viewedHist = parseInt(btn.dataset.hist, 10);
       const s = state.sessions[viewedHist];
       const tree = D.trees.find((t) => t.id === s.tree);
       const bike = allBikes().find((b) => b.id === s.bike);
-      detail.innerHTML = "<h3>" + (tree ? tree.title : s.tree) + " — " + (bike ? bike.name : s.bike) + "</h3>" +
+      detail.innerHTML = "<h3>" + escHtml(tree ? tree.title : s.tree) + " — " + escHtml(bike ? bike.name : s.bike) + "</h3>" +
         "<p class='ed-note'>" + new Date(s.when).toLocaleString() + "</p>" +
-        (s.verdict ? "<p><b>Safe to ride?</b> " + s.verdict + "</p>" : "") +
-        (s.wizard ? "<p class='ed-note'>Wizard: " + ED_Wizard.describe(s.wizard.area, s.wizard.when, s.wizard.urgency) + "</p>" : "") +
-        (s.answers || []).map((a) => "<p>" + a.q + "<br><b>" + a.a + "</b></p>").join("") +
-        "<p><b>Ranked causes:</b><br>" + (s.ranked || []).map((c, i) => (i + 1) + ". " + c).join("<br>") + "</p>" +
+        (s.verdict ? "<p><b>Safe to ride?</b> " + escHtml(s.verdict) + "</p>" : "") +
+        (s.wizard && Wizard ? "<p class='ed-note'>Wizard: " + escHtml(Wizard.describe(s.wizard.area, s.wizard.when, s.wizard.urgency)) + "</p>" : "") +
+        (s.answers || []).map((a) => "<p>" + escHtml(a.q) + "<br><b>" + escHtml(a.a) + "</b></p>").join("") +
+        "<p><b>Ranked causes:</b><br>" + (s.ranked || []).map((c, i) => (i + 1) + ". " + escHtml(c)).join("<br>") + "</p>" +
         "<button class='ed-btn ghost' id='hist-delete'>Delete this entry</button>";
       $("hist-delete").addEventListener("click", () => {
         state.sessions.splice(viewedHist, 1);
@@ -1742,7 +1840,9 @@
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
     a.download = "evo-diagnostic-export.json";
+    document.body.appendChild(a);
     a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
   });
   $("import-btn").addEventListener("click", () => $("import").click());
   $("import").addEventListener("change", (e) => {

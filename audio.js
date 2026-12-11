@@ -55,13 +55,17 @@ const ED_Audio = (() => {
      rate and the fftSize, so a 10-second capture can average the spectrum
      for a baseline or a comparison. */
   let ctx = null, analyser = null, stream = null, timer = null, buf = null, freqBuf = null;
+  let session = 0; // bumped on every start/stop so a late mic grant can't resurrect a stopped session
   function start(onRpm, onError, onSpectrum) {
+    stop(); // never run two mic sessions at once — the first would orphan its interval + stream
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
       onError && onError("This browser does not support microphone capture.");
       return false;
     }
+    const mine = ++session;
     navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false } })
       .then((s) => {
+        if (mine !== session) { s.getTracks().forEach((t) => t.stop()); return; }
         stream = s;
         ctx = new (window.AudioContext || window.webkitAudioContext)();
         const src = ctx.createMediaStreamSource(stream);
@@ -80,10 +84,11 @@ const ED_Audio = (() => {
           }
         }, 500);
       })
-      .catch((e) => onError && onError("Microphone unavailable: " + (e && e.message ? e.message : e)));
+      .catch((e) => { if (mine === session) onError && onError("Microphone unavailable: " + (e && e.message ? e.message : e)); });
     return true;
   }
   function stop() {
+    session++;
     if (timer) clearInterval(timer);
     timer = null;
     if (stream) stream.getTracks().forEach((t) => t.stop());

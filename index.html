@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="styles.css">
 <style>
   .ed-wrap{max-width:860px;margin:0 auto;padding:0 14px 90px}
-  .ed-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:16px 0 4px}
+  .ed-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:16px 0 4px}
   .ed-tab{min-height:44px;display:flex;align-items:center;justify-content:center;padding:8px 4px;border:1px solid #2b2b33;border-radius:8px;background:#121218;color:#eee;cursor:pointer;font:inherit;font-size:15px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
   .ed-tab[aria-selected="true"]{background:var(--purple,#9d6bff);color:#070709;border-color:var(--purple,#9d6bff)}
   .ed-panel{display:none}
@@ -48,7 +48,7 @@
   .ed-part:hover text{fill:#fff}
   .ed-photo-map{position:relative}
   .ed-photo-map img{display:block;width:100%}
-  .ed-photo-spot{position:absolute;padding:0;background:transparent;border:2px dashed rgba(157,107,255,.45);border-radius:8px;cursor:pointer}
+  .ed-photo-spot{position:absolute;padding:0;min-width:44px;min-height:44px;background:transparent;border:2px dashed rgba(157,107,255,.45);border-radius:8px;cursor:pointer}
   .ed-photo-spot:hover,.ed-photo-spot:focus-visible{border:2px solid var(--purple,#9d6bff);background:rgba(157,107,255,.12);outline:none}
   video.ed-clip{max-width:100%;border-radius:8px}
   .ed-bar-row{display:flex;align-items:center;gap:8px;margin:4px 0}
@@ -57,6 +57,8 @@
   .ed-bar-row .ed-bar-track>div{height:100%;background:var(--purple,#9d6bff)}
   .ed-safety{border-left:4px solid #f5a524;padding:10px 12px;margin:8px 0;background:#1a1a10;border-radius:0 8px 8px 0}
   .ed-safety b{color:#ffe1a1}
+  .ed-schematic-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .ed-schematic-scroll svg{min-width:600px}
   /* House buttons jump 2px on :hover — on a touch-first app that shift sticks after a tap and looks broken. Hold our buttons still. */
   .ed-btn:hover, .ed-tree-btn:hover, .ed-tab:hover { transform: none !important; }
   /* Torque tab (v26): star + job-list buttons on torque rows, job-list check-offs. */
@@ -458,6 +460,7 @@
     <div class="ed-card">
       <h3>Recalls &amp; service bulletins</h3>
       <p class="ed-note">Offline bundle from NHTSA (U.S. federal public domain). 12 recall campaigns 1986&ndash;1999, 83 Harley bulletins 1995&ndash;1999, 61 owner complaints counted by component. No open API can say whether a specific VIN already had a recall fixed — check <a href="https://www.nhtsa.gov/recalls">nhtsa.gov/recalls</a> or a dealer for that.</p>
+      <p class="ed-note" id="recall-bundle-date">Recall data as of Nov 24, 2026 — bundled snapshot, not live. Newer campaigns will not appear until the bundle is rebuilt.</p>
       <label for="recall-model">Model family</label>
       <select id="recall-model">
         <option>FL</option><option>SOFTAIL</option><option>FX</option><option>FXR</option><option>DYNA</option><option>SPORTSTER</option><option>XL</option>
@@ -576,7 +579,7 @@
   <section class="ed-panel" id="panel-cams">
     <div class="ed-card" id="cam-catalog-card">
       <h3>Cam catalog</h3>
-      <p class="ed-note">118 cams with complete published numbers (duration, lift, lobe separation, intake closing) — 41 Evolution Big Twin, 18 Evolution Sportster, 58 Twin Cam, 1 Milwaukee-Eight. Nine more are listed with what is missing, so a gap reads as a gap. Durations are measured at the lift shown: Harley measures at .053 in., most aftermarket cards at .050 in.</p>
+      <p class="ed-note">118 cams with complete published numbers (duration, lift, lobe separation, intake closing) — 41 Evolution Big Twin, 18 Evolution Sportster, 58 Twin Cam, 1 Milwaukee-Eight. Eight more are listed with what is missing, so a gap reads as a gap. Durations are measured at the lift shown: Harley measures at .053 in., most aftermarket cards at .050 in.</p>
       <div class="grid2">
         <div>
           <label for="c-search">Search</label>
@@ -656,7 +659,7 @@
       <div id="cam-meanings"></div>
       <h4>Where the numbers come from</h4>
       <ul>
-        <li><strong>Cam catalog</strong> — 127 cams, vendored verbatim from the Popps&rsquo;s Garage Dyno catalog (dyno.js DATA.CAMS). Each record keeps its published source: V-Twin catalog pages, Nightrider master cam tables, Andrews / S&amp;S / Wood / Feuling / Leinweber catalogs, and the factory figures where they exist. Nothing is estimated.</li>
+        <li><strong>Cam catalog</strong> — 126 cams, vendored from the Popps&rsquo;s Garage Dyno catalog (dyno.js DATA.CAMS; the duplicate stock Twin Cam 96/103 row was collapsed to one on Dec 11, 2026). Each record keeps its published source: V-Twin catalog pages, Nightrider master cam tables, Andrews / S&amp;S / Wood / Feuling / Leinweber catalogs, and the factory figures where they exist. Nothing is estimated.</li>
         <li><strong>Motor presets</strong> — bore, stroke, and static compression from the manuals in the garage library: Evo 1340 from FSM #99482-98 &sect;1; Sportster 883/1100/1200/1200S from Clymer Sportster 1986–2003 Table 1 (p. 193); Twin Cam 88/103 from Clymer Softail 2000–2005 Table 1 (p. 199) and Touring 1999–2005 Table 6 (p. 583). Each preset names its source in the app.</li>
         <li><strong>Rod lengths</strong> — the factory manuals do not publish rod length, so these come from S&amp;S Cycle publications: Big Twin stock 7.440 in. center-to-center (&ldquo;equals stock Big Twin rods from 1974–&rsquo;99&rdquo;, S&amp;S Sidewinder manual); Twin Cam 2007-up stock 7.659 in. (S&amp;S / Biker&rsquo;s Choice catalog). Anything else, you measure or check your build sheet.</li>
         <li><strong>The math</strong> — standard cam-timing arithmetic: intake centerline = IVC + 180 &minus; duration/2; exhaust centerline = 2 &times; LSA &minus; intake centerline; overlap = IVO + EVC. Dynamic compression is the trapped-volume method: piston height at intake closing from slider-crank geometry, trapped volume over clearance volume. The test suite re-derives every catalog cam&rsquo;s intake closing point from its computed events, so a wrong formula fails loudly instead of shipping a wrong number.</li>
@@ -866,7 +869,7 @@
     </div>
     <div class="ed-card">
       <h3>Sources &amp; credits</h3>
-      <p class="ed-note">Specs and procedures: FSM #99482-98 (1997&ndash;98 Softail Service Manual), 1984&ndash;1999 Softail Repair Manual, S&amp;S instruction 51-1012, Easyriders ER_153 / ER_166, factory bulletin P-20 (Nov 18, 1991). Knucklehead serial decode and tire pressures: Knucklehead 1940&ndash;1947 Service Manual, p. 3. Shop tab: plug conditions (Repair Manual Ch. 3, p. 112), tap drill (Repair Manual Table 7, p. 32; Clymer Table 11, pp. 33&ndash;34), gear ratios (FSM §6 p. 6-1; Clymer five-speed specs), oil grades (FSM §1 p. 1-9), compression ratios (Repair Manual Ch. 5 p. 179; Sportster p. 193), wire gauges and breaker ratings (FSM §8 p. 8-1; App. A Table 2), pre-ride checks (Clymer Ch. 3, p. 74; Sportster Ch. 3, pp. 113&ndash;114), shock preload (FSM §2 p. 2-73), drive belt (FSM §1 pp. 1-43&ndash;1-44), clutch adjustment (FSM §1 p. 1-40), primary chain (FSM §1 pp. 1-38&ndash;1-39), storage (FSM §1 p. 1-8), brake pads (FSM §2 pp. 2-40&ndash;2-43, 2-47&ndash;2-48), fork oil (FSM §1 p. 1-42; fluid §1 p. 1-9; capacities §1 p. 1-36), first 500-mile service (FSM §1 p. 1-1; Scheduled Service Table pp. 1-34&ndash;1-37), engine oil (FSM §1 p. 1-38), transmission lubricant (FSM §1 p. 1-41), primary chaincase lubricant (FSM §1 pp. 1-39&ndash;1-40), brake fluid bleed (FSM §2 p. 2-49; reservoir §1 p. 1-42), CV carburetor rebuild (FSM §4 pp. 4-14–4-18). Cam catalog: 127 cams vendored from the Popps&rsquo;s Garage Dyno catalog, each with its published source; motor presets from FSM #99482-98 §1 and Clymer tables; rod lengths from S&amp;S publications — see the Cams tab Reference card. Recalls, bulletins and complaint counts: NHTSA (U.S. federal public domain). Photos: Wikimedia Commons, credited on each photo. Diagrams are hand-traced simplifications, never factory art. Torque and spec values are published facts, each labeled with its source; unverified items stay flagged.</p>
+      <p class="ed-note">Specs and procedures: FSM #99482-98 (1997&ndash;98 Softail Service Manual), 1984&ndash;1999 Softail Repair Manual, S&amp;S instruction 51-1012, Easyriders ER_153 / ER_166, factory bulletin P-20 (Nov 18, 1991). Knucklehead serial decode and tire pressures: Knucklehead 1940&ndash;1947 Service Manual, p. 3. Shop tab: plug conditions (Repair Manual Ch. 3, p. 112), tap drill (Repair Manual Table 7, p. 32; Clymer Table 11, pp. 33&ndash;34), gear ratios (FSM §6 p. 6-1; Clymer five-speed specs), oil grades (FSM §1 p. 1-9), compression ratios (Repair Manual Ch. 5 p. 179; Sportster p. 193), wire gauges and breaker ratings (FSM §8 p. 8-1; App. A Table 2), pre-ride checks (Clymer Ch. 3, p. 74; Sportster Ch. 3, pp. 113&ndash;114), shock preload (FSM §2 p. 2-73), drive belt (FSM §1 pp. 1-43&ndash;1-44), clutch adjustment (FSM §1 p. 1-40), primary chain (FSM §1 pp. 1-38&ndash;1-39), storage (FSM §1 p. 1-8), brake pads (FSM §2 pp. 2-40&ndash;2-43, 2-47&ndash;2-48), fork oil (FSM §1 p. 1-42; fluid §1 p. 1-9; capacities §1 p. 1-36), first 500-mile service (FSM §1 p. 1-1; Scheduled Service Table pp. 1-34&ndash;1-37), engine oil (FSM §1 p. 1-38), transmission lubricant (FSM §1 p. 1-41), primary chaincase lubricant (FSM §1 pp. 1-39&ndash;1-40), brake fluid bleed (FSM §2 p. 2-49; reservoir §1 p. 1-42), CV carburetor rebuild (FSM §4 pp. 4-14–4-18). Cam catalog: 126 cams vendored from the Popps&rsquo;s Garage Dyno catalog (duplicate stock TC96/103 row collapsed Dec 11, 2026), each with its published source; motor presets from FSM #99482-98 §1 and Clymer tables; rod lengths from S&amp;S publications — see the Cams tab Reference card. Recalls, bulletins and complaint counts: NHTSA (U.S. federal public domain). Photos: Wikimedia Commons, credited on each photo. Diagrams are hand-traced simplifications, never factory art. Torque and spec values are published facts, each labeled with its source; unverified items stay flagged.</p>
     </div>
   </section>
 </div>

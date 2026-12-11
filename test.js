@@ -563,7 +563,7 @@ check("manifest wires icon-192", (manifest.icons || []).some((i) => i.sizes === 
 check("manifest wires icon-512", (manifest.icons || []).some((i) => i.sizes === "512x512"));
 check("icon-512.png is real PNG bytes", fs.readFileSync(path.join(__dirname, "icon-512.png")).slice(0, 8).toString("hex") === "89504e470d0a1a0a");
 check("icon-192.png is real PNG bytes", fs.readFileSync(path.join(__dirname, "icon-192.png")).slice(0, 8).toString("hex") === "89504e470d0a1a0a");
-check("sw.js caches v27", fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("evo-diagnostic-v27"));
+check("sw.js caches v28", fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("evo-diagnostic-v28"));
 check("sw.js no longer names the v26 cache", !fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("evo-diagnostic-v26"));
 check("sw.js precaches torque-tools.js", fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("torque-tools.js"));
 check("sw.js precaches cam-data.js + cam-tools.js", fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("cam-data.js") && fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("cam-tools.js"));
@@ -982,7 +982,7 @@ const decoded = JSON.parse(Buffer.from(url.split("handoff=")[1], "base64url").to
 eq("handoff url round-trips the envelope", decoded.payload.wizardStepId, "cv-mixture");
 check("handoff payload under 8000 chars", JSON.stringify(decoded).length < 8000);
 check("results screen has both send buttons", appjs.includes("id='send-carb'") && appjs.includes("Send to Carb Journal") && appjs.includes("id='send-log'") && appjs.includes("Send to Bike Log"));
-check("app.js sends via ED_Handoff", appjs.includes("ED_Handoff.buildUrl"));
+check("app.js sends via guarded Handoff", appjs.includes("Handoff.buildUrl"));
 
 /* --- stale answer buttons (found by coordinator smoke, Nov 25): after a tree
    finishes, the last step's Yes/No buttons used to stay visible and clickable,
@@ -1196,8 +1196,8 @@ check("tire notes flag the alpha B load-range trap",
   TR.notes.some((n) => n.includes("Load Range B")));
 check("tire notes say kg is authoritative and lb is rounded",
   TR.notes.some((n) => n.includes("kg is the authoritative") && n.includes("rounded")));
-check("app.js tire reader reuses ED_Tire.decode for the DOT date (no second date decoder)",
-  appjs.includes("ED_Tire.decode(dot, new Date())"));
+check("app.js tire reader reuses Tire.decode for the DOT date (no second date decoder)",
+  appjs.includes("Tire.decode(dot, new Date())"));
 check("app.js tire reader renders the alpha table and the notes", appjs.includes("SH.tire_reader.alpha") && appjs.includes("SH.tire_reader.notes"));
 
 /* unit converter: standard definitions, exact factors */
@@ -1230,7 +1230,7 @@ check("unit converter notes name the exact definitions (25.4 mm, 12 in-lb, 29.57
 check("unit converter notes carry the 3.0 qt oil-tank conversion context",
   UC.notes.some((n) => n.includes("3.0 qt")));
 check("app.js unit converter wires category/value/from/to and renders the result",
-  appjs.includes("$(\"uc-cat\")") && appjs.includes("$(\"uc-from\")") && appjs.includes("$(\"uc-to\")") && appjs.includes("ED_Shop.unitConvert"));
+  appjs.includes("$(\"uc-cat\")") && appjs.includes("$(\"uc-from\")") && appjs.includes("$(\"uc-to\")") && appjs.includes("Shop.unitConvert"));
 
 /* belt adjustment: FSM §1 pp. 1-43–1-44 */
 eq("belt procedure has 5 steps", D.shop.belt.steps.length, 5);
@@ -1909,8 +1909,8 @@ check("report ranks causes with percentages (40 of 45 = 89%)", rep.includes("1. 
 check("report carries every cause source", rep.includes("FSM #99482-98 §3 pp. 3-11–3-12") && rep.includes("Diagnosing Smoking Engine inspect list: Overfill"));
 check("report names the next step (top cause confirming test)", rep.includes("Next step: Wet test"));
 check("report closes with the run-the-test warning", rep.includes("Diagnosis only — run the confirming test before buying parts."));
-check("app.js shares via ED_Report + navigator.share with a clipboard fallback",
-  appjs.includes("ED_Report.build") && appjs.includes("navigator.share") && appjs.includes("navigator.clipboard.writeText"));
+check("app.js shares via guarded Report + navigator.share with a clipboard fallback",
+  appjs.includes("Report.build") && appjs.includes("navigator.share") && appjs.includes("navigator.clipboard.writeText"));
 check("app.js has both a Share and a Copy report button", appjs.includes("id='share-diag'") && appjs.includes("id='copy-diag'") && appjs.includes("Copy report"));
 
 /* --- wizard front step (ED_Wizard.suggest, pure) --- */
@@ -1940,7 +1940,7 @@ check("wizard offers all seven areas", ["engine", "electrical", "chassis", "fuel
 check("wizard offers all five whens", ["idle", "speed", "cold", "hot", "always"].every((v) => html.includes('value="' + v + '"')));
 check("wizard offers all three urgencies", ["routine", "soon", "roadside"].every((v) => html.includes('value="' + v + '"')));
 check("app.js wires the wizard and starts the suggested tree with its context",
-  appjs.includes("$(\"wiz-go\")") && appjs.includes("ED_Wizard.suggest") && appjs.includes("startTree(t, wizard)"));
+  appjs.includes("$(\"wiz-go\")") && appjs.includes("Wizard.suggest") && appjs.includes("startTree(t, wizard)"));
 check("app.js still builds the full tree list directly (wizard never hides a tree)",
   appjs.includes("D.trees.forEach((t) => {") && appjs.includes("startTree(t)"));
 
@@ -1979,7 +1979,7 @@ check("roadside UI says it is the same wizard, not new diagnoses, and says why a
   html.includes("it does not add new diagnoses") && html.includes("All three symptoms open the no-start tree"));
 check("app.js wires roadside enter/exit and starts the no-start tree from a symptom button",
   appjs.includes("$(\"roadside-enter\")") && appjs.includes("$(\"roadside-exit\")") &&
-  appjs.includes("ED_Wizard.ROADSIDE_SYMPTOMS") && appjs.includes("ED_Wizard.roadside(D.trees).others") &&
+  appjs.includes("Wizard.ROADSIDE_SYMPTOMS") && appjs.includes("Wizard.roadside(D.trees).others") &&
   appjs.includes("startTree(t, roadsideWizard)") && appjs.includes("renderResume()"));
 
 /* --- resumable trees --- */
@@ -2209,6 +2209,19 @@ check("rear axle nut applies to every model", TT.modelApplies(rearAxle, "FLSTF")
 const neutral97 = tqRows.find((r) => r.slug === "neutral-switch-1997-models");
 check("year-split row applies to every model", TT.modelApplies(neutral97, "FLSTF") && TT.modelApplies(neutral97, "FXSTS"));
 check("modelApplies throws on unknown model", (() => { try { TT.modelApplies(rearAxle, "FXDWG"); return false; } catch (e) { return true; } })());
+/* Regression (Dec 11, 2026 sweep): Sportster rows must not leak into a
+   Softail model filter; FXSTS must not substring-match FXSTSB; model
+   lists outside parentheses (caliper rows) must filter. */
+const sportsterPlug = tqRows.find((r) => r.tableId === "sportster-86-03" && r.slug === "spark-plug");
+check("sportster spark plug row exists in the row list", !!sportsterPlug);
+check("sportster row hidden under a Softail model filter", !TT.modelApplies(sportsterPlug, "FXSTC"));
+check("sportster row shown under ALL", TT.modelApplies(sportsterPlug, "ALL"));
+eq("spark plug search under FXSTC shows only the Softail value", TT.searchRows(tqRows, "spark plug", "FXSTC").length, 1);
+check("FXSTS does not substring-match an FXSTSB-only list", !TT.modelApplies({ fastener: "Thing (FXSTSB)" }, "FXSTS") && TT.modelApplies({ fastener: "Thing (FXSTSB)" }, "FXSTSB"));
+const springerCaliper = tqRows.find((r) => r.slug === "front-brake-caliper-mounting-bolts-fxsts-fxstsb-flsts-upper-1997-models-12-pt-bolt");
+check("caliper model list outside parentheses filters", TT.modelApplies(springerCaliper, "FXSTS") && !TT.modelApplies(springerCaliper, "FLSTF"));
+check("compare lift delta uses row precision (f(d), not fmt(d, 1))",
+  fs.readFileSync(path.join(__dirname, "cam-tools.js"), "utf8").includes('var ds = (d > 0 ? "+" : "") + f(d);'));
 
 /* search */
 eq("empty query returns all 85", TT.searchRows(tqRows, "", "ALL").length, 85);
@@ -2383,15 +2396,16 @@ eq("formatEvent 0 on center", CT.formatEvent(0, "BTDC", "ATDC"), "0° (on center
 eq("formatEvent -14 BTDC", CT.formatEvent(-14, "ATDC", "BTDC"), "14° BTDC");
 eq("formatEvent null is a dash", CT.formatEvent(null, "BTDC", "ATDC"), "—");
 
-/* 5. Catalog shape: 127 cams, 118 complete, 9 partial. */
-eq("cam catalog has 127 cams", CAM_KEYS.length, 127);
+/* 5. Catalog shape: 126 cams, 118 complete, 8 partial (the duplicate
+   stock TC96/103 row was collapsed to one Dec 11, 2026). */
+eq("cam catalog has 126 cams", CAM_KEYS.length, 126);
 const fullKeys = CAM_KEYS.filter((k) => CT.computable(CAMS[k]));
 const partialKeys = CAM_KEYS.filter((k) => !CT.computable(CAMS[k]));
 eq("118 cams have complete numbers", fullKeys.length, 118);
-eq("9 cams are missing numbers", partialKeys.length, 9);
+eq("8 cams are missing numbers", partialKeys.length, 8);
 eq("41 Evo Big Twin cams", CAM_KEYS.filter((k) => CAMS[k].families.includes("Evolution Big Twin")).length, 41);
 eq("18 Evo Sportster cams", CAM_KEYS.filter((k) => CAMS[k].families.includes("Evolution Sportster")).length, 18);
-eq("61 Twin Cam cams", CAM_KEYS.filter((k) => CAMS[k].families.includes("Twin Cam")).length, 61);
+eq("60 Twin Cam cams (duplicate TC103 collapsed)", CAM_KEYS.filter((k) => CAMS[k].families.includes("Twin Cam")).length, 60);
 eq("2 M8 cams", CAM_KEYS.filter((k) => CAMS[k].families.includes("Milwaukee-Eight")).length, 2);
 eq("58 Twin Cam cams have complete numbers", fullKeys.filter((k) => CAMS[k].families.includes("Twin Cam")).length, 58);
 eq("1 M8 cam has complete numbers", fullKeys.filter((k) => CAMS[k].families.includes("Milwaukee-Eight")).length, 1);
@@ -2403,7 +2417,7 @@ check("every complete cam has a duration basis", fullKeys.every((k) => [".050", 
 check("every complete cam has lift", fullKeys.every((k) => typeof CAMS[k].lift_i === "number" && typeof CAMS[k].lift_e === "number"));
 check("every partial cam is flagged unsourced or missing", partialKeys.every((k) => CAMS[k].unsourced || CAMS[k].dur_i === null || CAMS[k].lsa === null || CAMS[k].ic === null));
 check("stock cams are flagged stock", CAM_KEYS.filter((k) => CAMS[k].name.indexOf("Stock") === 0).every((k) => CAMS[k].stock === true));
-check("TC96 and TC103 share one catalog name (same published numbers, two keys)", CAMS["stock-tc96"].name === CAMS["stock-tc103"].name);
+check("stock TC96/103 is one catalog row (duplicate collapsed)", CAMS["stock-tc96"].name === "Stock Twin Cam 96/103 (2007–13)" && !CAMS["stock-tc103"]);
 
 /* 6. Every complete cam round-trips: events re-derive the catalog IVC. */
 fullKeys.forEach((k) => {
@@ -2430,7 +2444,7 @@ partialKeys.forEach((k) => {
 check("flathead 45 is listed but not computable", !CT.computable(CAMS["stock-flathead-45"]));
 check("knucklehead stock is listed but not computable", !CT.computable(CAMS["stock-knuckle"]));
 check("TC96 stock is listed but not computable", !CT.computable(CAMS["stock-tc96"]));
-check("TC103 stock is listed but not computable", !CT.computable(CAMS["stock-tc103"]));
+check("no duplicate TC103 row remains", !("stock-tc103" in CAMS));
 check("Comp Cams Mega 8 is listed but not computable", !CT.computable(CAMS["comp-mega8"]));
 
 /* 8. Motor presets: bore/stroke/CR, and displacements check out. */

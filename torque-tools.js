@@ -100,18 +100,33 @@
     if (!model || model === "ALL") return true;
     if (MODELS.indexOf(model) < 0)
       throw new Error("Unknown model code: " + model);
+    /* Sportster-table rows never apply to a Softail model filter —
+       their values differ (spark plug 11-18 vs 18-22 ft-lbs) and a
+       filtered list must never show a cross-family number. */
+    if (row.tableId === "sportster-86-03") return false;
     if (Array.isArray(row.models)) return row.models.indexOf(model) >= 0;
     if (Array.isArray(row.exceptModels)) return row.exceptModels.indexOf(model) < 0;
     var name = row.fastener || "";
+    /* Word-boundary match: FXSTS must not match inside FXSTSB. */
+    function codesIn(text) {
+      return MODELS.filter(function (m) { return new RegExp("\\b" + m + "\\b").test(text); });
+    }
     var groups = name.match(/\([^)]*\)/g) || [];
     for (var i = 0; i < groups.length; i++) {
       var g = groups[i];
-      var codes = MODELS.filter(function (m) { return g.indexOf(m) >= 0; });
+      var codes = codesIn(g);
       if (!codes.length) continue; /* not a model list */
       if (/all except/i.test(g)) {
         return codes.indexOf(model) < 0;
       }
       return codes.indexOf(model) >= 0;
+    }
+    /* Model lists written outside parentheses (e.g. "Front brake
+       caliper mounting bolts, FXSTS/FXSTSB/FLSTS (upper)") count too. */
+    var outside = codesIn(name.replace(/\([^)]*\)/g, " "));
+    if (outside.length) {
+      if (/all except/i.test(name)) return outside.indexOf(model) < 0;
+      return outside.indexOf(model) >= 0;
     }
     return true;
   }
@@ -132,11 +147,10 @@
   }
 
   function findRow(rows, tableId, slug) {
-    var found = null;
-    rows.forEach(function (r) {
-      if (r.tableId === tableId && r.slug === slug) found = r;
-    });
-    return found;
+    for (var i = 0; i < rows.length; i++) {
+      if (rows[i].tableId === tableId && rows[i].slug === slug) return rows[i];
+    }
+    return null;
   }
 
   /* ---------- job list (pure list ops; the app persists the array) ----------
