@@ -563,7 +563,7 @@ check("manifest wires icon-192", (manifest.icons || []).some((i) => i.sizes === 
 check("manifest wires icon-512", (manifest.icons || []).some((i) => i.sizes === "512x512"));
 check("icon-512.png is real PNG bytes", fs.readFileSync(path.join(__dirname, "icon-512.png")).slice(0, 8).toString("hex") === "89504e470d0a1a0a");
 check("icon-192.png is real PNG bytes", fs.readFileSync(path.join(__dirname, "icon-192.png")).slice(0, 8).toString("hex") === "89504e470d0a1a0a");
-check("sw.js caches v30", fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("evo-diagnostic-v30"));
+check("sw.js caches v31", fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("evo-diagnostic-v31"));
 check("sw.js no longer names the v26 cache", !fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("evo-diagnostic-v26"));
 check("sw.js precaches torque-tools.js", fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("torque-tools.js"));
 check("sw.js precaches cam-data.js + cam-tools.js", fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("cam-data.js") && fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("cam-tools.js"));
