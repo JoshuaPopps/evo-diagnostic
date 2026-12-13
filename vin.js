@@ -44,7 +44,7 @@ const ED_VIN = (() => {
     const s = String(raw || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
     if (s.length === 17) return { error: "That is 17 characters — a 17-digit VIN, not a Knucklehead engine serial. Use the VIN decoder above; Evo-era year codes do not apply to a Knucklehead serial." };
     const m = s.match(/^(\d{2})([A-Z]+)(\d+)$/);
-    if (!m) return { error: "A Knucklehead engine (serial) number is year + model + serial — e.g. 47FL6216 (1947, FL, serial 6216). The manual's example is 46 EL 2222." };
+    if (!m) return { error: "A Knucklehead engine (serial) number is year + model + serial — e.g. 46EL2222 (1946, EL, serial 2222) — the manual's worked example." };
     const year = 1900 + parseInt(m[1], 10);
     if (year < 1940 || year > 1947) return { error: "Year " + m[1] + " reads as " + year + " — the Knucklehead serial system on manual p. 3 covers 1940–1947 only." };
     const modelCode = m[2];

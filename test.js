@@ -563,7 +563,7 @@ check("manifest wires icon-192", (manifest.icons || []).some((i) => i.sizes === 
 check("manifest wires icon-512", (manifest.icons || []).some((i) => i.sizes === "512x512"));
 check("icon-512.png is real PNG bytes", fs.readFileSync(path.join(__dirname, "icon-512.png")).slice(0, 8).toString("hex") === "89504e470d0a1a0a");
 check("icon-192.png is real PNG bytes", fs.readFileSync(path.join(__dirname, "icon-192.png")).slice(0, 8).toString("hex") === "89504e470d0a1a0a");
-check("sw.js caches v29", fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("evo-diagnostic-v29"));
+check("sw.js caches v30", fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("evo-diagnostic-v30"));
 check("sw.js no longer names the v26 cache", !fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("evo-diagnostic-v26"));
 check("sw.js precaches torque-tools.js", fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("torque-tools.js"));
 check("sw.js precaches cam-data.js + cam-tools.js", fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("cam-data.js") && fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("cam-tools.js"));
@@ -2079,13 +2079,13 @@ eq("manual example 46 EL 2222 decodes to 1946", kManual.year, 1946);
 eq("manual example model is EL", kManual.modelCode, "EL");
 eq("manual example serial is 2222", kManual.serialNumber, "2222");
 eq("manual example EL is the 61 high-compression O.H.V.", kManual.model, "61 Cu. In. O.H.V. Twin — high compression, 7.0 to 1");
-const kJosh = V.decodeKnucklehead("47FL6216");
-eq("Joshua's bike 47FL6216 decodes to 1947", kJosh.year, 1947);
-eq("47FL6216 model is FL", kJosh.modelCode, "FL");
-eq("47FL6216 serial is 6216", kJosh.serialNumber, "6216");
-eq("47FL6216 FL is the 74 high-compression O.H.V.", kJosh.model, "74 Cu. In. O.H.V. Twin — high compression, 7.0 to 1");
-check("47FL6216 cites manual p. 3", kJosh.source.includes("p. 3"));
-check("Knucklehead decode accepts spaces and lowercase", V.decodeKnucklehead("47 fl 6216").year === 1947 && V.decodeKnucklehead("47 fl 6216").modelCode === "FL");
+const kEx = V.decodeKnucklehead("46EL2222");
+eq("manual example 46EL2222 decodes to 1946", kEx.year, 1946);
+eq("46EL2222 model is EL", kEx.modelCode, "EL");
+eq("46EL2222 serial is 2222", kEx.serialNumber, "2222");
+eq("46EL2222 EL is the 61 high-compression O.H.V.", kEx.model, "61 Cu. In. O.H.V. Twin — high compression, 7.0 to 1");
+check("46EL2222 cites manual p. 3", kEx.source.includes("p. 3"));
+check("Knucklehead decode accepts spaces and lowercase", V.decodeKnucklehead("46 el 2222").year === 1946 && V.decodeKnucklehead("46 el 2222").modelCode === "EL");
 eq("E is the 61 low-compression O.H.V.", V.decodeKnucklehead("40E1000").model, "61 Cu. In. O.H.V. Twin — low compression, 6.5 to 1");
 eq("F is the 74 low-compression O.H.V.", V.decodeKnucklehead("41F1000").model, "74 Cu. In. O.H.V. Twin — low compression, 6.6 to 1");
 eq("U is the 74 side valve", V.decodeKnucklehead("42U1000").model, "74 Cu. In. Side Valve Twin — low compression, 5.0 to 1");
@@ -2104,11 +2104,11 @@ check("malformed serial (empty) errors", !!V.decodeKnucklehead("").error);
 check("year outside 40-47 errors (1939)", V.decodeKnucklehead("39FL1234").error.includes("1940–1947 only"));
 check("year outside 40-47 errors (1948)", V.decodeKnucklehead("48FL1234").error.includes("1940–1947 only"));
 check("a 17-digit VIN passed to the Knucklehead decoder is refused, not misread", V.decodeKnucklehead("1HD1BJL41VY010000").error.includes("17-digit VIN"));
-check("Evo year codes are NOT applied: 47FL6216 year comes from the leading digits, not a position-10 letter",
-  kJosh.year === 1947 && !("yearCode" in kJosh));
+check("Evo year codes are NOT applied: 46EL2222 year comes from the leading digits, not a position-10 letter",
+  kEx.year === 1946 && !("yearCode" in kEx));
 check("Knucklehead data block cites manual p. 3", D.vin.knucklehead.source.includes("p. 3"));
-eq("Knucklehead data block worked example is Joshua's bike", D.vin.knucklehead.worked_example.serial, "47FL6216");
-eq("Knucklehead data block worked example year", D.vin.knucklehead.worked_example.year, 1947);
+eq("Knucklehead data block worked example is the manual example", D.vin.knucklehead.worked_example.serial, "46EL2222");
+eq("Knucklehead data block worked example year", D.vin.knucklehead.worked_example.year, 1946);
 check("vin.js and data.js agree on all 8 Knucklehead model codes",
   Object.keys(V.KNUCKLEHEAD_MODELS).sort().join(",") === Object.keys(D.vin.knucklehead.model_codes).sort().join(",") &&
   Object.keys(V.KNUCKLEHEAD_MODELS).every((c) => V.KNUCKLEHEAD_MODELS[c] === D.vin.knucklehead.model_codes[c]));

@@ -405,12 +405,12 @@ const ED_DATA = {
        Format: 2-digit year (40-47) + model code + serial number.
        Model codes and engine descriptions are the General Specifications
        table on the same page. Evo-era year codes NEVER apply here.
-       Worked example from the manual: 46 EL 2222. Joshua's bike: 47FL6216. */
+       Worked example from the manual: 46 EL 2222. */
     knucklehead: {
       source: "Knucklehead 1940–1947 Service Manual, p. 3",
       format: "Year (2 digits, 40–47) + Model + Serial Number",
       example: { serial: "46EL2222", year: 1946, model: "EL", serialNumber: "2222", source: "Manual p. 3, worked example" },
-      worked_example: { serial: "47FL6216", year: 1947, model: "FL", serialNumber: "6216", source: "Joshua's 1947 Knucklehead" },
+      worked_example: { serial: "46EL2222", year: 1946, model: "EL", serialNumber: "2222", source: "Manual p. 3, worked example" },
       model_codes: {
         E: "61 Cu. In. O.H.V. Twin — low compression, 6.5 to 1",
         EL: "61 Cu. In. O.H.V. Twin — high compression, 7.0 to 1",
