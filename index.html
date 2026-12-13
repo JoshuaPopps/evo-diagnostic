@@ -105,6 +105,7 @@
     <button class="ed-tab" role="tab" data-tab="torque" aria-selected="false">Torque</button>
     <button class="ed-tab" role="tab" data-tab="cams" aria-selected="false">Cams</button>
     <button class="ed-tab" role="tab" data-tab="shop" aria-selected="false">Shop</button>
+    <button class="ed-tab" role="tab" data-tab="library" aria-selected="false">Library</button>
     <button class="ed-tab" role="tab" data-tab="data" aria-selected="false">Data</button>
   </nav>
 
@@ -851,6 +852,10 @@
     </div>
   </section>
 
+  <section class="ed-panel" id="panel-library">
+    <div class="ed-card" data-library-search></div>
+  </section>
+
   <section class="ed-panel" id="panel-data">
     <div class="ed-card">
       <h3>Your data</h3>
@@ -889,6 +894,7 @@
 <script src="torque-tools.js"></script>
 <script src="cam-data.js"></script>
 <script src="cam-tools.js"></script>
+<script src="library-search.js"></script>
 <script src="app.js"></script>
 <script>
 if ("serviceWorker" in navigator) {
