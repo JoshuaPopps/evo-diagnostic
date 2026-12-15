@@ -2,7 +2,7 @@
 /* Cache bumped Dec 12, 2026 (v29: Ask the Library semantic search, staged). Prior: Dec 11, 2026 (v28: app-sweep fixes — mic guard, SW
  * cache scoping, bundled fonts, cam dedupe): new name so the waiting
  * worker installs and the Update button offers the new files. */
-const CACHE = "evo-diagnostic-v32";
+const CACHE = "evo-diagnostic-v33";
 const CACHE_PREFIX = "evo-diagnostic-";
 const ASSETS = [
   "index.html", "styles.css", "manifest.json", "data.js", "vin.js", "scoring.js", "gating.js", "app.js", "library-search.js", "sw-update.js", "pg-parts-core.js", "torque-tools.js", "cam-data.js", "cam-tools.js", "audio.js", "tire.js", "shop.js", "nhtsa.js", "handoff.js", "wizard.js", "report.js",
@@ -31,7 +31,7 @@ self.addEventListener("activate", (e) => {
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
   e.respondWith(caches.match(e.request).then((hit) => hit || fetch(e.request).then((res) => {
-    if (res.ok) { /* never cache an error / captive-portal response */
+    if (res.ok && new URL(e.request.url).origin === self.location.origin) { /* same-origin only: never cache error/captive-portal or cross-origin API (library search) responses */
       const copy = res.clone();
       caches.open(CACHE).then((c) => c.put(e.request, copy));
     }
