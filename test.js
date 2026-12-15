@@ -563,7 +563,7 @@ check("manifest wires icon-192", (manifest.icons || []).some((i) => i.sizes === 
 check("manifest wires icon-512", (manifest.icons || []).some((i) => i.sizes === "512x512"));
 check("icon-512.png is real PNG bytes", fs.readFileSync(path.join(__dirname, "icon-512.png")).slice(0, 8).toString("hex") === "89504e470d0a1a0a");
 check("icon-192.png is real PNG bytes", fs.readFileSync(path.join(__dirname, "icon-192.png")).slice(0, 8).toString("hex") === "89504e470d0a1a0a");
-check("sw.js caches v31", fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("evo-diagnostic-v31"));
+check("sw.js caches v32", fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("evo-diagnostic-v32"));
 check("sw.js no longer names the v26 cache", !fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("evo-diagnostic-v26"));
 check("sw.js precaches torque-tools.js", fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("torque-tools.js"));
 check("sw.js precaches cam-data.js + cam-tools.js", fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("cam-data.js") && fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("cam-tools.js"));
@@ -2567,6 +2567,52 @@ check("index.html styles the compare deltas", html.includes(".ed-cam-delta-pos")
 check("app.js initializes the cam tools", appjsV26.includes("ED_CamTools") && appjsV26.includes("ED_CamTools.init"));
 check("cam-tools.js never registers a service worker", !fs.readFileSync(path.join(__dirname, "cam-tools.js"), "utf8").includes("serviceWorker"));
 check("cam-data.js exports the ED_CamData global", fs.readFileSync(path.join(__dirname, "cam-data.js"), "utf8").includes("ED_CamData"));
+
+/* --- pushrod & lifter guide (staged Dec 13, 2026 for Dec 16) ---
+   FSM #99482-98 §3 pp. 3-1–3-2, 3-10–3-11, 3-16–3-17, 3-22–3-23,
+   3-26, 3-41–3-42; §1 p. 1-41. Cross-checked Repair Manual Ch. 4
+   pp. 139–141 and Clymer Ch. 4 pp. 147–150, 176–179. Conflicts
+   flagged on the card; adjustable preload / rod lengths are
+   NOT IN LIBRARY and must stay flagged, never filled in. */
+const pl = D.shop.pushrod_lifter;
+check("pushrod/lifter card exists, cites FSM §3 pp. 3-22–3-23 and 3-41–3-42",
+  !!pl && pl.ref.includes("3-22") && pl.ref.includes("3-41") && pl.ref.includes("99482-98"));
+check("color codes: purple rear exhaust, blue rear intake, yellow front intake, green front exhaust",
+  pl.color_codes.length === 4 &&
+  pl.color_codes[0].includes("purple") && pl.color_codes[1].includes("blue") &&
+  pl.color_codes[2].includes("yellow") && pl.color_codes[3].includes("green"));
+check("stock setup has no lash adjustment; length check is dealer/special tools",
+  pl.note.includes("no lash adjustment") && pl.note.includes("special tools"));
+check("lifter guide bolts 9-12 ft-lbs with HD-33443 alignment tool",
+  pl.specs.some((x) => x.includes("9-12 ft-lbs")) &&
+  pl.installation.some((x) => x.includes("HD-33443")));
+check("screen plug 90-120 in-lbs, screen serviced every 5,000 miles",
+  pl.specs.some((x) => x.includes("90-120 in-lbs")) && pl.oil_screen.includes("5,000 miles"));
+check("lower rocker 5/16 screws 15-19 ft-lbs; Clymer 15-18 conflict flagged, FSM followed",
+  pl.specs.some((x) => x.includes("15-19 ft-lbs") && x.includes("15-18") && x.includes("factory manual")));
+check("upper cover 10-14 ft-lbs; Repair Manual 10-13 conflict flagged",
+  pl.specs.some((x) => x.includes("10-14 ft-lbs") && x.includes("10-13")));
+check("wear limits: guide fit 0.003, roller fit 0.0015, roller end clearance 0.015",
+  pl.specs.some((x) => x.includes("0.003 in.") && x.includes("0.0015 in.") && x.includes("0.015 in.")));
+check("installation: base circle, bleed by snugging cross-pattern, spin-freely caution",
+  pl.installation.some((x) => x.includes("base circle")) &&
+  pl.installation.some((x) => x.includes("bleeds the lifters")) &&
+  pl.installation.some((x) => x.includes("spin freely")));
+check("noise diagnosis: oil pressure above 50 / below 5 psi at 2000 rpm",
+  pl.noise_diagnosis.some((x) => x.includes("50 psi") && x.includes("5 psi") && x.includes("2000 rpm")));
+check("1990 note: 1984-1990 copper washer, rocker boxes year-specific",
+  pl.year_note_1990.includes("1984") && pl.year_note_1990.includes("copper washer") &&
+  pl.year_note_1990.includes("not interchangeable"));
+check("not-in-library list flags rod lengths, adjustable preload, bleed-down time, part numbers",
+  pl.not_in_library.length === 4 &&
+  pl.not_in_library.every((x) => x.includes("NOT IN LIBRARY")));
+check("index.html has the pushrod-lifter card", html.includes('id="pushrod-lifter"'));
+check("app.js renders the pushrod/lifter card",
+  appjs.includes("$\"pushrod-lifter\"") || appjs.includes("$(" + '"pushrod-lifter")'));
+check("app.js renders all pushrod/lifter sections",
+  ["color_codes", "how_it_works", "removal", "inspection", "specs", "installation",
+   "noise_diagnosis", "oil_screen", "year_note_1990", "not_in_library"]
+    .every((k) => appjs.includes("SH.pushrod_lifter." + k)));
 
 console.log(pass + "/" + (pass + fail) + " tests passed");
 if (fail) process.exit(1);

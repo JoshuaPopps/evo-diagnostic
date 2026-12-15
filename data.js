@@ -1473,7 +1473,7 @@ const ED_DATA = {
       { load: "Package Truck — Rider and 150 lb. Truck Load", tire: "5.00\" x 16\" Tire", front: 14, rear: 20, sidecar: null, packageTruck: 14 }
     ]
   },
-  /* Local spots — Joshua's home turf, Glendale/Phoenix AZ. Every entry was
+  /* Local spots — Glendale/Phoenix AZ. Every entry was
      verified from a live listing Nov 24, 2026 (address + phone + website).
      Call ahead — hours and services change. This list is Glendale only;
      other riders' towns aren't in here. NOTE: Harley-Davidson of Glendale
@@ -1532,7 +1532,7 @@ const ED_DATA = {
   },
   local_shops: [
     { name: "Arrowhead Harley-Davidson", kind: "Dealer — parts, service, sales", address: "16130 N Arrowhead Fountains Center Dr, Peoria, AZ", phone: "(623) 343-6190", url: "https://www.arrowheadharley.com/", note: "Nearest Harley dealer. 4.5 stars (836 reviews)." },
-    { name: "Gnarly's V-Twin", kind: "Repair + parts", address: "6715 N Sunset Blvd Ste 320, Glendale, AZ", phone: "(480) 478-2038", url: "https://www.gnarlysvtwin.com/", note: "Closest independent in the search — under half a mile from you." },
+    { name: "Gnarly's V-Twin", kind: "Repair + parts", address: "6715 N Sunset Blvd Ste 320, Glendale, AZ", phone: "(480) 478-2038", url: "https://www.gnarlysvtwin.com/", note: "Independent shop in Glendale." },
     { name: "Highway Choppers", kind: "Repair + restoration", address: "6723 W Glendale Ave, Glendale, AZ", phone: "(623) 939-9083", url: "http://www.hwcclassics.com/", note: "Vintage iron — knuckles, pans, shovels on the floor. 4.9 stars." },
     { name: "Oscar's Bikes and Jetskis", kind: "Repair", address: "5023 N 54th Ave, Glendale, AZ", phone: "(623) 937-1523", url: "http://www.motorcycleandjetskirepairphoenix.com/", note: "25+ years; one of the few shops that works on old bikes of any age or make." },
     { name: "Tex's Cycles", kind: "Repair", address: "5808 W San Miguel Ave, Glendale, AZ", phone: "(623) 692-7253", url: "http://www.texscycles.com/", note: "Independent repair shop in Glendale." },
@@ -2393,6 +2393,66 @@ const ED_DATA = {
         "Soak all friction and steel plates in PRIMARY CHAINCASE LUBRICANT for at least 5 minutes before installing."
       ],
       year_split: "1997 models run the earlier 8-plate clutch (§6 pp. 6-8–6-11): eight friction plates, measured as a stack — the minimum stack thickness must be no less than 0.661 in. (16.79 mm), measured with a dial caliper or micrometer. The spring plate (11) is measured in 4 places around the circumference — replace the plate if any two measurements differ by 0.020 in. (0.51 mm) or more. And the 1997 pack comes out only with the SPRING COMPRESSING TOOL, Part No. HD-38515A: do not attempt to disassemble the 1997 clutch without it, the diaphragm spring is highly compressed and could fly out with great force. The 1998 9-plate clutch on this card needs no compressing tool for pack-only work — six bolts hold the diaphragm spring retainer. The 1998 clutch also raises primary chaincase capacity to 26 oz (768.9 ml); the primary-oil card carries the fill."
+    },
+    pushrod_lifter: {
+      ref: "FSM #99482-98 \u00a73 pp. 3-1\u20133-2 (specs, torque values, wear limits), pp. 3-10\u20133-11 (diagnosing valve train noise), pp. 3-16\u20133-17 (push rod removal), pp. 3-22\u20133-23 (push rod and rocker covers installation), p. 3-26 (cleaning and inspection), pp. 3-41\u20133-42 (hydraulic valve lifters and guides); \u00a71 p. 1-41 (hydraulic lifter oil screen). Cross-checked: 1984\u20131999 Softail Repair Manual Ch. 4, pp. 139\u2013141; Clymer HD Evolution 1984\u20131998 Ch. 4, pp. 147\u2013150 and 176\u2013179. Read from the library texts Dec 13, 2026 (staged for Dec 16).",
+      note: "Stock Evo Big Twin pushrods are fixed-length and hydraulic lifters take up all valve-train play by themselves \u2014 there is no lash adjustment to make on a stock setup. Each of the four pushrods is a different length and color-coded to one valve. If a valve-train part is replaced or valves/seats are reconditioned, pushrod length must be checked with special tools \u2014 the Repair Manual sends that job to a Harley-Davidson dealer. Adjustable-pushrod preload settings are NOT IN LIBRARY (see the bottom of this card) and are not guessed here.",
+      color_codes: [
+        "Rear exhaust \u2014 purple",
+        "Rear intake \u2014 blue",
+        "Front intake \u2014 yellow",
+        "Front exhaust \u2014 green"
+      ],
+      how_it_works: [
+        "The lifter and its roller follow the cam under valve-spring pressure; the up-and-down motion reaches the valve through the pushrod and rocker arm.",
+        "Inside the lifter, a plunger, cylinder and check valve let it pump itself full of engine oil and take up play, compensating for heat expansion to hold a no-clearance condition.",
+        "Clicking on start-up after the bike has sat is normal \u2014 lifters leak down by design. They are working properly if they go quiet after a few minutes of running. Clicking that persists points at a lifter problem."
+      ],
+      removal: [
+        "Rotate the engine so both valves are closed on the head being worked on (lifters on the cam base circle).",
+        "Remove the upper and middle rocker covers, then the rocker-arm retaining bolts nearest the pushrod end, mark the rocker shafts and arms for their original locations, and tap the shafts out with a hammer and soft-metal punch.",
+        "Remove the pushrods and mark each one's location and orientation, top and bottom. Original pushrods go back in the same spot, same end up \u2014 they have worn into their mating parts.",
+        "Remove the spring-cap retainers on the pushrod covers, then the covers and their O-rings, spacers and springs.",
+        "For the lifters: unbolt the lifter guide from the crankcase. With the gearcase on, bend a large paper clip into a U, put the ends into the lifters, and tilt guide and lifters out together; with the gearcase off, push at the bottom of the lifters while lifting the guides. Mark lifters and guides for their original locations \u2014 front and rear guides are not symmetrical (Clymer: marked FRONT / REAR underneath)."
+      ],
+      inspection: [
+        "Pushrods: examine them, particularly the ball ends. Replace any that are bent, worn, discolored or broken (FSM p. 3-26). Clymer adds: roll them on a flat surface such as glass to check for bending, and check the cover spring for sagging/cracking, the spacer for deformation, and O-rings for cracking.",
+        "Lifters and guides: wash everything except the lifter/roller assembly and gaskets in solvent. Inspect lifters, rollers and guide bores; measure guide bores and lifter diameters against the wear limits below. Clean rollers with oil-free aerosol solvent or contact cleaner; measure roller radial clearance and side play.",
+        "A lifter suspected of dirt inside or internal malfunction is replaced, not serviced \u2014 lifters are replaced as a unit (Clymer). Soak lifters in clean engine oil and keep them covered until assembly; store removed lifters in new engine oil.",
+        "Rocker arms: check for uneven wear or pitting at the pad or pushrod end and replace if either exists. Check rocker-arm end play with a feeler gauge on assembly \u2014 replace rocker arms or lower cover if it exceeds 0.025 in. (0.64 mm)."
+      ],
+      specs: [
+        "Hydraulic lifter guide bolts: 9-12 ft-lbs (12-16 Nm) \u2014 FSM \u00a73 torque values, p. 3-2, repeated p. 3-42.",
+        "Hydraulic lifter screen plug / cap: 90-120 in-lbs (10.2-13.6 Nm) \u2014 FSM \u00a73 p. 3-2 and \u00a71 p. 1-41.",
+        "Lower rocker cover, 5/16 in. screws: 15-19 ft-lbs (20-26 Nm). 1/4 in. screws: 90-120 in-lbs (10-13 Nm) and 10-14 ft-lbs (14-19 Nm) by position \u2014 FSM p. 3-23. Conflict flagged: Clymer Ch. 4 p. 149 prints 15-18 ft-lb (20-25 Nm) for the lower rocker cover bolts; this card follows the factory manual.",
+        "Middle/upper rocker covers: screws 10-14 ft-lbs (14-19 Nm), crisscross, new gaskets and fiber seals, middle section spaced evenly on all sides \u2014 FSM p. 3-23. Conflict flagged: the 1984\u20131999 Repair Manual p. 141 prints 10-13 ft-lb (13.8-17.9 Nm) for the upper cover screws; this card follows the factory manual.",
+        "Lifter fit in guide (loose): 0.0008-0.002 in. (0.020-0.05 mm). Guide fit in crankcase (loose): 0.000-0.004 in. (0.00-0.10 mm) \u2014 FSM \u00a73 specifications, p. 3-1.",
+        "Service wear limits \u2014 replace if wear exceeds: lifter fit in guide 0.003 in. (0.08 mm); roller fit 0.0015 in. (0.038 mm); roller end clearance 0.015 in. (0.038 mm) \u2014 FSM p. 3-2.",
+        "Rocker arm end clearance: 0.003-0.013 in. (0.08-0.33 mm) specification, p. 3-1; replace if wear exceeds 0.025 in. (0.64 mm), p. 3-2.",
+        "Oil pressure at normal operating temperature and 2000 rpm: 12-35 psi (83-241 kN/m2) \u2014 FSM p. 3-1."
+      ],
+      installation: [
+        "Lifters first: install lifters in the guide held with the wire clip; the oil-hole orientation in the side of the lifter does not affect performance. New guide gasket, no sealer (Clymer).",
+        "Put the Lifter Guide Alignment Tool, Part No. HD-33443, in the screw hole nearest the lifter oil feed hole, install and tighten the other three screws, then remove the tool, install the fourth screw, and tighten all to 9-12 ft-lbs (12-16 Nm). Repeat for the other guide.",
+        "Rotate the engine so both lifters of the cylinder being serviced sit on the base circle (lowest position) of the cam.",
+        "Install the pushrods color-matched to their valves (table above), new cover O-rings, and the lower rocker cover assembly with rocker arms and shafts \u2014 shaft notches aligned with the retaining-bolt holes. Longer lower-cover bolts go on the right-hand (pushrod) side; if they will not drop in, the shafts are misaligned.",
+        "Slowly snug the lower rocker-box fasteners in small increments, one at a time, in a cross pattern \u2014 this bleeds the lifters. Spin each pushrod by hand while tightening (Clymer); if one will not rotate, loosen up and find out why. Then torque to the values in the specs list.",
+        "CAUTION (FSM p. 3-23): do not turn the engine over until the pushrods spin freely \u2014 damage could occur to the valves. The Repair Manual says the same for starting: tight valves mean the pushrods get gauged by a dealer.",
+        "Fit middle and upper covers with new gaskets and fiber seals, seat the pushrod covers with their spring-cap retainers, and torque the cover screws crisscross."
+      ],
+      noise_diagnosis: [
+        "With engine and oil at normal operating temperature, check oil pressure at 2000 rpm. Above 50 psi (345 kN/m2) or below 5 psi (34 kN/m2): inspect oil pump, crankcase passages and oil hoses for restriction or blockage.",
+        "If oil is reaching the lifters, inspect them per the lifter/guide procedure; clean the lifter bore of foreign material and replace a lifter if required.",
+        "Examine pushrod, lifter and lifter block for proper fit and unusual wear; visually inspect cam lobes for abnormal wear. Replace parts as necessary. (FSM pp. 3-10\u20133-11.)"
+      ],
+      oil_screen: "Every 5,000 miles (8,000 km): remove cap, O-ring, spring and the hydraulic lifter oil screen; make sure the mesh is open and replace the screen if plugged or damaged. Reinstall spring, screen and a new O-ring; tighten the cap to 90-120 in-lbs (10.2-13.6 Nm). FSM \u00a71, p. 1-41.",
+      year_note_1990: "1990 FLSTC context: the factory procedure above is FSM #99482-98 (1997\u201398 Softail) \u2014 the newest factory Softail manual in the library \u2014 cross-checked against the 1984\u20131999 Repair Manual and Clymer 1984\u20131998, which cover 1990 and agree on color codes, base-circle setup, bleed-by-snugging and the spin-freely caution. Two year details from those books: on 1984\u20131990 models the upper rocker cover bolt takes a steel washer followed by a copper washer (Clymer Ch. 4, p. 149; the Repair Manual puts copper/fiber washers under the steel washers), and rocker boxes and gaskets are not interchangeable between certain model years \u2014 buy for your model year.",
+      not_in_library: [
+        "Pushrod lengths in inches \u2014 NOT IN LIBRARY. The manuals identify the four rods by color and position only, so no length is printed here.",
+        "Adjustable-pushrod preload (turns past zero lash, flats, or thousandths) \u2014 NOT IN LIBRARY. No factory or Clymer/Repair procedure for adjustable pushrods was found; the one magazine hit (Easyriders ER_316) is a Shovelhead hydraulic-adjustment Q&A, not an Evo spec, so it is not used. Follow the pushrod maker's instructions for aftermarket adjustables.",
+        "Lifter bleed-down time in minutes \u2014 NOT IN LIBRARY. The manuals give a condition, not a clock: do not turn the engine over until the pushrods spin freely.",
+        "Lifter, guide and pushrod part numbers \u2014 NOT IN LIBRARY for this card (not verified against a parts fiche), so none are printed."
+      ]
     },
     interchange: {
       ref: "Harley SIP factory parts catalogs + Ronnie's HLSM fiche; factory bulletin P-20 (Nov 18, 1991); FSM #99482-98 §8; Sportster 1986-2003; 1984-1999 Softail Repair Manual pp. 138-139; Easyriders ER_262 §145 and ER_305 §18 (magazine); aftermarket fitment corroboration: Drag Specialties, Cycle Electric, J&P Cycles, V-Twin Mfg, Dennis Kirk, RM Stator, AJ-Elec; FXR Archive VOES page.",

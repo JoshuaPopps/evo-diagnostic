@@ -1,10 +1,4 @@
 # The Evo Diagnostic
-![evo-diagnostic screenshot](docs/screenshots/evo-diagnostic.png)
-## How to use
-
-**[Step-by-step walkthrough with pictures](docs/WALKTHROUGH.md)**
-
-
 
 Photo, video and sound diagnostics for Evo-era Harleys — as a phone app
 you install from the browser. No app store, no account, no server.
@@ -88,7 +82,7 @@ test are what decide.
   Twin Cam have no verified rod length, so the app asks you. Nothing
   is invented: a cam without a published LSA or intake closing point
   cannot produce events, and the app says so instead of guessing.
-- **Shop tab** — 33 garage reference cards: spark-plug reader (9
+- **Shop tab** — 34 garage reference cards: spark-plug reader (9
   conditions with look/cause/action), wire gauge and breaker sizes,
   gear-ratio calculator, tap & drill chart, bolt identifier, oil
   viscosity guide, compression-ratio calculator, carb CFM calculator,
@@ -107,7 +101,10 @@ test are what decide.
   (FSM §2 pp. 2-51–2-54), steering head bearing adjustment (FSM §2
   p. 2-54, pp. 2-67–2-69), clutch cable replacement (FSM §2 p. 2-75),
   wheel bearing replacement (FSM §1 p. 1-41), clutch friction plates
-  (FSM §6 pp. 6-12–6-15, 1998 9-plate pack), and a pre-ride
+  (FSM §6 pp. 6-12–6-15, 1998 9-plate pack), pushrods & hydraulic
+  lifters (FSM §3 pp. 3-22–3-23, 3-41–3-42; color codes, bleed
+  procedure, wear limits — adjustable-pushrod preload is not in the
+  library and is flagged, not guessed), and a pre-ride
   (T-CLOCS) checklist. The interchange lookup has a separate
   aftermarket-equivalents table — retailer fitment claims, never mixed
   into OEM fitment; seeded with EBC FA400 / 15-94 brake pads.
@@ -277,3 +274,7 @@ price, or labor value. The rules it follows:
 | `manifest.json` | Install metadata (name, icons, colors) |
 | `icon-192.png` / `icon-512.png` | App icons |
 | `assets/` | CC-licensed photos used in the app, attribution recorded |
+
+## Disclaimer
+
+Independent project. Not affiliated with or endorsed by Harley-Davidson, S&S Cycle, Keihin, or Clymer. All trademarks belong to their owners.
