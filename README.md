@@ -1,5 +1,9 @@
 # The Evo Diagnostic
 ![evo-diagnostic screenshot](docs/screenshots/evo-diagnostic.png)
+## How to use
+
+**[Step-by-step walkthrough with pictures](docs/WALKTHROUGH.md)**
+
 
 
 Photo, video and sound diagnostics for Evo-era Harleys — as a phone app
