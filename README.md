@@ -1,4 +1,6 @@
 # The Evo Diagnostic
+![evo-diagnostic screenshot](docs/screenshots/evo-diagnostic.png)
+
 
 Photo, video and sound diagnostics for Evo-era Harleys — as a phone app
 you install from the browser. No app store, no account, no server.
