@@ -103,8 +103,11 @@ test are what decide.
   wheel bearing replacement (FSM §1 p. 1-41), clutch friction plates
   (FSM §6 pp. 6-12–6-15, 1998 9-plate pack), pushrods & hydraulic
   lifters (FSM §3 pp. 3-22–3-23, 3-41–3-42; color codes, bleed
-  procedure, wear limits — adjustable-pushrod preload is not in the
-  library and is flagged, not guessed), and a pre-ride
+  procedure, wear limits, zero-lash / turns-past-zero for adjustable
+  pushrods as labeled magazine wisdom — Easyriders ER_270 / ER_313 /
+  ER_330 — plus a thread-arithmetic calculator fed by the maker's
+  sheet; no factory preload spec is in the library and none is
+  guessed), and a pre-ride
   (T-CLOCS) checklist. The interchange lookup has a separate
   aftermarket-equivalents table — retailer fitment claims, never mixed
   into OEM fitment; seeded with EBC FA400 / 15-94 brake pads.

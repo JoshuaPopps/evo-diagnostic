@@ -1,8 +1,8 @@
 /* The Evo Diagnostic — service worker. Cache-first, offline-first. */
-/* Cache bumped Dec 12, 2026 (v29: Ask the Library semantic search, staged). Prior: Dec 11, 2026 (v28: app-sweep fixes — mic guard, SW
- * cache scoping, bundled fonts, cam dedupe): new name so the waiting
- * worker installs and the Update button offers the new files. */
-const CACHE = "evo-diagnostic-v33";
+/* Cache bumped Dec 16, 2026 (v34: Pushrod & lifter guide, Shop card #34):
+ * new name so the waiting worker installs and the Update button offers
+ * the new files. Prior: v33 same-origin runtime-cache scoping. */
+const CACHE = "evo-diagnostic-v34";
 const CACHE_PREFIX = "evo-diagnostic-";
 const ASSETS = [
   "index.html", "styles.css", "manifest.json", "data.js", "vin.js", "scoring.js", "gating.js", "app.js", "library-search.js", "sw-update.js", "pg-parts-core.js", "torque-tools.js", "cam-data.js", "cam-tools.js", "audio.js", "tire.js", "shop.js", "nhtsa.js", "handoff.js", "wizard.js", "report.js",

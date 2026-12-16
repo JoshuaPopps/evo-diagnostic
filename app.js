@@ -1686,6 +1686,58 @@
     "<p class='ed-note'><b>1997 models are different:</b> " + SH.clutch_plates.year_split + "</p>" +
     "<p class='ed-note'>Source: " + SH.clutch_plates.ref + "</p>";
 
+  /* 34. Pushrod & lifter guide — FSM §3 pp. 3-1–3-2, 3-10–3-11,
+     3-16–3-17, 3-22–3-23, 3-26, 3-41–3-42; §1 p. 1-41 (staged
+     Dec 13, 2026 for the Dec 16 weekly build; not yet published) */
+  $("pushrod-lifter").innerHTML =
+    safetyHtml() +
+    "<p class='ed-note'>" + SH.pushrod_lifter.note + "</p>" +
+    "<h4>Which pushrod goes where — color codes</h4>" +
+    "<ol>" + SH.pushrod_lifter.color_codes.map((x) => "<li>" + x + "</li>").join("") + "</ol>" +
+    "<h4>How the hydraulic lifter works</h4>" +
+    "<ol>" + SH.pushrod_lifter.how_it_works.map((x) => "<li>" + x + "</li>").join("") + "</ol>" +
+    "<h4>Zero lash &amp; turns past zero — adjustable pushrods</h4>" +
+    "<ol>" + SH.pushrod_lifter.zero_lash.map((x) => "<li>" + x + "</li>").join("") + "</ol>" +
+    "<h4>Adjustable vs solid pushrods (and solid lifters)</h4>" +
+    "<ol>" + SH.pushrod_lifter.adjustable_vs_solid.map((x) => "<li>" + x + "</li>").join("") + "</ol>" +
+    "<h4>Turns-past-zero calculator — thread arithmetic</h4>" +
+    "<p class='ed-note'>" + SH.pushrod_lifter.thread_arithmetic + "</p>" +
+    "<label for='pl-tpi'>Adjuster thread, threads per inch (from your maker's sheet)</label><input type='text' id='pl-tpi' inputmode='decimal' placeholder='e.g. count threads in one inch of adjuster'>" +
+    "<label for='pl-preload'>Target preload past zero lash, inches (from your maker's sheet)</label><input type='text' id='pl-preload' inputmode='decimal' placeholder='maker-specified preload only'>" +
+    "<div id='pl-result'></div>" +
+    "<p class='ed-note'>Arithmetic examples at a .100 in. preload (ER_270's measurement example, not a spec): " +
+      SH.pushrod_lifter.pitch_examples_tpi.map((tpi) => tpi + " TPI = " + (1 / tpi).toFixed(4) + " in./turn, " + (0.1 * tpi).toFixed(1) + " turns").join(" &middot; ") + ".</p>" +
+    "<h4>Removal — pushrods, covers, lifters &amp; guides</h4>" +
+    "<ol>" + SH.pushrod_lifter.removal.map((x) => "<li>" + x + "</li>").join("") + "</ol>" +
+    "<h4>Inspection</h4>" +
+    "<ol>" + SH.pushrod_lifter.inspection.map((x) => "<li>" + x + "</li>").join("") + "</ol>" +
+    "<h4>Specs &amp; torque values</h4>" +
+    "<ol>" + SH.pushrod_lifter.specs.map((x) => "<li>" + x + "</li>").join("") + "</ol>" +
+    "<h4>Installation — base circle, bleed, spin freely</h4>" +
+    "<ol>" + SH.pushrod_lifter.installation.map((x) => "<li>" + x + "</li>").join("") + "</ol>" +
+    "<h4>Noisy lifters — the factory diagnosis</h4>" +
+    "<ol>" + SH.pushrod_lifter.noise_diagnosis.map((x) => "<li>" + x + "</li>").join("") + "</ol>" +
+    "<p class='ed-note'><b>Hydraulic lifter oil screen:</b> " + SH.pushrod_lifter.oil_screen + "</p>" +
+    "<p class='ed-note'><b>1990 note:</b> " + SH.pushrod_lifter.year_note_1990 + "</p>" +
+    "<h4>Not in the book</h4>" +
+    "<ol>" + SH.pushrod_lifter.not_in_library.map((x) => "<li>" + x + "</li>").join("") + "</ol>" +
+    "<p class='ed-note'>Source: " + SH.pushrod_lifter.ref + "</p>";
+
+  function renderPushrodTurns() {
+    if (!Shop) return;
+    const tpi = parseFloat($("pl-tpi").value), preload = parseFloat($("pl-preload").value);
+    const perTurn = Shop.pushrodPerTurnIn(tpi);
+    const turns = Shop.pushrodTurnsForPreload(tpi, preload);
+    const flats = Shop.pushrodFlatsForPreload(tpi, preload);
+    $("pl-result").innerHTML = (perTurn === null || turns === null)
+      ? "<p>Enter the adjuster TPI and the maker-specified preload from your sheet.</p>"
+      : "<div class='ed-cause'>One turn = <b>" + perTurn.toFixed(4) + " in.</b><br>" +
+        "Preload " + preload.toFixed(3) + " in. past zero lash = <b>" + turns.toFixed(2) + " turns</b> (" + flats.toFixed(1) + " flats)" +
+        "<br><span class='ed-note'>Arithmetic only. If your sheet gives turns instead of inches, use its turns \u2014 do not convert a turns spec through this calculator.</span></div>";
+  }
+  ["pl-tpi", "pl-preload"].forEach((id) => $(id).addEventListener("input", renderPushrodTurns));
+  renderPushrodTurns();
+
   /* ---------- VIN (pure decode lives in vin.js, tested in test.js) ---------- */
   $("vin-decode").addEventListener("click", () => {
     if (!VIN) { $("vin-result").innerHTML = "<p>The VIN module did not load.</p>"; return; }

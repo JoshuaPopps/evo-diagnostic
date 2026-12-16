@@ -563,7 +563,7 @@ check("manifest wires icon-192", (manifest.icons || []).some((i) => i.sizes === 
 check("manifest wires icon-512", (manifest.icons || []).some((i) => i.sizes === "512x512"));
 check("icon-512.png is real PNG bytes", fs.readFileSync(path.join(__dirname, "icon-512.png")).slice(0, 8).toString("hex") === "89504e470d0a1a0a");
 check("icon-192.png is real PNG bytes", fs.readFileSync(path.join(__dirname, "icon-192.png")).slice(0, 8).toString("hex") === "89504e470d0a1a0a");
-check("sw.js caches v32", fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("evo-diagnostic-v32"));
+check("sw.js caches v33", fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("evo-diagnostic-v33"));
 check("sw.js no longer names the v26 cache", !fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("evo-diagnostic-v26"));
 check("sw.js precaches torque-tools.js", fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("torque-tools.js"));
 check("sw.js precaches cam-data.js + cam-tools.js", fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("cam-data.js") && fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("cam-tools.js"));
@@ -2610,9 +2610,36 @@ check("index.html has the pushrod-lifter card", html.includes('id="pushrod-lifte
 check("app.js renders the pushrod/lifter card",
   appjs.includes("$\"pushrod-lifter\"") || appjs.includes("$(" + '"pushrod-lifter")'));
 check("app.js renders all pushrod/lifter sections",
-  ["color_codes", "how_it_works", "removal", "inspection", "specs", "installation",
+  ["color_codes", "how_it_works", "zero_lash", "adjustable_vs_solid",
+   "thread_arithmetic", "removal", "inspection", "specs", "installation",
    "noise_diagnosis", "oil_screen", "year_note_1990", "not_in_library"]
     .every((k) => appjs.includes("SH.pushrod_lifter." + k)));
+
+/* zero-lash / turns additions (Dec 16, 2026): magazine wisdom labeled,
+   calculator is thread arithmetic on maker-sheet inputs only */
+check("zero-lash: TDC firing, base circle, magazine ranges labeled not factory",
+  pl.zero_lash.some((x) => x.includes("TDC") && x.includes("firing")) &&
+  pl.zero_lash.some((x) => x.includes("ER_270") && x.includes("three to five turns")) &&
+  pl.zero_lash.some((x) => x.includes("ER_313") && x.includes("four to five turns")) &&
+  pl.zero_lash.some((x) => x.includes("Neither range is a factory spec")));
+check("zero-lash: coarse/fine thread difference .010-.015 in. per turn (ER_313)",
+  pl.zero_lash.some((x) => x.includes(".010") && x.includes(".015")));
+check("adjustable vs solid: solid stronger is magazine judgment; solid-lifter lash from maker (ER_330)",
+  pl.adjustable_vs_solid.some((x) => x.includes("stronger") && x.includes("magazine")) &&
+  pl.adjustable_vs_solid.some((x) => x.includes("ER_330") && x.includes("not an Evo-wide spec")));
+check("thread arithmetic labeled arithmetic only, maker sheet governs",
+  pl.thread_arithmetic.includes("Arithmetic only") && pl.thread_arithmetic.includes("maker"));
+eq("pushrod arithmetic: 24 TPI = 1/24 in. per turn", Math.round(SH.pushrodPerTurnIn(24) * 10000) / 10000, 0.0417);
+eq("pushrod arithmetic: .100 in. at 32 TPI = 3.2 turns", SH.pushrodTurnsForPreload(32, 0.1), 3.2);
+eq("pushrod arithmetic: .100 in. at 32 TPI = 19.2 flats", Math.round(SH.pushrodFlatsForPreload(32, 0.1) * 10) / 10, 19.2);
+eq("pushrod arithmetic: .100 in. at 40 TPI = 4 turns", SH.pushrodTurnsForPreload(40, 0.1), 4);
+check("pushrod arithmetic rejects missing/zero inputs",
+  SH.pushrodPerTurnIn(0) === null && SH.pushrodTurnsForPreload(32, null) === null &&
+  SH.pushrodTurnsForPreload(null, 0.1) === null);
+check("pitch examples are arithmetic examples incl. 24/32/40 TPI",
+  [24, 32, 40].every((t) => pl.pitch_examples_tpi.includes(t)));
+check("app.js wires the turns calculator inputs",
+  appjs.includes("pl-tpi") && appjs.includes("pl-preload") && appjs.includes("pushrodTurnsForPreload"));
 
 console.log(pass + "/" + (pass + fail) + " tests passed");
 if (fail) process.exit(1);

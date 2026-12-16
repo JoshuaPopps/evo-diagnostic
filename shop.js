@@ -168,8 +168,26 @@ const ED_Shop = (() => {
     return row ? { symbol: row.symbol, kmh: row.kmh, mph: row.mph } : null;
   }
 
+  /* --- adjustable pushrods: thread-pitch arithmetic only ---
+     One full turn advances the adjuster by 1/TPI inches. The target
+     preload is never supplied here — it comes from the pushrod/lifter
+     maker's sheet (user-entered). 6 flats = 1 turn on a hex adjuster. */
+  function pushrodPerTurnIn(tpi) {
+    if (!tpi || tpi <= 0) return null;
+    return 1 / tpi;
+  }
+  function pushrodTurnsForPreload(tpi, preloadIn) {
+    if (!tpi || tpi <= 0 || preloadIn === undefined || preloadIn === null || preloadIn < 0) return null;
+    return preloadIn * tpi;
+  }
+  function pushrodFlatsForPreload(tpi, preloadIn) {
+    const turns = pushrodTurnsForPreload(tpi, preloadIn);
+    return turns === null ? null : turns * 6;
+  }
+
   const api = {
     primaryRatio, finalRatio, overallRatio, rpmAtSpeed, speedAtRpm,
+    pushrodPerTurnIn, pushrodTurnsForPreload, pushrodFlatsForPreload,
     tireDiameterIn, sweptCcPerCyl, compressionRatio, chamberCcFromRatio,
     carbCfm, tapDrillInch, tapDrillMetric, boltIdSae, boltIdMetric, sagDrop,
     unitConvert, tireSizeDecode, tireServiceDecode, loadIndexKg, speedRating
