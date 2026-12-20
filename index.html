@@ -4,11 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Evo Diagnostic — Pocket Garage</title>
+<meta name="description" content="Photo, video and sound diagnostics for Evo-era Harleys. Guided trees from the factory manuals, parts ID from a traced atlas, idle RPM from sound, VIN decode. Offline-first, no account.">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <meta name="theme-color" content="#070709">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>html{background:#070709}.pg-splash{position:fixed;inset:0;background:#070709;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}</style>
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="polish.css">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
   .ed-wrap{max-width:860px;margin:0 auto;padding:0 14px 90px}
   .ed-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:16px 0 4px}
@@ -94,7 +98,13 @@
   .ed-job-check input{width:22px;height:22px;flex:0 0 22px;margin-top:2px;accent-color:var(--purple,#9d6bff)}
 </style>
 </head>
-<body>
+<body data-pg-app="evo-diagnostic">
+<div class="pg-splash" data-pg-splash aria-hidden="true">
+  <img src="icon-192.png" alt="" width="96" height="96">
+  <div class="pg-splash-name">The Evo Diagnostic</div>
+</div>
+<noscript><style>.pg-splash{display:none}</style></noscript>
+
 <div class="ed-wrap">
   <header>
     <p class="ed-note eyebrow">Pocket Garage &middot; Shop Sheet N&ordm; 8</p>
@@ -928,6 +938,8 @@
 <script src="cam-tools.js"></script>
 <script src="library-search.js"></script>
 <script src="bike-profile.js"></script>
+<script src="polish.js"></script>
+<script src="bike-hero.js"></script>
 <script src="app.js"></script>
 <script>
 if ("serviceWorker" in navigator) {
