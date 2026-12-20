@@ -82,12 +82,13 @@ test are what decide.
   Twin Cam have no verified rod length, so the app asks you. Nothing
   is invented: a cam without a published LSA or intake closing point
   cannot produce events, and the app says so instead of guessing.
-- **Shop tab** — 34 garage reference cards: spark-plug reader (9
+- **Bike-profile-first (v35)** — pick your bike first (single removable 1995 Harley-Davidson Fat Boy demo ships; add your own), fluids/tire pressures scope to it with an at-a-glance payoff; browse-everything no-profile path always available. Profile uses the shared `pocket-garage-bikes` keys via `bike-profile.js`; Diagnostics works standalone (cross-app sharing not claimed until verified on-phone).
+- **Shop tab** — 36 garage reference cards in 6 plain-language categories (Fluids & service; Tires, brakes & wheels; Engine & carb; Belt, clutch & primary; Electrical & parts; Calculators & converters) with search across all cards, including fluids & capacities (FSM §2 p. 2-1, §1 pp. 1-9/1-33/1-38–1-42; Repair Manual Ch. 3 Tables 4–6; Clymer Ch. 3 Tables 4–6 p. 134; Sportster Ch. 3 Tables 3–5; Knucklehead pp. 4, 33 — conflicts flagged, FSM followed, NOT IN LIBRARY named), spark-plug reader (9
   conditions with look/cause/action), wire gauge and breaker sizes,
   gear-ratio calculator, tap & drill chart, bolt identifier, oil
   viscosity guide, compression-ratio calculator, carb CFM calculator,
-  suspension sag setup, parts interchange lookup, tire reader, unit
-  converter, drive-belt adjustment (FSM §1 pp. 1-43–1-44), clutch
+  suspension sag setup, parts interchange lookup, tire reader (sidewall + DOT date + pressures by bike), unit
+  converter (torque, pressure, temperature, length, volume, speed), drive-belt adjustment (FSM §1 pp. 1-43–1-44), clutch
   adjustment (FSM §1 p. 1-40), primary-chain adjustment (FSM §1
   pp. 1-38–1-39), storage / winterize (FSM §1 p. 1-8), brake pad
   replacement (FSM §2 pp. 2-40–2-43, 2-47–2-48), fork oil change

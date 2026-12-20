@@ -12,12 +12,13 @@
     return b64.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
   }
   // Map a ranked cause to the carb journal wizard step (spec section 3a).
-  // The sender knows the carb from the roster (b1 S&S, b2 CV40, b3 Linkert
-  // has no wizard path) and the symptom direction from the cause text.
+  // The sender knows the carb from the roster (b1 demo Fat Boy = CV40;
+  // any other bike has no wizard path until its carb is known) and the
+  // symptom direction from the cause text.
   // When in doubt the step is null — the receiver opens the wizard and
   // the user picks. The outcome is lean/rich only when the cause says so.
   function wizardTarget(bikeId, tree, top) {
-    const carb = bikeId === "b1" ? "ss" : bikeId === "b2" ? "cv" : null;
+    const carb = bikeId === "b1" ? "cv" : null;
     if (!carb) return { step: null, outcome: null };
     // Direction may use the title ("Lean idle"); the step uses cause + test
     // only, so a tree title never drags an unrelated cause onto a step.
@@ -51,9 +52,7 @@
       const w = wizardTarget(bike.rosterKey, tree, top);
       env.payload.wizardStepId = w.step;
       env.payload.wizardOutcome = w.outcome;
-      env.payload.carbModelHint = bike.rosterKey === "b1" ? "S&S Super E"
-        : bike.rosterKey === "b2" ? "Keihin CV40"
-        : bike.rosterKey === "b3" ? "Linkert M74B" : null;
+      env.payload.carbModelHint = bike.rosterKey === "b1" ? "Keihin CV40" : null;
     } else if (kind === "diagnosis-to-task") {
       env.payload.suggestedTaskName = (tree.system + " — " + top.cause).slice(0, 80);
     }

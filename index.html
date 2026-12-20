@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Evo Diagnostic — Pocket Garage</title>
 <link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
 <meta name="theme-color" content="#070709">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="stylesheet" href="styles.css">
@@ -82,6 +83,14 @@
   .ed-job-done{opacity:.6}
   .ed-job-done b{text-decoration:line-through}
   .ed-job-check{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+  .ed-shop-cat-btn{display:block;width:100%;text-align:left;padding:16px;margin:8px 0;border:1px solid #2b2b33;border-left:4px solid var(--purple,#9d6bff);border-radius:10px;background:#121218;color:#eee;font:inherit;cursor:pointer;min-height:56px}
+  .ed-shop-cat-btn b{font-size:19px;display:block}
+  .ed-shop-cat-btn span{color:#bbb;font-size:15px}
+  .ed-shop-cat-btn.on{background:var(--purple,#9d6bff);color:#070709}
+  .ed-shop-cat-btn.on span{color:#222}
+  .ed-big-choice{display:block;width:100%;text-align:left;padding:16px;margin:8px 0;border:2px solid var(--purple,#9d6bff);border-radius:10px;background:#141419;color:#eee;font:inherit;font-size:18px;font-weight:700;cursor:pointer;min-height:56px}
+  .ed-tabs .ed-tab.more-hidden{display:none}
+  #profile-card .ed-btn{display:block;width:100%;margin:8px 0;text-align:left}
   .ed-job-check input{width:22px;height:22px;flex:0 0 22px;margin-top:2px;accent-color:var(--purple,#9d6bff)}
 </style>
 </head>
@@ -91,22 +100,35 @@
     <p class="ed-note eyebrow">Pocket Garage &middot; Shop Sheet N&ordm; 8</p>
     <h1>The Evo Diagnostic</h1>
     <div class="hero-rule"></div>
-    <p class="ed-note intro">Photo, video and sound diagnostics for Evo-era Harleys. Guided trees from the factory manuals, parts ID from a traced atlas, idle RPM from sound, VIN decode, a Cams tab of camshaft math — valve events, overlap, and dynamic compression from 118 published cams — and a Shop tab of garage references and calculators — plug reading, wire and breaker sizes, gear ratios, tap drills, bolt ID, oil grades, compression ratio, carb CFM, sag, parts interchange, tire reading, unit conversion, belt adjustment, clutch adjustment, primary chain adjustment, storage, brake pad replacement, fork oil change, first 500-mile service, engine oil change, transmission oil change, primary oil change, brake fluid bleed &amp; flush, CV carburetor rebuild, pushrods &amp; hydraulic lifters, and the pre-ride check. Offline-first. No account. The app ranks possibilities and names the confirming test &mdash; it never declares a verdict from a photo or sound alone.</p>
+    <p class="ed-note intro">Start with your bike, then what it is doing. Guided checks from the factory manuals — offline, no account. It ranks possibilities and names the confirming test; it never declares a verdict from a photo or sound alone.</p>
+    <details><summary>About this app</summary><p class="ed-note">Photo, video and sound diagnostics for Evo-era Harleys. Guided trees from the factory manuals, parts ID from a traced atlas, idle RPM from sound, VIN decode, a Cams tab of camshaft math — valve events, overlap, and dynamic compression from 118 published cams — and a Shop tab of garage references and calculators — plug reading, wire and breaker sizes, gear ratios, tap drills, bolt ID, oil grades, compression ratio, carb CFM, sag, parts interchange, tire reading, unit conversion, belt adjustment, clutch adjustment, primary chain adjustment, storage, brake pad replacement, fork oil change, first 500-mile service, engine oil change, transmission oil change, primary oil change, brake fluid bleed &amp; flush, CV carburetor rebuild, pushrods &amp; hydraulic lifters, and the pre-ride check. Offline-first. No account. The app ranks possibilities and names the confirming test &mdash; it never declares a verdict from a photo or sound alone.</p></details>
+    <label for="home-search">Search the shop cards and checks</label>
+    <input type="search" id="home-search" placeholder="e.g. fluids, tire pressure, belt, converter">
+    <div id="home-search-results"></div>
+    <div class="ed-card" id="profile-card">
+      <h3>Your bike</h3>
+      <p class="ed-note" id="profile-note">Pick your bike first — fluids, tire pressures and checks then show only what fits it. No bike picked? Browse everything instead.</p>
+      <div id="profile-choices"></div>
+      <div id="profile-payoff"></div>
+      <button class="ed-btn ghost" id="profile-browse-all">Browse everything (no bike)</button>
+      <button class="ed-btn ghost" id="profile-add">Add your bike</button>
+    </div>
     <label for="bike">Bike</label>
     <select id="bike"></select>
   </header>
 
   <nav class="ed-tabs" role="tablist">
     <button class="ed-tab" role="tab" data-tab="diagnose" aria-selected="true">Diagnose</button>
-    <button class="ed-tab" role="tab" data-tab="atlas" aria-selected="false">Atlas</button>
-    <button class="ed-tab" role="tab" data-tab="listen" aria-selected="false">Listen</button>
-    <button class="ed-tab" role="tab" data-tab="vin" aria-selected="false">VIN</button>
-    <button class="ed-tab" role="tab" data-tab="recalls" aria-selected="false">Recalls</button>
+    <button class="ed-tab more-hidden" role="tab" data-tab="atlas" aria-selected="false">Atlas</button>
+    <button class="ed-tab more-hidden" role="tab" data-tab="listen" aria-selected="false">Listen</button>
+    <button class="ed-tab more-hidden" role="tab" data-tab="vin" aria-selected="false">VIN</button>
+    <button class="ed-tab more-hidden" role="tab" data-tab="recalls" aria-selected="false">Recalls</button>
     <button class="ed-tab" role="tab" data-tab="torque" aria-selected="false">Torque</button>
-    <button class="ed-tab" role="tab" data-tab="cams" aria-selected="false">Cams</button>
+    <button class="ed-tab more-hidden" role="tab" data-tab="cams" aria-selected="false">Cams</button>
     <button class="ed-tab" role="tab" data-tab="shop" aria-selected="false">Shop</button>
     <button class="ed-tab" role="tab" data-tab="library" aria-selected="false">Library</button>
-    <button class="ed-tab" role="tab" data-tab="data" aria-selected="false">Data</button>
+    <button class="ed-tab more-hidden" role="tab" data-tab="data" aria-selected="false">Data</button>
+    <button class="ed-tab" id="tabs-more" aria-expanded="false">More…</button>
   </nav>
 
   <section class="ed-panel active" id="panel-diagnose">
@@ -177,10 +199,12 @@
       </div>
       <div class="ed-card" id="results" style="display:none"></div>
     </div>
+    <button class="ed-big-choice" id="more-checks-btn" aria-expanded="false">More checks — add a bike, tire date, battery, compression…</button>
+    <div id="more-checks" style="display:none">
     <p class="sec-kicker">Shop reference</p><div class="sec-rule"></div>
     <div class="ed-card">
       <h3>Add another bike</h3>
-      <p class="ed-note">The app starts with Joshua&rsquo;s three bikes. Any rider can add theirs — pick from 106 common models or type a name. Specs stay labeled Evo 1340; the app never invents a spec for a bike it doesn&rsquo;t know.</p>
+      <p class="ed-note">The app starts with one demo bike (1995 Harley-Davidson Fat Boy, labeled demo — remove it any time). Add yours — pick from 106 common models or type a name. Specs stay labeled Evo 1340; the app never invents a spec for a bike it doesn&rsquo;t know.</p>
       <label for="add-bike-model">Common models</label>
       <select id="add-bike-model"></select>
       <label for="add-bike-name">Or a name of your own</label>
@@ -215,24 +239,14 @@
       <p class="ed-note">From FSM #99482-98 §3, pp. 3-11–3-12. Tool: Cylinder Compression Gauge Part No. HD-33223-1, screw-in type adapter. Warm engine, both plugs out, throttle wide open — a cold engine or a closed throttle makes the readings lie.</p>
       <div id="compression-tests"></div>
     </div>
+    </div>
   </section>
 
   <section class="ed-panel" id="panel-atlas">
     <div class="ed-card">
       <h3>Atlas — generic layer</h3>
-      <p class="ed-note">Stock reference photos (Creative Commons, credited below) plus your own bikes&rsquo; photos when you add them. Your 1990 Softail still appears once — as the tappable photo map in the next card, not here. Your bike&rsquo;s photos are the ground truth — a stock Fat Boy can&rsquo;t show your bobber.</p>
+      <p class="ed-note">Stock reference photos (Creative Commons, credited below). Your own bike&rsquo;s photos are the ground truth — a stock photo can&rsquo;t show your exact bike.</p>
       <div class="ed-grid" id="cc-grid"></div>
-    </div>
-    <div class="ed-card">
-      <h3>Your 1990 Softail — tap a part</h3>
-      <p class="ed-note">Joshua&rsquo;s own bike, still from his Nov 24, 2026 video, right side in the garage. Tap an outlined part — you get the same record as the diagrams below (spec, how it fails, price, source). Only the parts you can clearly see in this shot are mapped; the rest stay on the diagrams. Regions are hand-placed, percent-based, so they hold at any screen size.</p>
-      <div class="ed-photo-map">
-        <img class="ed-photo" src="assets/softail-1990-joshua.jpg" alt="Joshua's 1990 Softail in the garage, right side" loading="lazy">
-        <button type="button" class="ed-part ed-photo-spot" data-part="heads" style="left:52%;top:38%;width:13%;height:16%" aria-label="Cylinder heads" title="Cylinder heads"></button>
-        <button type="button" class="ed-part ed-photo-spot" data-part="crankcase" style="left:40%;top:56%;width:10%;height:14%" aria-label="Crankcase" title="Crankcase"></button>
-        <button type="button" class="ed-part ed-photo-spot" data-part="fork" style="left:71%;top:36%;width:12%;height:20%" aria-label="Front fork" title="Front fork"></button>
-        <button type="button" class="ed-part ed-photo-spot" data-part="rear-axle" style="left:12%;top:50%;width:9%;height:12%" aria-label="Rear axle" title="Rear axle"></button>
-      </div>
     </div>
     <div class="ed-card">
       <h3>Tap a part</h3>
@@ -680,6 +694,14 @@
   </section>
 
   <section class="ed-panel" id="panel-shop">
+    <div class="ed-card" id="shop-home">
+      <h3>Shop — pick a job</h3>
+      <p class="ed-note" id="shop-scope-note"></p>
+      <label for="shop-search">Search all shop cards</label>
+      <input type="search" id="shop-search" placeholder="e.g. fluids, tire, belt, torque converter">
+      <div id="shop-categories"></div>
+      <button class="ed-btn ghost" id="shop-show-all">Show every card</button>
+    </div>
     <div class="ed-card">
       <h3>Plug reader — read the plug, read the motor</h3>
       <p class="ed-note">From the 1984&ndash;1999 Softail Repair Manual, Ch. 3, p. 112. Pull a plug after a normal ride, look at the firing tip, match it below. The Diagnose tab photo upload gives a rough color read; this card is the reference it reads against.</p>
@@ -747,7 +769,7 @@
     </div>
     <div class="ed-card">
       <h3>Unit converter — shop units, both ways</h3>
-      <p class="ed-note">Length, torque, pressure and volume. These are standard unit definitions, not manual specs — the factors are exact by definition, so nothing here is a guess.</p>
+      <p class="ed-note">Torque (ft-lb / in-lb / N·m), pressure (psi / kPa), temperature (°F / °C), length (in / mm), volume (gal / L), speed (mph / km/h) and more. These are standard unit definitions, not manual specs — the factors are exact by definition, so nothing here is a guess.</p>
       <div id="unit-converter"></div>
     </div>
     <div class="ed-card">
@@ -855,6 +877,11 @@
       <p class="ed-note">FSM #99482-98 &sect;3, pp. 3-22&ndash;3-23 (push rods) and 3-41&ndash;3-42 (lifters &amp; guides), specs pp. 3-1&ndash;3-2, cross-checked against the 1984&ndash;1999 Repair Manual and Clymer 1984&ndash;1998 for the 1990 bikes. Stock pushrods are fixed-length and color-coded (purple/blue/yellow/green) &mdash; hydraulics set their own clearance, there is no lash to adjust. Lifter guide bolts 9&ndash;12 ft-lbs with alignment tool HD-33443; snug the rocker box in small cross-pattern increments to bleed the lifters, and do not turn the engine over until the pushrods spin freely. Zero-lash procedure and turns-past-zero for adjustable pushrods are on the card as labeled magazine wisdom (Easyriders ER_270 / ER_313) plus a thread-arithmetic calculator driven by your maker&rsquo;s sheet &mdash; no factory preload spec exists in the library, and pushrod lengths are flagged, not guessed.</p>
       <div id="pushrod-lifter"></div>
     </div>
+    <div class="ed-card">
+      <h3>Fluids &amp; capacities — how much, what grade</h3>
+      <p class="ed-note">Engine, primary and transmission capacities and grades by bike, every number cited to manual and page. Where the books disagree, the conflict is flagged on the card and the factory manual is followed. Anything the library does not publish says NOT IN LIBRARY — never a guess.</p>
+      <div id="fluids-capacities"></div>
+    </div>
   </section>
 
   <section class="ed-panel" id="panel-library">
@@ -879,7 +906,7 @@
     </div>
     <div class="ed-card">
       <h3>Sources &amp; credits</h3>
-      <p class="ed-note">Specs and procedures: FSM #99482-98 (1997&ndash;98 Softail Service Manual), 1984&ndash;1999 Softail Repair Manual, S&amp;S instruction 51-1012, Easyriders ER_153 / ER_166, factory bulletin P-20 (Nov 18, 1991). Knucklehead serial decode and tire pressures: Knucklehead 1940&ndash;1947 Service Manual, p. 3. Shop tab: plug conditions (Repair Manual Ch. 3, p. 112), tap drill (Repair Manual Table 7, p. 32; Clymer Table 11, pp. 33&ndash;34), gear ratios (FSM §6 p. 6-1; Clymer five-speed specs), oil grades (FSM §1 p. 1-9), compression ratios (Repair Manual Ch. 5 p. 179; Sportster p. 193), wire gauges and breaker ratings (FSM §8 p. 8-1; App. A Table 2), pre-ride checks (Clymer Ch. 3, p. 74; Sportster Ch. 3, pp. 113&ndash;114), shock preload (FSM §2 p. 2-73), drive belt (FSM §1 pp. 1-43&ndash;1-44), clutch adjustment (FSM §1 p. 1-40), primary chain (FSM §1 pp. 1-38&ndash;1-39), storage (FSM §1 p. 1-8), brake pads (FSM §2 pp. 2-40&ndash;2-43, 2-47&ndash;2-48), fork oil (FSM §1 p. 1-42; fluid §1 p. 1-9; capacities §1 p. 1-36), first 500-mile service (FSM §1 p. 1-1; Scheduled Service Table pp. 1-34&ndash;1-37), engine oil (FSM §1 p. 1-38), transmission lubricant (FSM §1 p. 1-41), primary chaincase lubricant (FSM §1 pp. 1-39&ndash;1-40), brake fluid bleed (FSM §2 p. 2-49; reservoir §1 p. 1-42), CV carburetor rebuild (FSM §4 pp. 4-14–4-18), pushrods &amp; hydraulic lifters (FSM §3 pp. 3-1–3-2, 3-10–3-11, 3-16–3-17, 3-22–3-23, 3-26, 3-41–3-42; §1 p. 1-41; Repair Manual Ch. 4 pp. 139–141; Clymer Ch. 4 pp. 147–150, 176–179). Cam catalog: 126 cams vendored from the Popps&rsquo;s Garage Dyno catalog (duplicate stock TC96/103 row collapsed Dec 11, 2026), each with its published source; motor presets from FSM #99482-98 §1 and Clymer tables; rod lengths from S&amp;S publications — see the Cams tab Reference card. Recalls, bulletins and complaint counts: NHTSA (U.S. federal public domain). Photos: Wikimedia Commons, credited on each photo. Diagrams are hand-traced simplifications, never factory art. Torque and spec values are published facts, each labeled with its source; unverified items stay flagged.</p>
+      <p class="ed-note">Specs and procedures: FSM #99482-98 (1997&ndash;98 Softail Service Manual), 1984&ndash;1999 Softail Repair Manual, S&amp;S instruction 51-1012, Easyriders ER_153 / ER_166, factory bulletin P-20 (Nov 18, 1991). Knucklehead serial decode and tire pressures: Knucklehead 1940&ndash;1947 Service Manual, p. 3. Shop tab: plug conditions (Repair Manual Ch. 3, p. 112), tap drill (Repair Manual Table 7, p. 32; Clymer Table 11, pp. 33&ndash;34), gear ratios (FSM §6 p. 6-1; Clymer five-speed specs), oil grades (FSM §1 p. 1-9), compression ratios (Repair Manual Ch. 5 p. 179; Sportster p. 193), wire gauges and breaker ratings (FSM §8 p. 8-1; App. A Table 2), pre-ride checks (Clymer Ch. 3, p. 74; Sportster Ch. 3, pp. 113&ndash;114), shock preload (FSM §2 p. 2-73), drive belt (FSM §1 pp. 1-43&ndash;1-44), clutch adjustment (FSM §1 p. 1-40), primary chain (FSM §1 pp. 1-38&ndash;1-39), storage (FSM §1 p. 1-8), brake pads (FSM §2 pp. 2-40&ndash;2-43, 2-47&ndash;2-48), fork oil (FSM §1 p. 1-42; fluid §1 p. 1-9; capacities §1 p. 1-36), first 500-mile service (FSM §1 p. 1-1; Scheduled Service Table pp. 1-34&ndash;1-37), engine oil (FSM §1 p. 1-38), transmission lubricant (FSM §1 p. 1-41), primary chaincase lubricant (FSM §1 pp. 1-39&ndash;1-40), brake fluid bleed (FSM §2 p. 2-49; reservoir §1 p. 1-42), CV carburetor rebuild (FSM §4 pp. 4-14–4-18), fluids &amp; capacities (FSM §2 p. 2-1, §1 pp. 1-9/1-33/1-38–1-42; Repair Manual Ch. 3 Tables 4–6; Clymer Ch. 3 Tables 4–6 p. 134; Sportster Ch. 3 Tables 3–5; Knucklehead pp. 4, 33), pushrods &amp; hydraulic lifters (FSM §3 pp. 3-1–3-2, 3-10–3-11, 3-16–3-17, 3-22–3-23, 3-26, 3-41–3-42; §1 p. 1-41; Repair Manual Ch. 4 pp. 139–141; Clymer Ch. 4 pp. 147–150, 176–179). Cam catalog: 126 cams vendored from the Popps&rsquo;s Garage Dyno catalog (duplicate stock TC96/103 row collapsed Dec 11, 2026), each with its published source; motor presets from FSM #99482-98 §1 and Clymer tables; rod lengths from S&amp;S publications — see the Cams tab Reference card. Recalls, bulletins and complaint counts: NHTSA (U.S. federal public domain). Photos: Wikimedia Commons, credited on each photo. Diagrams are hand-traced simplifications, never factory art. Torque and spec values are published facts, each labeled with its source; unverified items stay flagged.</p>
     </div>
   </section>
 </div>
@@ -900,6 +927,7 @@
 <script src="cam-data.js"></script>
 <script src="cam-tools.js"></script>
 <script src="library-search.js"></script>
+<script src="bike-profile.js"></script>
 <script src="app.js"></script>
 <script>
 if ("serviceWorker" in navigator) {

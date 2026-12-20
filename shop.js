@@ -185,12 +185,38 @@ const ED_Shop = (() => {
     return turns === null ? null : turns * 6;
   }
 
+  /* --- temperature: affine, not a factor. Exact definitions:
+     degC = (degF - 32) x 5/9; K = degC + 273.15 exactly. --- */
+  function tempConvert(value, fromCode, toCode) {
+    if (value === undefined || value === null || isNaN(value)) return null;
+    let c;
+    if (fromCode === "C") c = value;
+    else if (fromCode === "F") c = (value - 32) * 5 / 9;
+    else if (fromCode === "K") c = value - 273.15;
+    else return null;
+    if (toCode === "C") return c;
+    if (toCode === "F") return c * 9 / 5 + 32;
+    if (toCode === "K") return c + 273.15;
+    return null;
+  }
+
+  /* --- bike profile scope: which manual family a bike belongs to.
+     Name/base text only; unknown bikes scope to "other" and the UI
+     shows everything with a NOT IN LIBRARY note, never a guess. --- */
+  function bikeScope(bike) {
+    const s = ((bike && (bike.name || "")) + " " + (bike && (bike.base || bike.model || ""))).toLowerCase();
+    if (/knucklehead|\bfl\b.*194[0-7]|194[0-7].*\bfl\b/.test(s)) return "knucklehead";
+    if (/sportster|xlh|xl1200|xl883|1200s/.test(s)) return "sportster";
+    if (/softail|fat boy|fatboy|flst|fxst|heritage/.test(s)) return "softail";
+    return "other";
+  }
+
   const api = {
     primaryRatio, finalRatio, overallRatio, rpmAtSpeed, speedAtRpm,
     pushrodPerTurnIn, pushrodTurnsForPreload, pushrodFlatsForPreload,
     tireDiameterIn, sweptCcPerCyl, compressionRatio, chamberCcFromRatio,
     carbCfm, tapDrillInch, tapDrillMetric, boltIdSae, boltIdMetric, sagDrop,
-    unitConvert, tireSizeDecode, tireServiceDecode, loadIndexKg, speedRating
+    unitConvert, tempConvert, bikeScope, tireSizeDecode, tireServiceDecode, loadIndexKg, speedRating
   };
   if (typeof module !== "undefined") module.exports = api;
   return api;

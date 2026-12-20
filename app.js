@@ -33,8 +33,9 @@
   state.baselines = state.baselines || {};
   state.bikes = state.bikes || [];
   state.bike = state.bike || "b1";
+  state.scope = state.scope || "all"; /* v35: "bike" scopes fluids/pressures to the picked bike; "all" is the no-profile browse-everything path */
   state.in_progress = state.in_progress || null;
-  const allBikes = () => D.roster.concat(state.bikes);
+  const allBikes = () => (state.demoRemoved ? [] : D.roster).concat(state.bikes);
 
   /* Service-worker update button (sw-update.js): hidden until a new
    * version is waiting. Lives in the header; the .pg-sw-update:hover
@@ -106,14 +107,174 @@
     if (!name) { $("add-bike-status").textContent = "Pick a model or type a name first."; return; }
     const bike = { id: "u" + ((window.crypto && crypto.randomUUID) ? crypto.randomUUID() : Date.now() + "-" + Math.random().toString(36).slice(2)), name, base: picked || name, carb: null, timing: name };
     state.bikes.push(bike);
-    state.bike = bike.id;
+    state.bike = bike.id; state.scope = "bike"; state.profileDone = true;
+    if (profile) { try { profile.addBike({ name: name, year: (name.match(/\b(19|20)\d\d\b/) || [null])[0] ? parseInt(name.match(/\b(19|20)\d\d\b/)[0], 10) : null, model: picked || name }); } catch (e) {} }
     store.save(state);
     renderBikeSel();
     renderBaselines();
     renderHistory();
+    applyScope();
     $("add-bike-status").textContent = name + " added. Specs stay labeled Evo 1340 — add your own bike's numbers in the Atlas carb list when you know them.";
     $("add-bike-name").value = "";
     addModelSel.value = "";
+  });
+
+
+  /* ---------- v35 simplify: bike-profile-first, calm home, grouped Shop ----------
+     Profile uses the shared bike-profile.js keys (pocket-garage-bikes/-next)
+     but Diagnostics works standalone: cross-app sharing is not claimed
+     until the phone localStorage-isolation probe verifies it. */
+  const BikeProfile = (typeof PG_BikeProfile !== "undefined") ? PG_BikeProfile : null;
+  let profile = null;
+  try { if (BikeProfile) { profile = BikeProfile.create(window.localStorage); profile.load(); } } catch (e) { profile = null; }
+  const firstRun = !state.profileDone;
+  function bikeFamily() { return Shop ? Shop.bikeScope(currentBike()) : "other"; }
+  function applyScope() {
+    const scoped = state.scope === "bike";
+    const fam = bikeFamily();
+    document.querySelectorAll("[data-scope]").forEach((el) => {
+      el.style.display = (!scoped || fam === "other" || el.dataset.scope === fam) ? "" : "none";
+    });
+    const b = currentBike();
+    const note = $("shop-scope-note");
+    if (note) note.textContent = scoped && b
+      ? "Showing what fits your " + b.name + ". Fluids and tire pressures are scoped to this bike — search or Show every card for the rest."
+      : "Browsing everything (no bike scope). Pick your bike at the top and fluids and tire pressures narrow to what fits it.";
+    const flash = $("flash-input");
+    if (flash) { const card = flash.closest(".ed-card"); if (card) card.style.display = (scoped && fam !== "sportster" && fam !== "other") ? "none" : ""; }
+    renderProfileChoices();
+    const pay = $("profile-payoff");
+    if (pay) {
+      if (scoped && b && fam !== "other") {
+        const rows = (D.shop.fluids_capacities.rows || []).filter((r) => r.scope === fam).slice(0, 3);
+        pay.innerHTML = "<h4>Your bike at a glance</h4>" + rows.map((r) =>
+          "<p><b>" + r.system + ":</b> " + r.capacity + "<br><span class='ed-note'>" + r.grade + " · " + r.source + "</span></p>").join("") +
+          "<button class='ed-btn' id='payoff-fluids' type='button'>All fluids &amp; capacities</button>" +
+          "<button class='ed-btn ghost' id='payoff-tires' type='button'>Tire pressures</button>" +
+          "<button class='ed-btn ghost' id='payoff-diagnose' type='button'>Something's wrong — diagnose</button>";
+        $("payoff-fluids").addEventListener("click", () => openShopCard("fluids-capacities"));
+        $("payoff-tires").addEventListener("click", () => openShopCard("tire-reader"));
+        $("payoff-diagnose").addEventListener("click", () => { $("tree-list").scrollIntoView({ behavior: "smooth" }); });
+      } else pay.innerHTML = "";
+    }
+  }
+  function renderProfileChoices() {
+    const wrap = $("profile-choices"); if (!wrap) return;
+    wrap.innerHTML = "";
+    allBikes().forEach((b) => {
+      const btn = document.createElement("button");
+      btn.className = "ed-big-choice"; btn.type = "button";
+      btn.textContent = (state.scope === "bike" && state.bike === b.id ? "✓ " : "") + b.name;
+      btn.addEventListener("click", () => pickBike(b.id));
+      wrap.appendChild(btn);
+      if (b.demo) {
+        const rm = document.createElement("button");
+        rm.className = "ed-btn ghost"; rm.type = "button"; rm.textContent = "Remove demo bike";
+        rm.addEventListener("click", () => {
+          state.demoRemoved = true; state.profileDone = true;
+          if (profile) { try { profile.removeBike(b.id); } catch (e) {} }
+          if (state.bike === b.id) { state.bike = state.bikes.length ? state.bikes[0].id : ""; state.scope = state.bikes.length ? "bike" : "all"; }
+          store.save(state); renderBikeSel(); applyScope();
+        });
+        wrap.appendChild(rm);
+      }
+    });
+    const note = $("profile-note");
+    if (note) note.textContent = firstRun && !state.profileDone
+      ? "First, your bike: pick it (or add yours) and fluids, tire pressures and checks show only what fits it. The Fat Boy below is a demo — remove it any time. Or browse everything with no bike picked."
+      : (state.scope === "bike" && currentBike()
+        ? "Scoped to your " + currentBike().name + ". Pick another bike, or browse everything."
+        : "Browsing everything. Pick your bike and fluids, tire pressures and checks narrow to what fits it.");
+  }
+  function pickBike(id) {
+    state.bike = id; state.scope = "bike"; state.profileDone = true;
+    store.save(state); renderBikeSel(); renderCarbs();
+    const b = currentBike();
+    const tm = $("torque-model");
+    if (tm && b) { const m = (b.name + " " + (b.base || "")).match(/FLSTF|FLSTC|FLSTS|FXSTC|FXSTS|FXSTSB/); if (m) { tm.value = m[0]; tm.dispatchEvent(new Event("change")); } }
+    applyScope();
+  }
+  bikeSel.addEventListener("change", () => { if (bikeSel.value) pickBike(bikeSel.value); });
+  $("profile-browse-all").addEventListener("click", () => { state.scope = "all"; state.profileDone = true; store.save(state); applyScope(); });
+  $("profile-add").addEventListener("click", () => {
+    const mc = $("more-checks"); if (mc) mc.style.display = "";
+    const btn = $("more-checks-btn"); if (btn) btn.setAttribute("aria-expanded", "true");
+    $("add-bike-model").scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+  /* More tabs + more checks disclosures: nothing removed, just folded. */
+  $("tabs-more").addEventListener("click", () => {
+    const hidden = document.querySelectorAll(".ed-tab.more-hidden");
+    const show = hidden.length && getComputedStyle(hidden[0]).display === "none";
+    hidden.forEach((b) => { b.classList.toggle("more-hidden", !show); });
+    $("tabs-more").textContent = show ? "Less…" : "More…";
+    $("tabs-more").setAttribute("aria-expanded", show ? "true" : "false");
+  });
+  $("more-checks-btn").addEventListener("click", () => {
+    const mc = $("more-checks");
+    const show = mc.style.display === "none";
+    mc.style.display = show ? "" : "none";
+    $("more-checks-btn").setAttribute("aria-expanded", show ? "true" : "false");
+  });
+  /* Grouped Shop: category first, cards inside; search across all cards. */
+  const shopCardById = {};
+  document.querySelectorAll("#panel-shop .ed-card").forEach((card) => {
+    const inner = card.querySelector("div[id]");
+    if (inner && inner.id !== "shop-categories") shopCardById[inner.id] = card;
+  });
+  function showShopCards(ids) {
+    Object.entries(shopCardById).forEach(([id, card]) => { card.style.display = ids.includes(id) ? "" : "none"; });
+  }
+  function openShopCard(id) {
+    document.querySelector('[data-tab="shop"]').click();
+    showShopCards([id]);
+    if (shopCardById[id]) shopCardById[id].scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  const catWrap = $("shop-categories");
+  (D.shop.categories || []).forEach((cat) => {
+    const btn = document.createElement("button");
+    btn.className = "ed-shop-cat-btn"; btn.type = "button"; btn.dataset.cat = cat.id;
+    btn.innerHTML = "<b>" + cat.label + "</b><span>" + cat.blurb + " · " + cat.cards.length + " cards</span>";
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".ed-shop-cat-btn").forEach((b) => b.classList.toggle("on", b === btn));
+      $("shop-search").value = "";
+      showShopCards(cat.cards);
+    });
+    catWrap.appendChild(btn);
+  });
+  showShopCards([]);
+  $("shop-show-all").addEventListener("click", () => {
+    document.querySelectorAll(".ed-shop-cat-btn").forEach((b) => b.classList.remove("on"));
+    showShopCards(Object.keys(shopCardById));
+  });
+  function shopSearch(q) {
+    q = q.trim().toLowerCase();
+    if (!q) { showShopCards([]); return; }
+    const hits = Object.entries(shopCardById)
+      .filter(([, card]) => card.textContent.toLowerCase().includes(q)).map(([id]) => id);
+    showShopCards(hits);
+  }
+  $("shop-search").addEventListener("input", (e) => shopSearch(e.target.value));
+  /* Home search: shop cards + diagnostic trees, one tap to the thing. */
+  $("home-search").addEventListener("input", (e) => {
+    const q = e.target.value.trim().toLowerCase();
+    const wrap = $("home-search-results"); wrap.innerHTML = "";
+    if (!q) return;
+    Object.entries(shopCardById).forEach(([id, card]) => {
+      const title = (card.querySelector("h3") || {}).textContent || id;
+      if ((title + " " + card.textContent).toLowerCase().includes(q)) {
+        const btn = document.createElement("button");
+        btn.className = "ed-big-choice"; btn.type = "button"; btn.textContent = title;
+        btn.addEventListener("click", () => openShopCard(id));
+        wrap.appendChild(btn);
+      }
+    });
+    D.trees.filter((t) => (t.title + " " + t.system).toLowerCase().includes(q)).forEach((t) => {
+      const btn = document.createElement("button");
+      btn.className = "ed-big-choice"; btn.type = "button"; btn.textContent = "Diagnose: " + t.title;
+      btn.addEventListener("click", () => { document.querySelector('[data-tab="diagnose"]').click(); startTree(t); });
+      wrap.appendChild(btn);
+    });
+    if (!wrap.children.length) wrap.innerHTML = "<p class='ed-note'>Nothing matches — try fluids, tire, belt, converter, or a symptom like no-start.</p>";
   });
 
   /* ---------- diagnose: tree list + walker ---------- */
@@ -1351,6 +1512,20 @@
     "<h4>Alpha to metric (approximate)</h4>" +
     SH.tire_reader.alpha.map((r) => "<div class='ed-cause'><b>" + r.alpha + "</b> — about " + r.metric + " (" + r.inch + " in)" + (r.note ? "<br><span class='ed-note'>" + r.note + "</span>" : "") + "</div>").join("") +
     SH.tire_reader.notes.map((n) => "<p class='ed-note'>" + n + "</p>").join("") +
+    "<h4>Tire pressures by bike — cold, psi</h4>" +
+    "<div data-scope='softail'><div class='ed-cause'><b>Evo Softail 1997–1998, Dunlop only</b><br>" +
+    Object.entries(D.tire_pressure_psi_cold_dunlop_only).map(([models, p]) =>
+      models + ": solo " + p.solo.front + " front / " + p.solo.rear + " rear · two-up " + p.two_up.front + " / " + p.two_up.rear).join("<br>") +
+    "<br><span class='ed-note'>Source: " + D.tire_pressure_source + ". Non-Dunlop fitments: NOT IN LIBRARY — use the tire maker's chart.</span></div></div>" +
+    "<div data-scope='sportster'><div class='ed-cause'><b>Sportster 1986–2003 (Clymer, aftermarket)</b><br>" +
+    "Up to 300 lb load — front: " + D.sportster_tire_pressures.upTo300lb.front.map((r) => r.models + " " + r.psi).join(" · ") +
+    "<br>Rear: " + D.sportster_tire_pressures.upTo300lb.rear.map((r) => r.models + " " + r.psi).join(" · ") +
+    "<br>Up to GVWR — rear: " + D.sportster_tire_pressures.upToGVWR.rear.map((r) => r.models + " " + r.psi).join(" · ") +
+    "<br><span class='ed-note'>Source: " + D.sportster_tire_pressures.source + ". " + D.sportster_tire_pressures.note + "</span></div></div>" +
+    "<div data-scope='knucklehead'><div class='ed-cause'><b>Knucklehead 1940–1947</b><br>" +
+    D.knucklehead_tire_pressures.rows.filter((r) => !r.sidecar && !r.packageTruck).map((r) =>
+      r.load + ", " + r.tire + ": " + r.front + " front / " + r.rear + " rear").join("<br>") +
+    "<br><span class='ed-note'>Source: " + D.knucklehead_tire_pressures.source + ". " + D.knucklehead_tire_pressures.note + "</span></div></div>" +
     "<p class='ed-note'>Source: " + SH.tire_reader.ref + "</p>";
   function renderTireReader() {
     if (!Shop || !Tire) return;
@@ -1409,13 +1584,17 @@
     if (cat.id === "length") { $("uc-from").value = "in"; $("uc-to").value = "mm"; }
     if (cat.id === "pressure") { $("uc-from").value = "psi"; $("uc-to").value = "kPa"; }
     if (cat.id === "volume") { $("uc-from").value = "qt"; $("uc-to").value = "mL"; }
+    if (cat.id === "speed") { $("uc-from").value = "mph"; $("uc-to").value = "kmh"; }
+    if (cat.id === "temperature") { $("uc-from").value = "F"; $("uc-to").value = "C"; }
     renderUc();
   }
   function renderUc() {
     if (!Shop) return;
     const cat = UC.categories.find((c) => c.id === $("uc-cat").value) || UC.categories[0];
     const v = parseFloat($("uc-value").value);
-    const out = Shop.unitConvert(v, $("uc-from").value, $("uc-to").value, cat.units);
+    const out = cat.id === "temperature"
+      ? Shop.tempConvert(v, $("uc-from").value, $("uc-to").value)
+      : Shop.unitConvert(v, $("uc-from").value, $("uc-to").value, cat.units);
     $("uc-result").innerHTML = out === null ? "<p>Enter a value and pick two units.</p>"
       : "<div class='ed-cause'><b>" + v + " " + $("uc-from").value + " = " + (Math.round(out * 10000) / 10000) + " " + $("uc-to").value + "</b></div>";
   }
@@ -1423,6 +1602,17 @@
   ["uc-value"].forEach((id) => $(id).addEventListener("input", renderUc));
   ["uc-from", "uc-to"].forEach((id) => $(id).addEventListener("change", renderUc));
   renderUcUnits();
+  /* Fluids & capacities — cited rows, scoped to the picked bike. */
+  const FL = SH.fluids_capacities;
+  $("fluids-capacities").innerHTML =
+    FL.rows.map((r) =>
+      "<div data-scope='" + r.scope + "'><div class='ed-cause'><b>" + r.bike + " — " + r.system + "</b><br>" +
+      "<b>" + r.capacity + "</b><br>Grade: " + r.grade +
+      (r.conflict ? "<br><span class='ed-note'>" + r.conflict + "</span>" : "") +
+      "<br><span class='ed-note'>Source: " + r.source + "</span></div></div>").join("") +
+    FL.not_in_library.map((n) => "<p class='ed-note'>" + n + "</p>").join("") +
+    "<p class='ed-note'>Source: " + FL.ref + "</p>";
+  applyScope();
   /* 14. Drive belt — FSM §1 pp. 1-43–1-44, guided procedure */
   $("belt-adjust").innerHTML =
     safetyHtml() +

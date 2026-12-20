@@ -1,6 +1,6 @@
 /* The Evo Diagnostic — camshaft tools (cam-tools.js v1, Dec 9, 2026).
    Folded in from the staged Camshaft Calculator (weekly build, Dec 9,
-   2026 — standalone never published, at Joshua's word: fold the new
+   2026 — standalone never published, fold the new
    bits into Diagnostics instead, onto the Dec 8 look-polish tree).
    Engine + catalog UI for the Cams tab. Pure logic + DOM rendering
    for one tab; no storage beyond the tab's own localStorage keys, no

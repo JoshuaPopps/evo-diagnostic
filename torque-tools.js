@@ -1,6 +1,6 @@
 /* The Evo Diagnostic — torque tools (torque-tools.js v1, Dec 2, 2026).
    Folded in from the staged Torque & Spec Lookup (weekly build, Dec 2,
-   2026 — standalone never published, at Joshua's word: fold the new
+   2026 — standalone never published, fold the new
    bits into Diagnostics instead). Pure logic + supplemental data, no
    DOM, no storage, no network. The 71 core torque rows are NOT here —
    they live in the vendored shared parts core (pg-parts-core.js) and

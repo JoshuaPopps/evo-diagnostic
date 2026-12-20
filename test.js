@@ -23,17 +23,17 @@ function eq(name, a, b) { check(name + " (got " + JSON.stringify(a) + ", want " 
    a stray backslash-quote on the wiz-results line the string checks
    could not see). */
 check("every app script parses (node --check)",
-  ["app.js", "data.js", "wizard.js", "shop.js", "gating.js", "handoff.js", "report.js", "scoring.js", "tire.js", "vin.js", "audio.js", "nhtsa.js", "sw.js", "sw-update.js", "pg-parts-core.js", "torque-tools.js", "cam-data.js", "cam-tools.js"].every((f) => {
+  ["app.js", "data.js", "wizard.js", "shop.js", "gating.js", "handoff.js", "report.js", "scoring.js", "tire.js", "vin.js", "audio.js", "nhtsa.js", "sw.js", "sw-update.js", "pg-parts-core.js", "torque-tools.js", "cam-data.js", "cam-tools.js", "bike-profile.js"].every((f) => {
     try { execSync("node --check " + path.join(__dirname, f), { stdio: "ignore" }); return true; }
     catch (e) { return false; }
   }));
-eq("roster has 3 bikes", D.roster.length, 3);
-eq("roster keys match carb seed", D.roster.map((b) => b.id).join(","), "b1,b2,b3");
-eq("CV40 main jet", D.carbs.b2.main, "185");
-eq("CV40 pilot jet", D.carbs.b2.pilot, "45");
-eq("Super E main", D.carbs.b1.main, "0.072");
-eq("Super E intermediate", D.carbs.b1.intermediate, "0.0295");
-check("Linkert jetting left blank, never guessed", D.carbs.b3.jetting === null);
+eq("roster is the single demo bike", D.roster.length, 1);
+eq("demo roster key", D.roster[0].id, "b1");
+check("demo bike labeled demo", D.roster[0].demo === true && D.roster[0].name.includes("1995 Harley-Davidson Fat Boy (demo)"));
+eq("demo CV40 main jet (FSM 49-state)", D.carbs.b1.main, "170");
+eq("demo CV40 pilot jet (FSM 49-state)", D.carbs.b1.pilot, "42");
+check("demo carb cites FSM p. 4-1 and flags 1995 table NOT IN LIBRARY",
+  D.carbs.b1.source.includes("p. 4-1") && D.carbs.b1.source.includes("NOT IN LIBRARY"));
 eq("idle spec min", D.specs.idle_rpm.min, 1000);
 eq("idle spec max", D.specs.idle_rpm.max, 1050);
 eq("brake fluid is DOT 5 only", D.specs.brake_fluid, "DOT 5 silicone ONLY");
@@ -300,7 +300,7 @@ eq("rpm delta is signed", A.compareBaseline({ rpm: 900, sd: 25 }, { rpm: 1025, s
 /* --- full-spectrum comparison (v22 staging, UNVALIDATED vs real recordings) ---
    Proven here on synthetic tones only: a tone at frequency X in "now",
    absent in "baseline", must move exactly its band and none other.
-   Joshua's real recordings have not arrived; the UI says so. */
+   Real recordings have not arrived; the UI says so. */
 const SPEC_SR = 48000, SPEC_FFT = 4096;
 check("spectrum has 8 bands", A.SPECTRUM_BANDS.length === 8);
 check("spectrum bands are contiguous and ascending, 50 Hz to 12 kHz",
@@ -379,7 +379,7 @@ check("every compare url is a YouTube watch/shorts link",
 check("every compare entry carries its caveat", D.listen_compare.every((c) => c.caveat.length > 20));
 check("index.html has the compare list", html.includes('id="compare-list"'));
 
-/* --- RPM meter harmonic guard (caught by Joshua's Softail video) --- */
+/* --- RPM meter harmonic guard (caught by a Softail idle video) --- */
 eq("foldToIdle leaves 17.5 Hz alone", A.foldToIdle(17.5), 17.5);
 eq("foldToIdle folds 55 Hz (3rd harmonic) to ~18.3", Math.round(A.foldToIdle(55) * 10) / 10, 18.3);
 eq("foldToIdle folds 35 Hz (2nd harmonic) to 17.5", A.foldToIdle(35), 17.5);
@@ -508,53 +508,12 @@ check("torque source line in data.js matches the module's source line",
     return !!mm && mm[1] === D.torque.source;
   })());
 
-/* --- Joshua's own atlas photos --- */
-eq("own_photos has the Softail still", D.own_photos.length, 1);
-check("own photo file exists", fs.existsSync(path.join(__dirname, D.own_photos[0].file)));
-check("own photo is labeled as his", D.own_photos[0].credit.includes("Joshua's own photo"));
-/* --- round 3 (Nov 25, 2026): Atlas photo duplication fix ---
-   The Softail still appeared twice: a thumbnail in #cc-grid and the
-   large tappable photo map. Decision: keep the map (the interactive
-   surface), drop the thumbnail. The own_photos entry is flagged
-   in_photo_map and app.js skips flagged entries in the grid loop. */
-check("own photo flagged as the photo-map image (appears once, in the map)",
-  D.own_photos[0].in_photo_map === true);
-check("photo-map card in index.html uses the flagged file",
-  html.includes('<img class="ed-photo" src="' + D.own_photos[0].file + '"'));
-check("app.js skips in_photo_map entries when rendering the own-photos grid",
-  fs.readFileSync(path.join(__dirname, "app.js"), "utf8").includes("filter((p) => !p.in_photo_map)"));
-check("Atlas generic-layer note says the Softail still lives in the map card, not the grid",
-  html.includes("tappable photo map in the next card, not here"));
-
-/* --- tap-the-photo atlas: hand-placed regions on the Softail still ---
-   Regions are percent-based buttons in index.html, class ed-photo-spot,
-   wired by the same .ed-part click handler as the diagrams. Only parts
-   clearly visible in the shot are mapped — no auto-detection, no guesses.
-   Fat Boy / Knucklehead photos slot in later as their own per-photo maps. */
-const photoSpots = [...html.matchAll(/class="ed-part ed-photo-spot" data-part="([^"]+)" style="([^"]+)"/g)];
-eq("photo atlas maps exactly 4 regions", photoSpots.length, 4);
-eq("photo atlas maps heads, crankcase, fork, rear-axle — the clearly visible parts",
-  photoSpots.map((m) => m[1]).sort().join(","), "crankcase,fork,heads,rear-axle");
-check("every photo region resolves to a real part record",
-  photoSpots.every((m) => !!D.parts[m[1]] && !!D.parts[m[1]].fn && !!D.parts[m[1]].spec && !!D.parts[m[1]].failures && !!D.parts[m[1]].source));
-check("every photo region is percent-positioned (left/top/width/height in %)",
-  photoSpots.every((m) => /left:[\d.]+%;top:[\d.]+%;width:[\d.]+%;height:[\d.]+%/.test(m[2])));
-check("every photo region stays inside the photo bounds",
-  photoSpots.every((m) => {
-    const v = Object.fromEntries([...m[2].matchAll(/(left|top|width|height):([\d.]+)%/g)].map((x) => [x[1], parseFloat(x[2])]));
-    return v.left + v.width <= 100 && v.top + v.height <= 100;
-  }));
-check("tappable photo is Joshua's Softail still, in the Atlas panel before the detail box",
-  html.includes('<div class="ed-photo-map">') &&
-  html.includes('<img class="ed-photo" src="' + D.own_photos[0].file + '"') &&
-  html.indexOf('<div class="ed-photo-map">') > html.indexOf('id="panel-atlas"') &&
-  html.indexOf('<div class="ed-photo-map">') < html.indexOf('id="part-detail"'));
-check("photo atlas uses only the one own photo — no other image is mapped",
-  (html.match(/<div class="ed-photo-map">/g) || []).length === 1 &&
-  !html.includes('data-part="carb-body" style=') && !html.includes('data-part="exhaust-gaskets" style=') &&
-  !html.includes('data-part="belt" style=') && !html.includes('data-part="battery" style='));
-check("photo spots are buttons with labels (tap targets, not bare divs)",
-  photoSpots.every((m) => html.includes('<button type="button" class="ed-part ed-photo-spot" data-part="' + m[1] + '"')));
+/* --- v35 demo wipe: no personal photos/profiles ship --- */
+eq("own_photos empty in shipped demo", D.own_photos.length, 0);
+check("no personal photo-map card in index.html",
+  !html.includes('<div class="ed-photo-map">') && !html.includes("softail-1990-joshua"));
+check("no personal name in shipped shell/data",
+  !html.includes("Joshua") && !JSON.stringify(D.roster).includes("Joshua"));
 
 /* --- manifest + icons + files + new modules --- */
 const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, "manifest.json"), "utf8"));
@@ -563,7 +522,7 @@ check("manifest wires icon-192", (manifest.icons || []).some((i) => i.sizes === 
 check("manifest wires icon-512", (manifest.icons || []).some((i) => i.sizes === "512x512"));
 check("icon-512.png is real PNG bytes", fs.readFileSync(path.join(__dirname, "icon-512.png")).slice(0, 8).toString("hex") === "89504e470d0a1a0a");
 check("icon-192.png is real PNG bytes", fs.readFileSync(path.join(__dirname, "icon-192.png")).slice(0, 8).toString("hex") === "89504e470d0a1a0a");
-check("sw.js caches v33", fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("evo-diagnostic-v33"));
+check("sw.js caches v36", fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("evo-diagnostic-v36"));
 check("sw.js no longer names the v26 cache", !fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("evo-diagnostic-v26"));
 check("sw.js precaches torque-tools.js", fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("torque-tools.js"));
 check("sw.js precaches cam-data.js + cam-tools.js", fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("cam-data.js") && fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("cam-tools.js"));
@@ -958,25 +917,24 @@ const idleTree = D.trees.find((t) => t.id === "carb-lean-idle");
 const intCause = idleTree.causes.find((c) => c.cause.includes("Intermediate"));
 const mainCause = idleTree.causes.find((c) => c.cause.includes("Main jet too small"));
 const leakCause = idleTree.causes.find((c) => c.cause.includes("Intake leak"));
-eq("wizard target CV40 idle intermediate", H.wizardTarget("b2", idleTree, intCause).step, "cv-mixture");
-eq("wizard outcome lean for intermediate", H.wizardTarget("b2", idleTree, intCause).outcome, "lean");
-eq("wizard target S&S idle intermediate", H.wizardTarget("b1", idleTree, intCause).step, "ss-idle");
-eq("wizard target CV40 main jet", H.wizardTarget("b2", idleTree, mainCause).step, "cv-main");
-eq("wizard target null for intake leak", H.wizardTarget("b2", idleTree, leakCause).step, null);
-eq("wizard target null for Linkert (b3)", H.wizardTarget("b3", idleTree, intCause).step, null);
+eq("wizard target CV40 idle intermediate", H.wizardTarget("b1", idleTree, intCause).step, "cv-mixture");
+eq("wizard outcome lean for intermediate", H.wizardTarget("b1", idleTree, intCause).outcome, "lean");
+eq("wizard target CV40 main jet", H.wizardTarget("b1", idleTree, mainCause).step, "cv-main");
+eq("wizard target null for intake leak", H.wizardTarget("b1", idleTree, leakCause).step, null);
+eq("wizard target null for unknown bike", H.wizardTarget("u-unknown", idleTree, intCause).step, null);
 const ranked = [Object.assign({}, intCause, { score: 60 }), Object.assign({}, mainCause, { score: 30 }), Object.assign({}, leakCause, { score: 10 })];
-const env = H.buildEnvelope("diagnosis-to-carb", { rosterKey: "b2", name: "1990 Softail" }, idleTree, ranked[0], ranked, "Likely rideable");
+const env = H.buildEnvelope("diagnosis-to-carb", { rosterKey: "b1", name: "1995 Harley-Davidson Fat Boy (demo)" }, idleTree, ranked[0], ranked, "Likely rideable");
 eq("envelope format", env.format, "pocket-garage-handoff");
 eq("envelope version", env.version, 1);
 eq("envelope from", env.from, "evo-diagnostic");
-eq("envelope bike key", env.bike.rosterKey, "b2");
+eq("envelope bike key", env.bike.rosterKey, "b1");
 eq("envelope wizard step", env.payload.wizardStepId, "cv-mixture");
 eq("envelope carb hint", env.payload.carbModelHint, "Keihin CV40");
 eq("envelope confidence 60 of 100", env.payload.confidencePct, 60);
-const envTask = H.buildEnvelope("diagnosis-to-task", { rosterKey: "b2", name: "1990 Softail" }, idleTree, ranked[0], ranked, "Likely rideable");
+const envTask = H.buildEnvelope("diagnosis-to-task", { rosterKey: "b1", name: "1995 Harley-Davidson Fat Boy (demo)" }, idleTree, ranked[0], ranked, "Likely rideable");
 check("task name starts with the system", envTask.payload.suggestedTaskName.startsWith("Carb / fuel"));
 check("task name within 80 chars", envTask.payload.suggestedTaskName.length <= 80);
-const url = H.buildUrl("diagnosis-to-carb", { rosterKey: "b2", name: "1990 Softail" }, idleTree, ranked[0], ranked, "Likely rideable");
+const url = H.buildUrl("diagnosis-to-carb", { rosterKey: "b1", name: "1995 Harley-Davidson Fat Boy (demo)" }, idleTree, ranked[0], ranked, "Likely rideable");
 check("handoff url targets the carb journal", url.startsWith("https://joshuapopps.github.io/carb-tune-journal-pwa/?handoff="));
 const decoded = JSON.parse(Buffer.from(url.split("handoff=")[1], "base64url").toString("utf8"));
 eq("handoff url round-trips the envelope", decoded.payload.wizardStepId, "cv-mixture");
@@ -1123,7 +1081,7 @@ check("sag re-search (Nov 25, 2026) names every source searched and what each on
   D.shop.sag.no_target.includes("Clymer") &&
   D.shop.sag.no_target.includes("Easyriders") &&
   D.shop.sag.no_target.includes("Tech Tips") &&
-  D.shop.sag.no_target.includes("still needs Joshua's number"));
+  D.shop.sag.no_target.includes("no target is printed here"));
 
 /* parts interchange: 14 rows, magazine rows flagged */
 eq("interchange has 14 rows", D.shop.interchange.rows.length, 14);
@@ -1202,7 +1160,7 @@ check("app.js tire reader renders the alpha table and the notes", appjs.includes
 
 /* unit converter: standard definitions, exact factors */
 const UC = D.shop.unit_converter;
-eq("unit converter has 4 categories", UC.categories.length, 4);
+eq("unit converter has 6 categories", UC.categories.length, 6);
 check("unit converter labels its factors standard definitions, not manual specs",
   UC.ref.includes("Standard unit definitions") && UC.ref.includes("not manual specs"));
 eq("1 inch = 25.4 mm exactly", SH.unitConvert(1, "in", "mm", UC.categories[0].units), 25.4);
@@ -1832,8 +1790,8 @@ check("index.html has the equivalents table",
 const G = require("./gating.js");
 const speedoTree3 = D.trees.find((t) => t.id === "speedometer-inoperative");
 const signalsTree3 = D.trees.find((t) => t.id === "turn-signals");
-check("gating: roster years parse — 1995, 1990, 1947",
-  G.bikeYear(D.roster[0]) === 1995 && G.bikeYear(D.roster[1]) === 1990 && G.bikeYear(D.roster[2]) === 1947);
+check("gating: demo roster year parses — 1995",
+  G.bikeYear(D.roster[0]) === 1995);
 check("gating: a bike with no year in its name parses to null (show everything)",
   G.bikeYear({ name: "My Sportster" }) === null && G.bikeYear(null) === null);
 check("gating: speedo tree covers 1995-2003, not 1990 or 1947",
@@ -1900,8 +1858,8 @@ const repRanked = [
   { cause: "Worn, broken, or stuck piston rings", score: 40, test: "Wet test — compression rises considerably with oil", fix: "Replace rings", source: "FSM #99482-98 §3 pp. 3-11–3-12 (diagnostic chart: Ring Trouble)", urgency: "high" },
   { cause: "Oil overfill", score: 5, test: "Oil level above the full mark", fix: "Drain oil to the correct level", source: "FSM #99482-98 §3 p. 3-12 (Diagnosing Smoking Engine inspect list: Overfill)", urgency: "low" }
 ];
-const rep = R.build({ bike: "1990 Softail", date: "Nov 25, 2026", tree: smokeTree, ranked: repRanked, verdict: "Fix before a real ride — Worn, broken, or stuck piston rings. Do not ride until fixed — oil burning plus low compression." });
-check("report names the bike and date", rep.includes("1990 Softail") && rep.includes("Nov 25, 2026"));
+const rep = R.build({ bike: "1995 Harley-Davidson Fat Boy (demo)", date: "Nov 25, 2026", tree: smokeTree, ranked: repRanked, verdict: "Fix before a real ride — Worn, broken, or stuck piston rings. Do not ride until fixed — oil burning plus low compression." });
+check("report names the bike and date", rep.includes("1995 Harley-Davidson Fat Boy (demo)") && rep.includes("Nov 25, 2026"));
 check("report names the symptom (tree title + system)", rep.includes("Smoking exhaust / high oil consumption") && rep.includes("Engine / oil"));
 check("report carries the severity (top cause urgency)", rep.includes("Severity: high"));
 check("report carries the safe-to-ride verdict", rep.includes("Safe to ride? Fix before a real ride"));
@@ -2640,6 +2598,61 @@ check("pitch examples are arithmetic examples incl. 24/32/40 TPI",
   [24, 32, 40].every((t) => pl.pitch_examples_tpi.includes(t)));
 check("app.js wires the turns calculator inputs",
   appjs.includes("pl-tpi") && appjs.includes("pl-preload") && appjs.includes("pushrodTurnsForPreload"));
+
+
+/* --- v35 Christmas pull-ins + simplify + demo-only profile --- */
+const FL = D.shop.fluids_capacities;
+check("fluids rows all cited", FL.rows.length >= 12 && FL.rows.every((r) => r.source && r.capacity && r.grade && r.scope));
+check("fluids Softail engine 3.0 qt FSM", FL.rows.some((r) => r.capacity.includes("3.0 qt") && (r.bike+r.source).includes("99482-98")));
+check("fluids primary 1997 32 / 1998 26", FL.rows.some((r) => r.capacity.includes("32 oz") && r.capacity.includes("26 oz")));
+check("fluids conflict Clymer 38-44 flagged", FL.rows.some((r) => (r.conflict || "").includes("38–44")));
+check("fluids conflict HD360 vs HD 240 flagged", FL.rows.some((r) => (r.conflict || "").includes("HD360")));
+check("fluids trans part-number conflict flagged", FL.rows.some((r) => (r.conflict || "").includes("99892-84")));
+check("fluids Knucklehead 1 gal / 1-1/2 pints p.4", FL.rows.some((r) => r.scope === "knucklehead" && r.capacity.includes("1 U.S. gallon")) && FL.rows.some((r) => r.capacity.includes("1-1/2 U.S. pints")));
+check("fluids NOT IN LIBRARY list plain", FL.not_in_library.length >= 4 && FL.not_in_library.every((n) => n.includes("NOT IN LIBRARY")));
+check("fluids DOT 5 only", FL.rows.some((r) => r.grade.includes("DOT 5 silicone ONLY")));
+/* converter both directions, known values */
+const spd = UC.categories.find((c) => c.id === "speed").units;
+eq("60 mph = 96.56064 km/h", Math.round(SH.unitConvert(60, "mph", "kmh", spd) * 100000) / 100000, 96.56064);
+eq("100 km/h = 62.1371 mph", Math.round(SH.unitConvert(100, "kmh", "mph", spd) * 10000) / 10000, 62.1371);
+eq("212F = 100C", SH.tempConvert(212, "F", "C"), 100);
+eq("100C = 212F", SH.tempConvert(100, "C", "F"), 212);
+eq("-40F = -40C", SH.tempConvert(-40, "F", "C"), -40);
+eq("0C = 273.15K", SH.tempConvert(0, "C", "K"), 273.15);
+eq("273.15K = 32F", Math.round(SH.tempConvert(273.15, "K", "F") * 100) / 100, 32);
+check("tempConvert rejects junk", SH.tempConvert(NaN, "F", "C") === null && SH.tempConvert(1, "X", "C") === null);
+eq("1 gal = 3.785411784 L", SH.unitConvert(1, "gal", "L", UC.categories[3].units), 3.785411784);
+eq("3.785411784 L = 1 gal", Math.round(SH.unitConvert(3.785411784, "L", "gal", UC.categories[3].units) * 1000000) / 1000000, 1);
+eq("12 in-lb = 1 ft-lb", SH.unitConvert(12, "inlb", "ftlb", UC.categories[1].units), 1);
+/* categories cover every shop card exactly once */
+const catCards = D.shop.categories.flatMap((c) => c.cards);
+eq("shop categories cover 36 cards", catCards.length, 36);
+eq("shop category cards unique", new Set(catCards).size, 36);
+check("fluids/converter/tire inside categories",
+  ["fluids-capacities", "unit-converter", "tire-reader"].every((id) => catCards.includes(id)));
+check("index has fluids card + shop search + categories",
+  html.includes('id="fluids-capacities"') && html.includes('id="shop-search"') && html.includes('id="shop-categories"'));
+check("index calm home: search + profile + more tabs",
+  html.includes('id="home-search"') && html.includes('id="profile-card"') && html.includes('id="tabs-more"') && html.includes('id="more-checks-btn"'));
+check("app wires categories/search/scope/payoff",
+  appjs.includes("ed-shop-cat-btn") && appjs.includes("shopSearch") && appjs.includes("applyScope") && appjs.includes("profile-payoff"));
+check("tire card pressures by bike scoped",
+  appjs.includes("Tire pressures by bike") && appjs.includes("data-scope='softail'") && appjs.includes("data-scope='knucklehead'"));
+eq("bikeScope demo Fat Boy = softail", SH.bikeScope(D.roster[0]), "softail");
+eq("bikeScope Sportster", SH.bikeScope({ name: "1998 Sportster 1200S" }), "sportster");
+eq("bikeScope Knucklehead", SH.bikeScope({ name: "1947 Knucklehead" }), "knucklehead");
+eq("bikeScope unknown = other", SH.bikeScope({ name: "2020 Triumph Bonneville" }), "other");
+/* bike-profile demo seed standalone */
+const BP = require("./bike-profile.js");
+const mem = {}; const adapter = { getItem: (k) => (k in mem ? mem[k] : null), setItem: (k, v) => { mem[k] = v; } };
+const prof = BP.create(adapter);
+eq("profile seeds one demo bike", prof.listBikes().length, 1);
+check("profile demo labeled, no personal jetting", prof.listBikes()[0].demo === true && prof.listBikes()[0].carbFacts.mainJet === "170");
+check("profile keys are shared keys", "pocket-garage-bikes" in mem && "pocket-garage-bikes-next" in mem);
+check("profile demo removable", prof.removeBike("b1") === true && prof.listBikes().length === 0);
+check("sw caches bike-profile, not personal photo",
+  fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("bike-profile.js") &&
+  !fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("softail-1990-joshua"));
 
 console.log(pass + "/" + (pass + fail) + " tests passed");
 if (fail) process.exit(1);

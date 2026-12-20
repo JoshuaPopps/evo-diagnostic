@@ -16,7 +16,7 @@ const ED_Audio = (() => {
   /* Autocorrelation pitch estimate on a time-domain buffer.
      Returns the dominant low frequency in Hz, or null. */
   /* Idle-RPM guard — real phone recordings kill the low fundamental.
-     On Joshua's 1990 Softail clip (Nov 24, 2026) the ~17.5 Hz idle pulse is
+     On a recorded Softail idle clip the ~17.5 Hz idle pulse is
      nearly absent (phone mic + AAC roll off below ~50 Hz) and the strongest
      low periodicity is the 3rd harmonic (~52-55 Hz), so raw autocorrelation
      reads ~3,300 rpm for a bike idling at ~1,050. This meter measures IDLE
@@ -118,7 +118,7 @@ const ED_Audio = (() => {
      well above the wobble you get from holding the phone a little
      differently between two 10-second listens.
      UNVALIDATED: proven in the Node suite on synthetic tones only. Not
-     yet checked against Joshua's real recordings — the UI says so. */
+     yet checked against real recordings — the UI says so. */
   const SPECTRUM_BANDS = [
     { id: "rumble", label: "Rumble", lo: 50, hi: 125, lives: "Idle-pulse harmonics; rod-knock thud" },
     { id: "low", label: "Low", lo: 125, hi: 250, lives: "Exhaust pulse harmonics" },

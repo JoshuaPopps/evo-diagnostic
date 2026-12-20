@@ -1,17 +1,20 @@
 /* The Evo Diagnostic — service worker. Cache-first, offline-first. */
-/* Cache bumped Dec 16, 2026 (v34: Pushrod & lifter guide, Shop card #34):
+/* Cache bumped Dec 20, 2026 (v36 STAGED: bike-profile canonical sync
+ * (demo:true + floatHeight); v35: fluids & capacities card,
+ * converter temperature/speed, tire pressures on the tire card,
+ * bike-profile-first simplify, demo-only 1995 Fat Boy profile):
  * new name so the waiting worker installs and the Update button offers
- * the new files. Prior: v33 same-origin runtime-cache scoping. */
-const CACHE = "evo-diagnostic-v34";
+ * the new files. Prior: v34 pushrod & lifter guide. */
+const CACHE = "evo-diagnostic-v36";
 const CACHE_PREFIX = "evo-diagnostic-";
 const ASSETS = [
-  "index.html", "styles.css", "manifest.json", "data.js", "vin.js", "scoring.js", "gating.js", "app.js", "library-search.js", "sw-update.js", "pg-parts-core.js", "torque-tools.js", "cam-data.js", "cam-tools.js", "audio.js", "tire.js", "shop.js", "nhtsa.js", "handoff.js", "wizard.js", "report.js",
+  "index.html", "styles.css", "manifest.json", "data.js", "vin.js", "scoring.js", "gating.js", "app.js", "library-search.js", "bike-profile.js", "sw-update.js", "pg-parts-core.js", "torque-tools.js", "cam-data.js", "cam-tools.js", "audio.js", "tire.js", "shop.js", "nhtsa.js", "handoff.js", "wizard.js", "report.js",
   "icon-192.png", "icon-512.png", "data/nhtsa-evo-bundle.json",
   "assets/fat-boy-1992.jpg", "assets/fat-boy-1990-museum.jpg",
   "assets/heritage-softail-classic.jpg", "assets/xlh-1200-modded.jpg",
   "assets/knucklehead-engine-room.jpg", "assets/knucklehead-bike.jpg",
   "assets/evo-engine-room.jpg", "assets/evo-sportster-engine-room.jpg",
-  "assets/v-twin-valve-diagram.jpg", "assets/softail-1990-joshua.jpg"
+  "assets/v-twin-valve-diagram.jpg"
 ];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)));
