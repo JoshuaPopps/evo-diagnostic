@@ -5,9 +5,12 @@
  * bike-profile-first simplify, demo-only 1995 Fat Boy profile):
  * new name so the waiting worker installs and the Update button offers
  * the new files. Prior: v34 pushrod & lifter guide. */
-const CACHE = "evo-diagnostic-v38";
+const CACHE = "evo-diagnostic-v40";
 const CACHE_PREFIX = "evo-diagnostic-";
 const ASSETS = [
+  "bike-families.js",
+  "bike-art.js",
+  "bike-picker.js",
   "polish.css", "polish.js", "bike-hero.js",
   "index.html", "styles.css", "manifest.json", "data.js", "vin.js", "scoring.js", "gating.js", "app.js", "library-search.js", "bike-profile.js", "sw-update.js", "pg-parts-core.js", "torque-tools.js", "cam-data.js", "cam-tools.js", "audio.js", "tire.js", "shop.js", "nhtsa.js", "handoff.js", "wizard.js", "report.js",
   "icon-192.png", "icon-512.png", "data/nhtsa-evo-bundle.json",
