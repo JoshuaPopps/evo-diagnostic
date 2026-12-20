@@ -5,7 +5,7 @@
  * bike-profile-first simplify, demo-only 1995 Fat Boy profile):
  * new name so the waiting worker installs and the Update button offers
  * the new files. Prior: v34 pushrod & lifter guide. */
-const CACHE = "evo-diagnostic-v41";
+const CACHE = "evo-diagnostic-v42";
 const CACHE_PREFIX = "evo-diagnostic-";
 const ASSETS = [
   "bike-families.js",

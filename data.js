@@ -1472,7 +1472,7 @@ const ED_DATA = {
     ]
   },
   /* Local spots — Glendale/Phoenix AZ. Every entry was
-     verified from a live listing Nov 24, 2026 (address + phone + website).
+     verified from a live listing Nov 24, 2026; re-verified Dec 20, 2026 (Midcity permanently closed and Tex's Cycles moved to Dimmitt, Texas — both removed; Arrowhead phone corrected to dealer-site number; Gnarly's address flagged unverified).
      Call ahead — hours and services change. This list is Glendale only;
      other riders' towns aren't in here. NOTE: Harley-Davidson of Glendale
      is NOT on this list — the one with that name and the (818) number is in
@@ -1529,16 +1529,14 @@ const ED_DATA = {
     ]
   },
   local_shops: [
-    { name: "Arrowhead Harley-Davidson", kind: "Dealer — parts, service, sales", address: "16130 N Arrowhead Fountains Center Dr, Peoria, AZ", phone: "(623) 343-6190", url: "https://www.arrowheadharley.com/", note: "Nearest Harley dealer. 4.5 stars (836 reviews)." },
-    { name: "Gnarly's V-Twin", kind: "Repair + parts", address: "6715 N Sunset Blvd Ste 320, Glendale, AZ", phone: "(480) 478-2038", url: "https://www.gnarlysvtwin.com/", note: "Independent shop in Glendale." },
-    { name: "Highway Choppers", kind: "Repair + restoration", address: "6723 W Glendale Ave, Glendale, AZ", phone: "(623) 939-9083", url: "http://www.hwcclassics.com/", note: "Vintage iron — knuckles, pans, shovels on the floor. 4.9 stars." },
-    { name: "Oscar's Bikes and Jetskis", kind: "Repair", address: "5023 N 54th Ave, Glendale, AZ", phone: "(623) 937-1523", url: "http://www.motorcycleandjetskirepairphoenix.com/", note: "25+ years; one of the few shops that works on old bikes of any age or make." },
-    { name: "Tex's Cycles", kind: "Repair", address: "5808 W San Miguel Ave, Glendale, AZ", phone: "(623) 692-7253", url: "http://www.texscycles.com/", note: "Independent repair shop in Glendale." },
-    { name: "Voodoo Bikeworks", kind: "Custom builds + parts", address: "6826 N 55th Dr, Glendale, AZ", phone: "(602) 997-2453", url: "http://www.voodoobikeworks.com/", note: "Custom shop — aftermarket parts and builds for Harleys. 4.4 stars (1,357 reviews)." },
-    { name: "Cycle Gear — Peoria", kind: "Parts + gear", address: "8337 W Bell Rd Ste 101, Peoria, AZ 85382", phone: "(602) 313-6371", url: "https://www.cyclegear.com/stores", note: "Closest Cycle Gear — parts, gear, tires. About 8 miles." },
-    { name: "Midcity Used Motorcycle Parts", kind: "Used parts", address: "50006 N 51st Ave, Glendale, AZ", phone: "(623) 931-0844", url: "", note: "Used parts, right in Glendale." },
+    { name: "Arrowhead Harley-Davidson", kind: "Dealer — parts, service, sales", address: "16130 N Arrowhead Fountains Center Dr, Peoria, AZ", phone: "623-526-2123", url: "https://www.arrowheadharley.com/", note: "Nearest Harley dealer. Phone verified on dealer site Dec 20, 2026; sales Mon-Fri 10-7, Sat 10-6, Sun 10-4; service Mon-Sat 9-6. Call ahead." },
+    { name: "Gnarly's V-Twin", kind: "Repair + parts", address: "6715 N Sunset Blvd Ste 320, Glendale, AZ", phone: "(480) 478-2038", url: "https://www.gnarlysvtwin.com/", note: "Independent shop in Glendale. UNVERIFIED address Dec 20, 2026: listings conflict (6715 N Sunset Blvd Ste 320 vs 4327 W Tonto Rd) — call (480) 478-2038 to confirm before going. Hours listed Mon-Fri 10-6, Sat 10-2." },
+    { name: "Highway Choppers", kind: "Repair + restoration", address: "6723 W Glendale Ave, Glendale, AZ", phone: "(623) 939-9083", url: "http://www.hwcclassics.com/", note: "Vintage iron — knuckles, pans, shovels on the floor. Tue-Fri 10-5, Sat-Mon closed (own contact page, Dec 20, 2026)." },
+    { name: "Oscar's Bikes and Jetskis", kind: "Repair", address: "5023 N 54th Ave Ste 7-8, Glendale, AZ", phone: "(623) 937-1523", url: "http://www.motorcycleandjetskirepairphoenix.com/", note: "25+ years; one of the few shops that works on old bikes of any age or make. Tue-Fri 9-5, Sat 9-2 (Dec 20, 2026)." },
+    { name: "Voodoo Bikeworks", kind: "Custom builds + parts", address: "6826 N 55th Dr, Glendale, AZ", phone: "(602) 997-2453", url: "http://www.voodoobikeworks.com/", note: "Custom shop — aftermarket parts and builds for Harleys. Mon-Fri 9-5 (own site, Dec 20, 2026)." },
+    { name: "Cycle Gear — Peoria", kind: "Parts + gear", address: "8337 W Bell Rd Ste 101, Peoria, AZ 85382", phone: "(602) 313-6371", url: "https://www.cyclegear.com/stores/store-132", note: "Closest Cycle Gear — parts, gear, tires. About 8 miles." },
     { name: "Ramjet Racing", kind: "Repair, fabrication, dyno + parts", address: "12001 N Cave Creek Rd, Phoenix, AZ 85020", phone: "(602) 788-0364", url: "https://www.ramjetracing.com/", note: "Fabrication, engine and transmission work, dyno tuning, electrical diagnostics — and the largest in-stock aftermarket parts inventory in the Southwest. 4.8 stars (133 reviews)." },
-    { name: "8 Ball Motorcycle Tires", kind: "Motorcycle tires — installed while you wait", address: "1621 E McDowell Rd, Phoenix, AZ 85006", phone: "(833) 448-2255", url: "https://8ball.tires/", note: "1,000+ motorcycle tires in stock, installed while you wait. Also hosts chopper events." },
+    { name: "8 Ball Motorcycle Tires", kind: "Motorcycle tires — installed while you wait", address: "1621 E McDowell Rd, Phoenix, AZ 85006", phone: "(833) 448-2255 ext 4", url: "https://8ball.tires/", note: "1,000+ motorcycle tires in stock, installed while you wait. Also hosts chopper events." },
     { name: "Eleven10 Moto Garage", kind: "Motorcycle collective — DIY workshop + community hub", address: "1710 N 16th St, Phoenix, AZ 85006", phone: "(480) 485-5198", url: "https://eleven10garage.com/", note: "Co-op DIY workshop space for vintage, classic, and retro bikes. Two Wheel Tuesday open house every third Tuesday, 7-11 PM." }
   ],
   parts_suppliers: [

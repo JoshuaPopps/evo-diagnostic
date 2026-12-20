@@ -1998,9 +1998,9 @@
     if (!NHTSAmod) { el.innerHTML = "<p class='ed-note'>The recalls module did not load.</p>"; return; }
     const model = $("recall-model").value;
     const year = parseInt($("recall-year").value, 10);
-    const hits = bundle.recalls.filter((r) => r.model === model && r.model_years.includes(year));
-    const tsbs = NHTSAmod.matchTsbs(bundle.tsbs_harley_1995_1999, year);
-    const unyearned = NHTSAmod.unyearnedCount(bundle.tsbs_harley_1995_1999);
+    const hits = NHTSAmod.matchRecalls(bundle, model, year);
+    const tsbs = NHTSAmod.matchTsbs(bundle.tsbs_harley, year);
+    const unyearned = NHTSAmod.unyearnedCount(bundle.tsbs_harley);
     const bars = NHTSAmod.complaintBars(bundle.complaint_counts_by_component);
     const maxBar = bars.length ? bars[0].count : 1;
     let html = "<h3>Recalls — " + escHtml(model) + " " + (year || "?") + "</h3>" +
@@ -2008,16 +2008,17 @@
     html += hits.length ? hits.map((r) =>
       "<div class='ed-cause'><b>" + r.campaign + "</b> — " + (r.component || "") +
       "<br>" + (r.summary || "") +
-      "<br>Remedy: " + (r.remedy || "see dealer") + "</div>").join("")
+      "<br>Remedy: " + (r.remedy || "see dealer") +
+      "<br>Models/years: " + (r.models || []).join(", ") + " (" + (r.model_years || []).join(", ") + ")</div>").join("")
       : "<p>No open campaigns in the bundle for this model and year. That covers only still-open recalls — confirm per-VIN at nhtsa.gov/recalls.</p>";
     html += "<h3>Service bulletins — " + (year || "?") + "</h3>";
     html += tsbs.length ? tsbs.slice(0, 10).map((t) =>
       "<div class='ed-cause'><b>" + (t.bulletin || "No number") + "</b> — " + t.component +
       "<br>" + t.summary.slice(0, 280) + (t.summary.length > 280 ? "…" : "") + "</div>").join("") +
       (tsbs.length > 10 ? "<p class='ed-note'>Showing 10 of " + tsbs.length + " bulletins for " + year + ".</p>" : "")
-      : "<p class='ed-note'>No bulletin rows carry " + year + " as their model year in the 1995-1999 chunk.</p>";
+      : "<p class='ed-note'>No bulletin rows carry " + year + " as their model year in the 1995-2014 bundle.</p>";
     html += "<p class='ed-note'>" + unyearned + " bulletin rows in the bundle carry no model year at all, so they are not filtered by year. Summaries only — full bulletin text is a linked NHTSA PDF per row.</p>";
-    html += "<h3>Complaints by component — all Evo years (" + bundle.complaint_total + " total)</h3>";
+    html += "<h3>Owner complaints by component — 1984-2013 scope (" + bundle.complaint_total + " total; owner complaints, not verified defects)</h3>";
     html += bars.map((b) =>
       "<div class='ed-bar-row'><span class='ed-bar-label'>" + b.component + "</span><span class='ed-bar-track'><div style='width:" + Math.round((b.count / maxBar) * 100) + "%'></div></span><span>" + b.count + "</span></div>").join("");
     el.innerHTML = html;

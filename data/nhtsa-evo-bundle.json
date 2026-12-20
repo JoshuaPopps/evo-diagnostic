@@ -1,74 +1,2529 @@
 {
- "built": "2026-11-24",
+ "built": "2026-12-20",
  "source": "NHTSA (U.S. federal public domain, no key)",
- "note": "ODI flat files unreachable; built from recalls/complaints APIs + static TSB chunk instead. Recalls use the recalls table's coarse families; a campaign may cover several model years. App must link out to nhtsa.gov/recalls for per-VIN repair status \u2014 no open API reports whether a specific VIN was fixed.",
+ "note": "Rebuilt Dec 20, 2026: 54 recall campaigns scoped by model year (campaignNumber endpoint per campaign; rows are the affected model/year list), Harley TSB rows 1995-2014 deduped by bulletin+summary (make field filtered to HARLEY-DAVIDSON \u2014 Ford Harley-Davidson-edition F-150 rows excluded), 279 unique owner complaints counted by component only (no narratives, no VINs; owner complaints are not verified defects). App must link out to nhtsa.gov/recalls for per-VIN repair status \u2014 no open API reports whether a specific VIN was fixed.",
  "recalls": [
   {
-   "campaign": "90V002000",
+   "campaign": "01I001000",
    "make": "HARLEY-DAVIDSON",
-   "model": "XL",
+   "model": "DYNA LOW RIDER",
+   "models": [
+    "DYNA LOW RIDER",
+    "FXDL"
+   ],
+   "model_years": [
+    2001
+   ],
+   "rows": [
+    {
+     "model": "DYNA LOW RIDER",
+     "year": 2001
+    },
+    {
+     "model": "FXDL",
+     "year": 2001
+    }
+   ],
+   "component": "UNKNOWN OR OTHER",
+   "date": "28/03/2001",
+   "units": 1009,
+   "summary": "THIS IS NOT A SAFETY RECALL IN ACCORDANCE WITH THE SAFETY ACT. HOWEVER, IT IS DEEMED A SAFETY IMPROVEMENT CAMPAIGN BY THE AGENCY. VEHICLE DESCRIPTION: 2001 MODEL DYNA LOW RIDER (FXDL) MOTORCYCLES EQUIPPED WITH JIFFY STAND LEGS WHICH MAY NOT FULLY LOCK IN THE DOWN OR FORWARD POSITION.",
+   "consequence": "THIS CONDITION COULD ALLOW THE MOTORCYCLE TO FALL OVER POSIBLE CAUSING IJURY TO THE DRIVER OR A PEDESTRIAN.",
+   "remedy": "DEALER WILL INSTALL A REVISED JIFFY STAND LEG FREE OF CHARGE. HARLEY-DAVIDSON HAS DECIDED TO CONDUCT A PRODUCT PROGRAM TO INSTALL A REVISED JIFFY STAND LEG. OWNERS CAN CONTACT HARLEY-DAVIDSON AT 1-414-342-4680, CONCERNING THIS PROGRAM.",
+   "notes": ""
+  },
+  {
+   "campaign": "01V278000",
+   "make": "HARLEY-DAVIDSON",
+   "model": "DYNA GLIDE",
+   "models": [
+    "DYNA GLIDE"
+   ],
+   "model_years": [
+    2001
+   ],
+   "rows": [
+    {
+     "model": "DYNA GLIDE",
+     "year": 2001
+    }
+   ],
+   "component": "FUEL SYSTEM, GASOLINE:DELIVERY:HOSES, LINES/PIPING, AND FITTINGS",
+   "date": "20/09/2001",
+   "units": 25711,
+   "summary": "VEHICLE DESCRIPTION: MOTORCYCLES. THESE MOTORCYCLES WERE BUILT WITH A FUEL HOSE THAT COULD COME OFF THE CARBURETOR.",
+   "consequence": "SHOULD THIS OCCUR, FUEL COULD SPILL AND BURN IN THE PRESENT OF AN IGNITION SOURCE, POTENTIALLY RESULTING IN A FIRE.",
+   "remedy": "DEALERS WILL INSPECT THE MOTORCYCLE TO INSURE THAT THE FUEL HOSE IS INSTALLED CORRECTLY ON THE CARBURETOR. IF THE FUEL HOSE IS INSTALLED INCORRECTLY, THE DEALER WILL CORRECT THIS CONDITION. OWNER NOTIFICATION BEGAN OCTOBER 10, 2001. OWNERS WHO TAKE THEIR VEHICLES TO AN AUTHORIZED DEALER ON AN AGREED UPON SERVICE DATE AND DO NOT RECEIVE THE FREE REMEDY WITHIN A REASONABLE TIME SHOULD CONTACT HARLEY-DAVIDSON AT 1-414-342-4680.",
+   "notes": "ALSO CONTACT THE NATIONAL HIGHWAY TRAFFIC SAFETY ADMINISTRATION'S AUTO SAFETY HOTLINE AT 1-888-DASH-2-DOT (1-888-327-4236)."
+  },
+  {
+   "campaign": "02V002000",
+   "make": "HARLEY-DAVIDSON",
+   "model": "FLHPEI",
+   "models": [
+    "FLHPEI",
+    "FLHPI",
+    "FLHR",
+    "FLHRI",
+    "FLHT",
+    "FLHTC",
+    "FLHTC SHRINE",
+    "FLHTCI",
+    "FLHTCU-1 SHRINE",
+    "FLHTCUI",
+    "FLHTPI"
+   ],
+   "model_years": [
+    2001,
+    2002
+   ],
+   "rows": [
+    {
+     "model": "FLHPEI",
+     "year": 2001
+    },
+    {
+     "model": "FLHPI",
+     "year": 2001
+    },
+    {
+     "model": "FLHR",
+     "year": 2001
+    },
+    {
+     "model": "FLHRI",
+     "year": 2001
+    },
+    {
+     "model": "FLHT",
+     "year": 2001
+    },
+    {
+     "model": "FLHTC",
+     "year": 2001
+    },
+    {
+     "model": "FLHTCI",
+     "year": 2001
+    },
+    {
+     "model": "FLHTCUI",
+     "year": 2001
+    },
+    {
+     "model": "FLHTPI",
+     "year": 2001
+    },
+    {
+     "model": "FLHPEI",
+     "year": 2002
+    },
+    {
+     "model": "FLHPI",
+     "year": 2002
+    },
+    {
+     "model": "FLHR",
+     "year": 2002
+    },
+    {
+     "model": "FLHRI",
+     "year": 2002
+    },
+    {
+     "model": "FLHT",
+     "year": 2002
+    },
+    {
+     "model": "FLHTC",
+     "year": 2002
+    },
+    {
+     "model": "FLHTC SHRINE",
+     "year": 2002
+    },
+    {
+     "model": "FLHTCI",
+     "year": 2002
+    },
+    {
+     "model": "FLHTCU-1 SHRINE",
+     "year": 2002
+    },
+    {
+     "model": "FLHTCUI",
+     "year": 2002
+    },
+    {
+     "model": "FLHTPI",
+     "year": 2002
+    }
+   ],
+   "component": "EXTERIOR LIGHTING",
+   "date": "04/01/2002",
+   "units": 28949,
+   "summary": "ON CERTAIN MOTORCYCLES, THE CLIPS THAT RETAIN THE WIRING FOR THE FRONT FENDER TIP LIGHT CAN BECOME DETACHED FROM THE FENDER, CAUSING THE WIRES TO FRAY AND SHORT.",
+   "consequence": "THIS COULD CAUSE THE LIGHTING SYSTEM FUSE TO BLOW, LEAVING THE VEHICLE WITHOUT AN OPERATIONAL FRONT FENDER TIP LIGHT, HEADLIGHT, TAILLIGHT, RUNNING LIGHTS, AND PASSING LAMPS (IF EQUIPPED).",
+   "remedy": "DEALERS WILL REPLACE THE FENDER TIP LIGHT WIRING HARNESS RETENTION CLIPS, AND INSPECT AND REPLACE, IF NECESSARY, ANY DAMAGED WIRING HARNESSES. OWNER NOTIFICATION BEGAN JANUARY 9, 2002. OWNERS WHO TAKE THEIR VEHICLES TO AN AUTHORIZED DEALER ON AN AGREED UPON SERVICE DATE AND DO NOT RECEIVE THE FREE REMEDY WITHIN A REASONABLE TIME SHOULD CONTACT HARLEY-DAVIDSON AT 1-414-342-4680.",
+   "notes": "ALSO CONTACT THE NATIONAL HIGHWAY TRAFFIC SAFETY ADMINISTRATION'S AUTO SAFETY HOTLINE AT 1-888-DASH-2-DOT (1-888-327-4236)."
+  },
+  {
+   "campaign": "03V058000",
+   "make": "HARLEY-DAVIDSON",
+   "model": "1200 CUSTOM SPORTSTER",
+   "models": [
+    "1200 CUSTOM SPORTSTER"
+   ],
+   "model_years": [
+    2002
+   ],
+   "rows": [
+    {
+     "model": "1200 CUSTOM SPORTSTER",
+     "year": 2002
+    }
+   ],
+   "component": "VISIBILITY:REARVIEW MIRRORS/DEVICES:EXTERIOR",
+   "date": "21/02/2003",
+   "units": 11952,
+   "summary": "ON CERTAIN MOTORCYCLES, THE MIRROR STEM COULD FRACTURE ALLOWING THE MIRROR TO FALL.",
+   "consequence": "THIS CONDITION CAN OCCUR WITHOUT WARNING AND PRESENT AN UNREASONABLE RISK OF CRASH, INJURY, OR DEATH.",
+   "remedy": "DEALERS WILL REPLACE THE MIRRORS. OWNER NOTIFICATION BEGAN APRIL 17, 2003. OWNERS WHO TAKE THEIR VEHICLES TO AN AUTHORIZED DEALER ON AN AGREED UPON SERVICE DATE AND DO NOT RECEIVE THE FREE REMEDY WITHIN A REASONABLE TIME SHOULD CONTACT HARLEY-DAVIDSON AT 1-414-342-4680.",
+   "notes": "HARLEY-DAVIDSON RECALL NO. 0108. CUSTOMERS CAN ALSO CONTACT THE NATIONAL HIGHWAY TRAFFIC SAFETY ADMINISTRATION'S AUTO SAFETY HOTLINE AT 1-888-DASH-2-DOT (1-888-327-4236)."
+  },
+  {
+   "campaign": "03V510000",
+   "make": "HARLEY-DAVIDSON",
+   "model": "DYNA WIDE-GLIDE",
+   "models": [
+    "DYNA WIDE-GLIDE"
+   ],
+   "model_years": [
+    2004
+   ],
+   "rows": [
+    {
+     "model": "DYNA WIDE-GLIDE",
+     "year": 2004
+    }
+   ],
+   "component": "FUEL SYSTEM, GASOLINE:STORAGE",
+   "date": "08/12/2003",
+   "units": 23,
+   "summary": "CERTAIN MOTORCYCLES WITH CARBURETED ENGINES WHICH HAVE AN ANGLED FUEL FITTING ON THE GAS TANK DO NOT MEET HARLEY-DAVIDSON IMPACT TEST STANDARDS.",
+   "consequence": "THIS COULD PRESENT A RISK OF FUEL LEAKAGE AND FIRE IN THE EVENT OF A CRASH.",
+   "remedy": "DEALERS WILL REPLACE THE FUEL TANK WITH THE PROPER TANK. OWNER NOTIFICATION BEGAN ON JANUARY 23, 2004. OWNERS SHOULD CONTACT HARLEY-DAVIDSON AT 1-414-342-4680.",
+   "notes": "HARLEY-DAVIDSON RECALL NO. 0111. CUSTOMERS CAN ALSO CONTACT THE NATIONAL HIGHWAY TRAFFIC SAFETY ADMINISTRATION'S AUTO SAFETY HOTLINE AT 1-888-DASH-2-DOT (1-888-327-4236)."
+  },
+  {
+   "campaign": "04E094000",
+   "make": "HARLEY-DAVIDSON",
+   "model": "61338-02",
+   "models": [
+    "61338-02",
+    "61338-94-D",
+    "62169-02A",
+    "62169-95C",
+    "DYNA",
+    "SOFTAIL",
+    "SPORTSTER",
+    "TOURING"
+   ],
+   "model_years": [
+    2005,
+    9999
+   ],
+   "rows": [
+    {
+     "model": "DYNA",
+     "year": 2005
+    },
+    {
+     "model": "SOFTAIL",
+     "year": 2005
+    },
+    {
+     "model": "SPORTSTER",
+     "year": 2005
+    },
+    {
+     "model": "TOURING",
+     "year": 2005
+    },
+    {
+     "model": "61338-02",
+     "year": 9999
+    },
+    {
+     "model": "61338-94-D",
+     "year": 9999
+    },
+    {
+     "model": "62169-02A",
+     "year": 9999
+    },
+    {
+     "model": "62169-95C",
+     "year": 9999
+    }
+   ],
+   "component": "FUEL SYSTEM, GASOLINE:CARBURETOR SYSTEM",
+   "date": "21/12/2004",
+   "units": 364,
+   "summary": "CERTAIN FUEL SHUT-OFF VALVES USED AS REPLACEMENT EQUIPMENT, P/NOS 61338-02, 62169-02A, 61338-94D, AND 62169-95C FOR USE ON CERTAIN 2005 CARBURETED SPORTSTERS, DYNA, SOFTAIL, AND TOURING MODEL MOTORCYCLES. THESE VALVES MAY HAVE BEEN PRODUCED WITH THE FUNCTIONALITY OF THE 'ON' POSITION AND THE 'RESERVE' POSITION OF THE VALVE MAY HAVE BEEN REVERSED.",
+   "consequence": "IF THE BIKE WERE OPERATING WITH THE VALVE IN THE 'ON' POSITION, THE BIKE COULD RUN OUT OF FUEL, THE EXPECTED FUEL RESERVE WILL NOT BE AVAILABLE. THIS COULD LEAD TO THE DRIVER RUNNING OUT OF GAS WITHOUT WARNING, INCREASING THE RISK OF A CRASH.",
+   "remedy": "DEALERS WILL INSPECT THE FUEL VALVE AND REPLACE IT, IF NECESSARY. THE RECALL BEGAN JANUARY 27, 2005. OWNERS SHOULD CONTACT HARLEY-DAVIDSON AT 1-414-342-4080. IF YOU HAVE HAD OR INSTALLED A REPLACEMENT FUEL SHUT-OFF VALVE IN YOUR MOTORCYCLE, PLEASE TAKE YOUR VEHICLE TO YOUR DEALER TO HAVE THE VALVE INSPECTED FOR PROPER OPERATION AS SOON AS POSSIBLE.",
+   "notes": "CUSTOMERS CAN ALSO CONTACT THE NATIONAL HIGHWAY TRAFFIC SAFETY ADMINISTRATION'S AUTO SAFETY HOTLINE AT 1-888-327-4236."
+  },
+  {
+   "campaign": "04V052000",
+   "make": "HARLEY-DAVIDSON",
+   "model": "DYNA GLIDE",
+   "models": [
+    "DYNA GLIDE"
+   ],
+   "model_years": [
+    2004
+   ],
+   "rows": [
+    {
+     "model": "DYNA GLIDE",
+     "year": 2004
+    }
+   ],
+   "component": "FUEL SYSTEM, GASOLINE:FUEL INJECTION SYSTEM",
+   "date": "02/02/2004",
+   "units": 4593,
+   "summary": "ON CERTAIN FUEL INJECTED MOTORCYCLES, THE RUBBER FUEL HOSE HAS THE POTENTIAL TO SEPARATE FROM THE INNER LINER CAUSING A FUEL LEAK.",
+   "consequence": "THIS COULD RESULT IN A FIRE.",
+   "remedy": "DEALERS WILL REPLACE THE FUEL LINE ASSEMBLY. OWNER NOTIFICATION BEGAN ON FEBRUARY 12, 2004. OWNERS SHOULD CONTACT HARLEY-DAVIDSON AT 1-414-342-4680.",
+   "notes": "HARLEY-DAVIDSON NO. 0112. CUSTOMERS CAN ALSO CONTACT THE NATIONAL HIGHWAY TRAFFIC SAFETY ADMINISTRATION'S AUTO SAFETY HOTLINE AT 1-888-DASH-2-DOT (1-888-327-4236)."
+  },
+  {
+   "campaign": "04V134000",
+   "make": "HARLEY-DAVIDSON",
+   "model": "FLHP",
+   "models": [
+    "FLHP",
+    "FLHPEI",
+    "FLHPI",
+    "FLHTCI",
+    "FLHTCUI",
+    "FLHTPI",
+    "FLTRI",
+    "FLTRSEI",
+    "FLTRSEI2"
+   ],
+   "model_years": [
+    1999,
+    2000,
+    2001,
+    2002,
+    2003
+   ],
+   "rows": [
+    {
+     "model": "FLHP",
+     "year": 1999
+    },
+    {
+     "model": "FLHPEI",
+     "year": 1999
+    },
+    {
+     "model": "FLHPI",
+     "year": 1999
+    },
+    {
+     "model": "FLHTCI",
+     "year": 1999
+    },
+    {
+     "model": "FLHTCUI",
+     "year": 1999
+    },
+    {
+     "model": "FLHTPI",
+     "year": 1999
+    },
+    {
+     "model": "FLTRI",
+     "year": 1999
+    },
+    {
+     "model": "FLTRSEI",
+     "year": 1999
+    },
+    {
+     "model": "FLHP",
+     "year": 2000
+    },
+    {
+     "model": "FLHPEI",
+     "year": 2000
+    },
+    {
+     "model": "FLHPI",
+     "year": 2000
+    },
+    {
+     "model": "FLHTCI",
+     "year": 2000
+    },
+    {
+     "model": "FLHTCUI",
+     "year": 2000
+    },
+    {
+     "model": "FLHTPI",
+     "year": 2000
+    },
+    {
+     "model": "FLTRI",
+     "year": 2000
+    },
+    {
+     "model": "FLTRSEI",
+     "year": 2000
+    },
+    {
+     "model": "FLHPEI",
+     "year": 2001
+    },
+    {
+     "model": "FLHPI",
+     "year": 2001
+    },
+    {
+     "model": "FLHTCI",
+     "year": 2001
+    },
+    {
+     "model": "FLHTCUI",
+     "year": 2001
+    },
+    {
+     "model": "FLHTPI",
+     "year": 2001
+    },
+    {
+     "model": "FLTRI",
+     "year": 2001
+    },
+    {
+     "model": "FLTRSEI2",
+     "year": 2001
+    },
+    {
+     "model": "FLHPEI",
+     "year": 2002
+    },
+    {
+     "model": "FLHPI",
+     "year": 2002
+    },
+    {
+     "model": "FLHTCI",
+     "year": 2002
+    },
+    {
+     "model": "FLHTCUI",
+     "year": 2002
+    },
+    {
+     "model": "FLHTPI",
+     "year": 2002
+    },
+    {
+     "model": "FLTRI",
+     "year": 2002
+    },
+    {
+     "model": "FLHPEI",
+     "year": 2003
+    },
+    {
+     "model": "FLHPI",
+     "year": 2003
+    },
+    {
+     "model": "FLHTCI",
+     "year": 2003
+    },
+    {
+     "model": "FLHTCUI",
+     "year": 2003
+    },
+    {
+     "model": "FLHTPI",
+     "year": 2003
+    },
+    {
+     "model": "FLTRI",
+     "year": 2003
+    }
+   ],
+   "component": "ELECTRICAL SYSTEM:WIRING:FUSES AND CIRCUIT BREAKERS",
+   "date": "18/03/2004",
+   "units": 81496,
+   "summary": "ON CERTAIN TOURING AND POLICE MODEL MOTORCYCLES, THE 40 AMP MAIN CIRCUIT BREAKER CAN \"OPEN\" FOR REASONS OTHER THAN WHICH IT WAS DESIGNED, CAUSING AN UNEXPECTED INTERRUPTION OF ALL ELECTRICAL POWER TO THE MOTORCYCLE.",
+   "consequence": "THIS CONDITION COULD CAUSE THE MOTORCYCLE TO STALL, WHICH COULD RESULT IN A CRASH.",
+   "remedy": "DEALERS WILL REPLACE THE CIRCUIT BREAKER. OWNER NOTIFICATION BEGAN APRIL 23, 2004. OWNERS SHOULD CONTACT HARLEY-DAVIDSON AT 1-414-343-4056.",
+   "notes": "HARLEY-DAVIDSON RECALL NO. 0113. CUSTOMERS CAN ALSO CONTACT THE NATIONAL HIGHWAY TRAFFIC SAFETY ADMINISTRATION'S AUTO SAFETY HOTLINE AT 1-888-DASH-2-DOT (1-888-327-4236)."
+  },
+  {
+   "campaign": "04V218000",
+   "make": "HARLEY-DAVIDSON",
+   "model": "FLHPEI",
+   "models": [
+    "FLHPEI",
+    "FLHPI",
+    "FLHR",
+    "FLHRCI",
+    "FLHRS",
+    "FLHRSEI2",
+    "FLHRSI",
+    "FLHT",
+    "FLHTC",
+    "FLHTCI",
+    "FLHTCSE",
+    "FLHTI",
+    "FLHTPI",
+    "FLTR",
+    "FLTRI",
+    "FXD",
+    "FXDI",
+    "FXDL",
+    "FXDLI",
+    "FXDP",
+    "FXDWG",
+    "FXDX",
+    "FXDXI",
+    "FXDXT",
+    "XL1200",
+    "XL1200C",
+    "XL1200R",
+    "XL1200S",
+    "XL883",
+    "XL883C",
+    "XL883HUG",
+    "XL883R"
+   ],
+   "model_years": [
+    2003
+   ],
+   "rows": [
+    {
+     "model": "FLHPEI",
+     "year": 2003
+    },
+    {
+     "model": "FLHPI",
+     "year": 2003
+    },
+    {
+     "model": "FLHR",
+     "year": 2003
+    },
+    {
+     "model": "FLHRCI",
+     "year": 2003
+    },
+    {
+     "model": "FLHRS",
+     "year": 2003
+    },
+    {
+     "model": "FLHRSEI2",
+     "year": 2003
+    },
+    {
+     "model": "FLHRSI",
+     "year": 2003
+    },
+    {
+     "model": "FLHT",
+     "year": 2003
+    },
+    {
+     "model": "FLHTC",
+     "year": 2003
+    },
+    {
+     "model": "FLHTCI",
+     "year": 2003
+    },
+    {
+     "model": "FLHTCSE",
+     "year": 2003
+    },
+    {
+     "model": "FLHTI",
+     "year": 2003
+    },
+    {
+     "model": "FLHTPI",
+     "year": 2003
+    },
+    {
+     "model": "FLTR",
+     "year": 2003
+    },
+    {
+     "model": "FLTRI",
+     "year": 2003
+    },
+    {
+     "model": "FXD",
+     "year": 2003
+    },
+    {
+     "model": "FXDI",
+     "year": 2003
+    },
+    {
+     "model": "FXDL",
+     "year": 2003
+    },
+    {
+     "model": "FXDLI",
+     "year": 2003
+    },
+    {
+     "model": "FXDP",
+     "year": 2003
+    },
+    {
+     "model": "FXDWG",
+     "year": 2003
+    },
+    {
+     "model": "FXDX",
+     "year": 2003
+    },
+    {
+     "model": "FXDXI",
+     "year": 2003
+    },
+    {
+     "model": "FXDXT",
+     "year": 2003
+    },
+    {
+     "model": "XL1200",
+     "year": 2003
+    },
+    {
+     "model": "XL1200C",
+     "year": 2003
+    },
+    {
+     "model": "XL1200R",
+     "year": 2003
+    },
+    {
+     "model": "XL1200S",
+     "year": 2003
+    },
+    {
+     "model": "XL883",
+     "year": 2003
+    },
+    {
+     "model": "XL883C",
+     "year": 2003
+    },
+    {
+     "model": "XL883HUG",
+     "year": 2003
+    },
+    {
+     "model": "XL883R",
+     "year": 2003
+    }
+   ],
+   "component": "EXTERIOR LIGHTING:TAIL LIGHTS",
+   "date": "07/05/2004",
+   "units": 31070,
+   "summary": "ON CERTAIN DYNA, XL, AND TOURING MOTORCYCLES, THE TAIL LIGHT BULB CAN FALL OUT OF THE SOCKET.",
+   "consequence": "THE TAIL LIGHT AND THE BRAKE LIGHT BECOME INOPERATIVE, WHICH COULD LEAD TO A CRASH.",
+   "remedy": "DEALERS WILL REPLACE THE BULBS. OWNER NOTIFICATION BEGAN ON JUNE 3, 2004. OWNERS SHOULD CONTACT HARLEY-DAVIDSON AT 1-414-342-4680.",
+   "notes": "CUSTOMERS CAN ALSO CONTACT THE NATIONAL HIGHWAY TRAFFIC SAFETY ADMINISTRATION'S AUTO SAFETY HOTLINE AT 1-888-DASH-2-DOT (1-888-327-4236)."
+  },
+  {
+   "campaign": "04V465000",
+   "make": "HARLEY-DAVIDSON",
+   "model": "DYNA",
+   "models": [
+    "DYNA",
+    "DYNA GLIDE",
+    "DYNA WIDE-GLIDE",
+    "ROAD KING",
+    "SOFTAIL",
+    "TOURING",
+    "V-ROD",
+    "XL"
+   ],
+   "model_years": [
+    2004,
+    2005
+   ],
+   "rows": [
+    {
+     "model": "DYNA",
+     "year": 2004
+    },
+    {
+     "model": "DYNA GLIDE",
+     "year": 2004
+    },
+    {
+     "model": "DYNA WIDE-GLIDE",
+     "year": 2004
+    },
+    {
+     "model": "ROAD KING",
+     "year": 2004
+    },
+    {
+     "model": "SOFTAIL",
+     "year": 2004
+    },
+    {
+     "model": "DYNA",
+     "year": 2005
+    },
+    {
+     "model": "SOFTAIL",
+     "year": 2005
+    },
+    {
+     "model": "TOURING",
+     "year": 2005
+    },
+    {
+     "model": "V-ROD",
+     "year": 2005
+    },
+    {
+     "model": "XL",
+     "year": 2005
+    }
+   ],
+   "component": "FUEL SYSTEM, GASOLINE:STORAGE:TANK ASSEMBLY",
+   "date": "30/09/2004",
+   "units": 2828,
+   "summary": "ON CERTAIN MOTORCYCLES, A CONDITION OCCURS THAT COULD ALLOW PRESSURE TO BUILD UP IN THE FUEL TANK. ON FUEL INJECTED VEHICLES, THIS CONDITION COULD CAUSE FUEL TO SPRAY OUT UNEXPECTEDLY WHEN THE FUEL CAP IS REMOVED. ON CARBURETED VEHICLES, EXCESSIVE FUEL COULD BE TRANSFERRED TO THE CARBURETOR, WHICH WOULD EVENTUALLY ALLOW FUEL TO DRIP FROM THE AIR CLEANER.",
+   "consequence": "THESE SITUATIONS COULD CAUSE SERIOUS PERSONAL INJURY OR CREATE A FIRE HAZARD FOR PERSONS OR PROPERTY ON OR NEAR THE MOTORCYCLE.",
+   "remedy": "DEALERS WILL TEST EACH CANISTER FOR BLOCKAGE, THEN REPLACE AS NECESSARY. THE RECALL BEGAN NOVEMBER 4, 2004. OWNERS SHOULD CONTACT HARLEY-DAVIDSON AT 1-414-343-4056.",
+   "notes": "CUSTOMERS CAN ALSO CONTACT THE NATIONAL HIGHWAY TRAFFIC SAFETY ADMINISTRATION'S AUTO SAFETY HOTLINE AT 1-888-DASH-2-DOT (1-888-327-4236)."
+  },
+  {
+   "campaign": "04V573000",
+   "make": "HARLEY-DAVIDSON",
+   "model": "FLHTPI",
+   "models": [
+    "FLHTPI"
+   ],
+   "model_years": [
+    2005
+   ],
+   "rows": [
+    {
+     "model": "FLHTPI",
+     "year": 2005
+    }
+   ],
+   "component": "SERVICE BRAKES, HYDRAULIC:ANTILOCK/TRACTION CONTROL/ELECTRONIC LIMITED SLIP:ABS WARNING LIGHT",
+   "date": "06/12/2004",
+   "units": 72,
+   "summary": "CERTAIN POLICE MOTORCYCLES WERE BUILT WITH A DEFECTIVE WIRING HARNESS. THE ANTILOCK BRAKE SYSTEM (ABS ) IS WIRED THROUGH THE SAME FUSE CIRCUIT AS THE ABS MALFUNCTION WARNING LIGHT.",
+   "consequence": "THE OPERATOR OF THE MOTORCYCLE WOULD LOSE POWER TO THE ABS WARNING LIGHT AT THE SAME TIME HE LOSES POWER TO THE ABS BRAKE SYSTEM IF THIS PARTICULAR FUSE WOULD BLOW. THE WARNING LIGHT WOULD NOT ILLUMINATE DUE TO THE LOSS OF ELECTRICAL POWER TO THE MOTORCYCLE AND THE OPERATOR MIGHT NOT BE AWARE THAT THE ABS BRAKES WERE NOT FUNCTIONAL. THE GAUGES ARE ALSO WIRED THROUGH THIS FUSE CIRCUIT AND, SHOULD THIS FUSE FLOW, WOULD ALSO CEASE TO FUNCTION.",
+   "remedy": "DEALERS WILL REPLACE THE WIRING HARNESS. THE RECALL BEGAN DECEMBER 27, 2004. OWNERS SHOULD CONTACT HARLEY-DAVIDSON AT 1-414-343-4056.",
+   "notes": "HARLEY-DAVIDSON RECALL NO. 0117. CUSTOMERS CAN ALSO CONTACT THE NATIONAL HIGHWAY TRAFFIC SAFETY ADMINISTRATION'S AUTO SAFETY HOTLINE AT 1-888-DASH-2-DOT (1-888-327-4236)."
+  },
+  {
+   "campaign": "04V607000",
+   "make": "HARLEY-DAVIDSON",
+   "model": "DYNA",
+   "models": [
+    "DYNA",
+    "SOFTAIL",
+    "SPORTSTER",
+    "TOURING"
+   ],
+   "model_years": [
+    2005
+   ],
+   "rows": [
+    {
+     "model": "DYNA",
+     "year": 2005
+    },
+    {
+     "model": "SOFTAIL",
+     "year": 2005
+    },
+    {
+     "model": "SPORTSTER",
+     "year": 2005
+    },
+    {
+     "model": "TOURING",
+     "year": 2005
+    }
+   ],
+   "component": "FUEL SYSTEM, GASOLINE:CARBURETOR SYSTEM",
+   "date": "23/12/2004",
+   "units": 9501,
+   "summary": "CERTAIN MOTORCYCLES MAY HAVE BEEN PRODUCED WITH DEFECTIVE FUEL SHUT-OFF VALVES. THE FUNCTIONALITY OF THE 'ON' POSITION AND THE 'RESERVE' POSITION OF THE VALVE MAY HAVE BEEN REVERSED.",
+   "consequence": "IF THE BIKE WERE OPERATING WITH THE VALVE IN THE 'ON' POSITION, THE BIKE COULD RUN OUT OF FUEL, THE EXPECTED FUEL RESERVE WILL NOT BE AVAILABLE. THIS COULD LEAD TO THE DRIVER RUNNING OUT OF GAS WITHOUT WARNING, INCREASING THE RISK OF A CRASH.",
+   "remedy": "DEALERS WILL INSPECT THE FUEL VALVE AND REPLACE IT, IF NECESSARY. THE RECALL BEGAN FEBRUARY 7, 2005. OWNERS SHOULD CONTACT HARLEY-DAVIDSON AT 1-414-342-4080.",
+   "notes": "HARLEY-DAVIDSON RECALL NO. 0118. CUSTOMERS CAN ALSO CONTACT THE NATIONAL HIGHWAY TRAFFIC SAFETY ADMINISTRATION'S AUTO SAFETY HOTLINE AT 1-888-327-4236."
+  },
+  {
+   "campaign": "05V151000",
+   "make": "HARLEY-DAVIDSON",
+   "model": "FLSTC",
+   "models": [
+    "FLSTC",
+    "FLSTCI",
+    "FLSTF",
+    "FLSTFI",
+    "FLSTN",
+    "FLSTNI"
+   ],
+   "model_years": [
+    2002,
+    2003,
+    2004,
+    2005
+   ],
+   "rows": [
+    {
+     "model": "FLSTC",
+     "year": 2002
+    },
+    {
+     "model": "FLSTCI",
+     "year": 2002
+    },
+    {
+     "model": "FLSTF",
+     "year": 2002
+    },
+    {
+     "model": "FLSTFI",
+     "year": 2002
+    },
+    {
+     "model": "FLSTN",
+     "year": 2002
+    },
+    {
+     "model": "FLSTNI",
+     "year": 2002
+    },
+    {
+     "model": "FLSTC",
+     "year": 2003
+    },
+    {
+     "model": "FLSTCI",
+     "year": 2003
+    },
+    {
+     "model": "FLSTF",
+     "year": 2003
+    },
+    {
+     "model": "FLSTFI",
+     "year": 2003
+    },
+    {
+     "model": "FLSTC",
+     "year": 2004
+    },
+    {
+     "model": "FLSTCI",
+     "year": 2004
+    },
+    {
+     "model": "FLSTF",
+     "year": 2004
+    },
+    {
+     "model": "FLSTFI",
+     "year": 2004
+    },
+    {
+     "model": "FLSTC",
+     "year": 2005
+    },
+    {
+     "model": "FLSTCI",
+     "year": 2005
+    },
+    {
+     "model": "FLSTF",
+     "year": 2005
+    },
+    {
+     "model": "FLSTFI",
+     "year": 2005
+    },
+    {
+     "model": "FLSTN",
+     "year": 2005
+    },
+    {
+     "model": "FLSTNI",
+     "year": 2005
+    }
+   ],
+   "component": "EQUIPMENT:OTHER:LABELS",
+   "date": "14/04/2005",
+   "units": 167628,
+   "summary": "CERTAIN SOFTAIL MOTORCYCLES FAIL TO COMPLY WITH THE REQUIREMENTS OF PART 567, 'CERTIFICATION.' THE VIN/CERTIFICATION LABEL CONTAINS INCORRECT TIRE SIZE AND INFLATION PRESSURES FOR THE FRONT WHEEL. THE LABEL STATES THE TIRE SIZE IS MT90B21 AND THE INFLATION PRESSURE AS 30 PSI, WHEREAS THE CORRECT TIRE SIZE IS MT90B16, AND THE CORRECT INFLATION PRESSURE IS 36 PSI.",
+   "consequence": "THE CERTIFICATION LABEL IS INCORRECT GIVING IMPROPER INFORMATION.",
+   "remedy": "HARLEY- DAVIDSON WILL MAIL INSTRUCTIONS ALONG WITH CORRECTED FEDERAL CERTIFICATION LABEL. IF AN OWNER SO DESIRES, A DEALER CAN INSTALL THE LABEL FOR THEM. THE RECALL BEGAN ON JUNE 6, 2005. OWNERS MAY CONTACT HARLEY-DAVIDSON AT 1-414-343-4056.",
+   "notes": "CUSTOMERS MAY ALSO CONTACT THE NATIONAL HIGHWAY TRAFFIC SAFETY ADMINISTRATION'S VEHICLE SAFETY HOTLINE AT 1-888-327-4236 (TTY 1-800-424-9153), OR GO TO HTTP://WWW.SAFERCAR.GOV."
+  },
+  {
+   "campaign": "05V293000",
+   "make": "HARLEY-DAVIDSON",
+   "model": "FLHPEI",
+   "models": [
+    "FLHPEI",
+    "FLHPI",
+    "FLHTPI"
+   ],
+   "model_years": [
+    2005
+   ],
+   "rows": [
+    {
+     "model": "FLHPEI",
+     "year": 2005
+    },
+    {
+     "model": "FLHPI",
+     "year": 2005
+    },
+    {
+     "model": "FLHTPI",
+     "year": 2005
+    }
+   ],
+   "component": "SERVICE BRAKES, HYDRAULIC:ANTILOCK/TRACTION CONTROL/ELECTRONIC LIMITED SLIP",
+   "date": "21/06/2005",
+   "units": 1552,
+   "summary": "ON CERTAIN POLICE AND ESCORT MOTORCYCLES, THE ANTI-LOCK BRAKE SYSTEM (ABS) LINES MAY HAVE BEEN REVERSED DURING INSTALLATION PROCEDURES.",
+   "consequence": "THIS COULD CAUSE THE FRONT BRAKE TO LOCK UP IF AN ABS EVENT IS TRIGGERED, WHICH COULD RESULT IN A CRASH,",
+   "remedy": "DEALERS WILL INSPECT AND RE-ROUTE THE ABS BRAKE LINES FREE OF CHARGE. THE RECALL BEGAN ON JUNE 24, 2005. OWNERS MAY CONTACT HARLEY DAVIDSON AT 1-414-343-4056.",
+   "notes": "HARLEY-DAVIDSON RECALL NO. 0120. CUSTOMERS MAY ALSO CONTACT THE NATIONAL HIGHWAY TRAFFIC SAFETY ADMINISTRATION'S VEHICLE SAFETY HOTLINE AT 1-888-327-4236 (TTY 1-800-424-9153), OR GO TO HTTP://WWW.SAFERCAR.GOV."
+  },
+  {
+   "campaign": "05V427000",
+   "make": "HARLEY-DAVIDSON",
+   "model": "FLHX",
+   "models": [
+    "FLHX",
+    "FLHXI"
+   ],
+   "model_years": [
+    2006
+   ],
+   "rows": [
+    {
+     "model": "FLHX",
+     "year": 2006
+    },
+    {
+     "model": "FLHXI",
+     "year": 2006
+    }
+   ],
+   "component": "VISIBILITY:REARVIEW MIRRORS/DEVICES",
+   "date": "22/09/2005",
+   "units": 2393,
+   "summary": "CERTAIN MOTORCYCLES WERE BUILT WITH MIRRORS THAT WERE IMPROPERLY LOCATED ON THE INNER FAIRING.",
+   "consequence": "IN THIS CONDITION, IT IS NOT POSSIBLE TO ADJUST THE MIRRORS PROPERLY, THEREBY NOT ALLOWING THE RIDER TO HAVE THE APPROPRIATE REARWARD FIELD OF VISION, INCREASING THE RISK OF A CRASH.",
+   "remedy": "AT THE OPTION OF THE OWNER, THE DEALER WILL (1) REPLACE THE INNER FAIRING WITH A NEW INNER THAT HAS THE MIRROR MOUNTING HOLES PROPERLY POSITIONED; (2) DRILL ANOTHER HOLE AND HAVE THE MIRRORS REPOSITIONED. THIS METHOD WILL CAUSE THE ORIGINAL HOLE TO BE EXPOSED OUTSIDE OF THE MIRROR BASE, WHICH IS COSMETICALLY UNDESIRABLE. THE EXPOSED HOLE WOULD BE COVERED WITH A DECAL; OR (3) DRILL ANOTHER HOLE AND HAVE THE MIRRORS REPOSITIONED, THEN, AT A LATER DATE, HAVE THE MIRRORS REPLACED WITH NEW MIRRORS THAT HAVE A LARGER BASE WHICH WILL COVER THE ORIGINAL MOUNTING HOLE. THIS RECALL BEGAN ON OCTOBER 28, 2005. OWNERS MAY CONTACT HARLEY-DAVIDSON AT 414-343-4056.",
+   "notes": "HARLEY-DAVIDSON RECALL NO. 0121. CUSTOMERS MAY ALSO CONTACT THE NATIONAL HIGHWAY TRAFFIC SAFETY ADMINISTRATION'S VEHICLE SAFETY HOTLINE AT 1-888-327-4236 (TTY 1-800-424-9153), OR GO TO HTTP://WWW.SAFERCAR.GOV."
+  },
+  {
+   "campaign": "05V428000",
+   "make": "HARLEY-DAVIDSON",
+   "model": "FLHTCSE2",
+   "models": [
+    "FLHTCSE2",
+    "FLHTCUSE"
+   ],
+   "model_years": [
+    2005,
+    2006
+   ],
+   "rows": [
+    {
+     "model": "FLHTCSE2",
+     "year": 2005
+    },
+    {
+     "model": "FLHTCUSE",
+     "year": 2006
+    }
+   ],
+   "component": "SERVICE BRAKES, HYDRAULIC:FOUNDATION COMPONENTS:HOSES, LINES/PIPING, AND FITTINGS",
+   "date": "22/09/2005",
+   "units": 288,
+   "summary": "CERTAIN MOTORCYCLES MAY HAVE FRONT BRAKE LINES WHICH COULD LEAK DUE TO A MANUFACTURING DEFECT.",
+   "consequence": "SHOULD THIS COMPONENT FAIL WHEN IN USE ON THE MOTORCYCLE, ALL FUNCTIONALITY OF THE FRONT BRAKE SYSTEM WOULD BE LOST WITHOUT WARNING, INCREASING THE RISK OF A CRASH.",
+   "remedy": "DEALERS WILL INSPECT THE FRONT BRAKE LINE AND REPLACE IF THE BRAZE IS NOT VISIBLE. THE RECALL BEGAN ON OCTOBER 10, 2005. OWNERS SHOULD CONTACT HARLEY-DAVIDSON AT 1-414-343-4056.",
+   "notes": "HARLEY-DAVIDSON RECALL NO. 0123. CUSTOMERS CAN ALSO CONTACT THE NATIONAL HIGHWAY TRAFFIC SAFETY ADMINISTRATION'S VEHICLE SAFETY HOTLINE AT 1-888-327-4236 (TTY 1-800-424-9153), OR GO TO HTTP://WWW.SAFERCAR.GOV."
+  },
+  {
+   "campaign": "06V444000",
+   "make": "HARLEY-DAVIDSON",
+   "model": "DYNA",
+   "models": [
+    "DYNA"
+   ],
+   "model_years": [
+    2006
+   ],
+   "rows": [
+    {
+     "model": "DYNA",
+     "year": 2006
+    }
+   ],
+   "component": "ELECTRICAL SYSTEM:12V/24V/48V BATTERY",
+   "date": "20/11/2006",
+   "units": 19921,
+   "summary": "ON CERTAIN MOTORCYCLES, A BATTERY CADDY BOLT MAY LOOSEN UNDER NORMAL RIDING CONDITIONS. SHOULD THIS OCCUR, THE BOLT CAN BACK OUT WHICH ALLOWS THE BATTERY TO SHIFT POSITION AND THEN HOLD THE BATTERY IN A POSITION WHICH MAY ALLOW THE BATTERY TERMINALS TO CONTACT THE METAL BATTERY CADDY COVER AND ABRADE THROUGH THE POSITIVE TERMINAL PROTECTIVE BOOT.",
+   "consequence": "IF THIS OCCURS, THE BATTERY CAN SHORT AGAINST THE COVER, CAUSING SPARKS AND POSSIBLY A FIRE.",
+   "remedy": "DEALERS WILL REPLACE THE CENTER BATTERY CADDY BOLT. THE RECALL BEGAN ON NOVEMBER 30, 2006. OWNERS MAY CONTACT HARLEY-DAVIDSON AT 1-414-342-4680.",
+   "notes": "HARLEY-DAVIDSON RECALL NO. 0126. CUSTOMERS MAY ALSO CONTACT THE NATIONAL HIGHWAY TRAFFIC SAFETY ADMINISTRATION'S VEHICLE SAFETY HOTLINE AT 1-888-327-4236 (TTY 1-800-424-9153), OR GO TO HTTP://WWW.SAFERCAR.GOV."
+  },
+  {
+   "campaign": "07V173000",
+   "make": "HARLEY-DAVIDSON",
+   "model": "FLSTC",
+   "models": [
+    "FLSTC",
+    "FLSTF",
+    "FLSTN",
+    "FLSTSC",
+    "FXST",
+    "FXSTB",
+    "FXSTC",
+    "FXSTD",
+    "FXSTSSE",
+    "SOFTAIL"
+   ],
+   "model_years": [
+    2007
+   ],
+   "rows": [
+    {
+     "model": "FLSTC",
+     "year": 2007
+    },
+    {
+     "model": "FLSTF",
+     "year": 2007
+    },
+    {
+     "model": "FLSTN",
+     "year": 2007
+    },
+    {
+     "model": "FLSTSC",
+     "year": 2007
+    },
+    {
+     "model": "FXST",
+     "year": 2007
+    },
+    {
+     "model": "FXSTB",
+     "year": 2007
+    },
+    {
+     "model": "FXSTC",
+     "year": 2007
+    },
+    {
+     "model": "FXSTD",
+     "year": 2007
+    },
+    {
+     "model": "FXSTSSE",
+     "year": 2007
+    },
+    {
+     "model": "SOFTAIL",
+     "year": 2007
+    }
+   ],
+   "component": "ELECTRICAL SYSTEM:12V/24V/48V BATTERY:CABLES",
+   "date": "26/04/2007",
+   "units": 52240,
+   "summary": "CERTAIN MOTORCYCLES WERE BUILT WITH A CONDITION THAT PERMITS THE POSITIVE BATTERY CABLE TO CONTACT A WELD BEAD ON THE OIL TANK. THIS MAY CAUSE THE WELD BEAD TO ABRADE THROUGH THE INSULATION ON THE CABLE AND CAUSE AN ELECTRICAL SHORT FROM THE BATTERY THROUGH THE OIL TANK AND OIL LINES.",
+   "consequence": "THIS COULD LEAD TO AN OIL LEAK AND/OR POSSIBLE FIRE, WHICH COULD RESULT IN INJURY OR DEATH TO THE RIDER.",
+   "remedy": "DEALERS WILL INSTALL A BATTERY CADDY THAT WILL PROTECT THE CABLE AND ENSURE PROPER CABLE ROUTING. THIS RECALL BEGAN ON MAY 4, 2007. OWNERS MAY CONTACT HARLEY-DAVIDSON AT 1-414-342-4080.",
+   "notes": "HARLEY-DAVIDSON RECALL NO. 0130. CUSTOMERS MAY ALSO CONTACT THE NATIONAL HIGHWAY TRAFFIC SAFETY ADMINISTRATION'S VEHICLE SAFETY HOTLINE AT 1-888-327-4236 (TTY 1-800-424-9153), OR GO TO HTTP://WWW.SAFERCAR.GOV."
+  },
+  {
+   "campaign": "08V090000",
+   "make": "HARLEY-DAVIDSON",
+   "model": "FLHP",
+   "models": [
+    "FLHP",
+    "FLHPE",
+    "FLHPEI",
+    "FLHPI",
+    "FLHTP",
+    "FLHTPI"
+   ],
+   "model_years": [
+    2005,
+    2006,
+    2007
+   ],
+   "rows": [
+    {
+     "model": "FLHP",
+     "year": 2005
+    },
+    {
+     "model": "FLHPEI",
+     "year": 2005
+    },
+    {
+     "model": "FLHPI",
+     "year": 2005
+    },
+    {
+     "model": "FLHTP",
+     "year": 2005
+    },
+    {
+     "model": "FLHTPI",
+     "year": 2005
+    },
+    {
+     "model": "FLHPEI",
+     "year": 2006
+    },
+    {
+     "model": "FLHPI",
+     "year": 2006
+    },
+    {
+     "model": "FLHTPI",
+     "year": 2006
+    },
+    {
+     "model": "FLHP",
+     "year": 2007
+    },
+    {
+     "model": "FLHPE",
+     "year": 2007
+    },
+    {
+     "model": "FLHPEI",
+     "year": 2007
+    },
+    {
+     "model": "FLHPI",
+     "year": 2007
+    },
+    {
+     "model": "FLHTP",
+     "year": 2007
+    },
+    {
+     "model": "FLHTPI",
+     "year": 2007
+    }
+   ],
+   "component": "SERVICE BRAKES, HYDRAULIC:ANTILOCK/TRACTION CONTROL/ELECTRONIC LIMITED SLIP",
+   "date": "27/02/2008",
+   "units": 5947,
+   "summary": "HARLEY-DAVIDSON IS RECALLING 5,947 MY 2005-2007 FLHP, FLHPI, FLHTP, FLHTPI, FLHPE AND FLHPEI POLICE AND ESCORT MOTORCYCLES EQUIPPED WITH ANTI-LOCK BRAKE SYSTEMS (ABS). INCONSISTENCIES IN THE ROUTING OF THE BRAKE LINES CAN CAUSE ABRASION OF THE BRAKE LINES AND HOSES. IN SOME CASES, THIS CONDITION HAS CAUSED BRAKE FLUID LEAKS.",
+   "consequence": "LOSS OF BRAKE FLUID COULD LEAD TO LOSS OF BRAKE FUNCTION, WHICH COULD LEAD TO A CRASH RESULTING IN INJURY OR DEATH.",
+   "remedy": "DEALERS WILL INSPECT AND REPLACE THE BRAKE LINES, IF NECESSARY. BRAKE LINE RETENTION AND CLUTCH CABLE POSITIONING DEVICES WILL ALSO BE INSTALLED TO PREVENT FUTURE ABRASION TO THE BRAKE LINES. THE RECALL BEGAN ON FEBRUARY 29, 2008. OWNERS MAY CONTACT HARLEY-DAVIDSON AT 1-414-342-4680.",
+   "notes": "HARLEY-DAVIDSON RECALL NO. 0134. CUSTOMERS MAY ALSO CONTACT THE NATIONAL HIGHWAY TRAFFIC SAFETY ADMINISTRATION'S VEHICLE SAFETY HOTLINE AT 1-888-327-4236 (TTY 1-800-424-9153), OR GO TO HTTP://WWW.SAFERCAR.GOV."
+  },
+  {
+   "campaign": "08V357000",
+   "make": "HARLEY-DAVIDSON",
+   "model": "FLHP",
+   "models": [
+    "FLHP",
+    "FLHPE",
+    "FLHR",
+    "FLHRC",
+    "FLHRSE4",
+    "FLHT",
+    "FLHTC",
+    "FLHTCU",
+    "FLHTCUSE3",
+    "FLHTP",
+    "FLHX",
+    "FLTR"
+   ],
+   "model_years": [
+    2008
+   ],
+   "rows": [
+    {
+     "model": "FLHP",
+     "year": 2008
+    },
+    {
+     "model": "FLHPE",
+     "year": 2008
+    },
+    {
+     "model": "FLHR",
+     "year": 2008
+    },
+    {
+     "model": "FLHRC",
+     "year": 2008
+    },
+    {
+     "model": "FLHRSE4",
+     "year": 2008
+    },
+    {
+     "model": "FLHT",
+     "year": 2008
+    },
+    {
+     "model": "FLHTC",
+     "year": 2008
+    },
+    {
+     "model": "FLHTCU",
+     "year": 2008
+    },
+    {
+     "model": "FLHTCUSE3",
+     "year": 2008
+    },
+    {
+     "model": "FLHTP",
+     "year": 2008
+    },
+    {
+     "model": "FLHX",
+     "year": 2008
+    },
+    {
+     "model": "FLTR",
+     "year": 2008
+    }
+   ],
+   "component": "FUEL SYSTEM, GASOLINE:STORAGE:TANK ASSEMBLY:FILLER PIPE AND CAP",
+   "date": "30/07/2008",
+   "units": 47579,
+   "summary": "HARLEY DAVIDSON IS RECALLING 47,579 MY 2008 FLHP, FLHPE, FLHR, FLHRC, FLHRSE4, FLHT, FLHTC, FLHTCU, FLHTCUSE3, FLHTP, FLHX, AND FLTR MOTORCYCLES. THESE MOTORCYCLES MAY EXPERIENCE A CRACKING OF THE FUEL FILTER SHELL LEADING TO LOSS OF FUEL PRESSURE. THIS LOSS OF FUEL PRESSURE CAN CAUSE DIMINISHED PERFORMANCE AND, IN SOME CASES, MAY CAUSE AN ENGINE STALL OR A NO-START CONDITION.",
+   "consequence": "THIS CONDITION COULD LEAD TO A CRASH WHICH COULD CAUSE INJURY OR DEATH TO THE RIDER.",
+   "remedy": "DEALERS WILL REPLACE THE FUEL FILTER SHELL FREE OF CHARGE. THE RECALL BEGAN ON JULY 31, 2008. OWNERS MAY CONTACT HARLEY DAVIDSON AT 1-414-343-4056.",
+   "notes": "HARLEY DAVIDSON RECALL NO. 0135. CUSTOMERS MAY ALSO CONTACT THE NATIONAL HIGHWAY TRAFFIC SAFETY ADMINISTRATION'S VEHICLE SAFETY HOTLINE AT 1-888-327-4236 (TTY 1-800-424-9153), OR GO TO HTTP://WWW.SAFERCAR.GOV."
+  },
+  {
+   "campaign": "09V457000",
+   "make": "HARLEY-DAVIDSON",
+   "model": "FLHP",
+   "models": [
+    "FLHP",
+    "FLHPE",
+    "FLHR",
+    "FLHR SHRINE",
+    "FLHRC",
+    "FLHT",
+    "FLHTC",
+    "FLHTCU",
+    "FLHTCU SHRINE",
+    "FLHTCU W/SC",
+    "FLHTCU4-CVO",
+    "FLHTCUSE4",
+    "FLHTCUSE5",
+    "FLHTCUTG",
+    "FLHTK",
+    "FLHTP",
+    "FLHX",
+    "FLHXSE",
+    "FLHXXX",
+    "FLTR",
+    "FLTR3-CVO",
+    "FLTRSE3"
+   ],
+   "model_years": [
+    2009,
+    2010
+   ],
+   "rows": [
+    {
+     "model": "FLHP",
+     "year": 2009
+    },
+    {
+     "model": "FLHPE",
+     "year": 2009
+    },
+    {
+     "model": "FLHR",
+     "year": 2009
+    },
+    {
+     "model": "FLHR SHRINE",
+     "year": 2009
+    },
+    {
+     "model": "FLHRC",
+     "year": 2009
+    },
+    {
+     "model": "FLHT",
+     "year": 2009
+    },
+    {
+     "model": "FLHTC",
+     "year": 2009
+    },
+    {
+     "model": "FLHTCU",
+     "year": 2009
+    },
+    {
+     "model": "FLHTCU SHRINE",
+     "year": 2009
+    },
+    {
+     "model": "FLHTCU W/SC",
+     "year": 2009
+    },
+    {
+     "model": "FLHTCU4-CVO",
+     "year": 2009
+    },
+    {
+     "model": "FLHTCUSE4",
+     "year": 2009
+    },
+    {
+     "model": "FLHTCUTG",
+     "year": 2009
+    },
+    {
+     "model": "FLHTP",
+     "year": 2009
+    },
+    {
+     "model": "FLHX",
+     "year": 2009
+    },
+    {
+     "model": "FLTR",
+     "year": 2009
+    },
+    {
+     "model": "FLTR3-CVO",
+     "year": 2009
+    },
+    {
+     "model": "FLTRSE3",
+     "year": 2009
+    },
+    {
+     "model": "FLHP",
+     "year": 2010
+    },
+    {
+     "model": "FLHPE",
+     "year": 2010
+    },
+    {
+     "model": "FLHR",
+     "year": 2010
+    },
+    {
+     "model": "FLHR SHRINE",
+     "year": 2010
+    },
+    {
+     "model": "FLHRC",
+     "year": 2010
+    },
+    {
+     "model": "FLHT",
+     "year": 2010
+    },
+    {
+     "model": "FLHTC",
+     "year": 2010
+    },
+    {
+     "model": "FLHTCU",
+     "year": 2010
+    },
+    {
+     "model": "FLHTCU SHRINE",
+     "year": 2010
+    },
+    {
+     "model": "FLHTCU W/SC",
+     "year": 2010
+    },
+    {
+     "model": "FLHTCUSE5",
+     "year": 2010
+    },
+    {
+     "model": "FLHTCUTG",
+     "year": 2010
+    },
+    {
+     "model": "FLHTK",
+     "year": 2010
+    },
+    {
+     "model": "FLHTP",
+     "year": 2010
+    },
+    {
+     "model": "FLHX",
+     "year": 2010
+    },
+    {
+     "model": "FLHXSE",
+     "year": 2010
+    },
+    {
+     "model": "FLHXXX",
+     "year": 2010
+    }
+   ],
+   "component": "FUEL SYSTEM, GASOLINE:STORAGE:TANK ASSEMBLY:MOUNTING",
+   "date": "01/12/2009",
+   "units": 111569,
+   "summary": "HARLEY-DAVIDSON IS RECALLING CERTAIN MODEL YEAR 2009 AND 2010 TOURING FAMILY MOTORCYCLES, INCLUDING CVO TOURING AND TRIKE PRODUCTS, MANUFACTURED FROM JUNE 6, 2008 THROUGH NOVEMBER 19, 2009. THE FRONT FUEL TANK MOUNTS MAY DISTORT IN REACTION TO SEVERE FRAME DAMAGE FROM A FRONTAL COLLISION. THIS CONDITION MAY CAUSE A FUEL LEAK AT THE WELD OF THE FRONT BRACKET TO THE TUNNEL.",
+   "consequence": "A FUEL LEAK IN THE PRESENCE OF AN IGNITION SOURCE MAY RESULT IN A FIRE, WHICH COULD LEAD TO INJURY OR DEATH TO THE RIDER.",
+   "remedy": "DEALERS WILL INSTALL A LEFT AND RIGHT BRACE, WHICH ARE INTENDED TO REDUCE FRONT MOUNT DISTORTION DURING CERTAIN CRASH CONDITIONS. THIS REPAIR WILL BE PERFORMED FREE OF CHARGE. THE SAFETY RECALL BEGAN ON DECEMBER 11, 2009. OWNERS MAY CONTACT HARLEY-DAVIDSON AT 1-414-343-4056.",
+   "notes": "OWNERS MAY ALSO CONTACT THE NATIONAL HIGHWAY TRAFFIC SAFETY ADMINISTRATION'S VEHICLE SAFETY HOTLINE AT 1-888-327-4236 (TTY 1-800-424-9153), OR GO TO <A HREF=HTTP://WWW.SAFERCAR.GOV>HTTP://WWW.SAFERCAR.GOV</A> ."
+  },
+  {
+   "campaign": "11V037000",
+   "make": "HARLEY-DAVIDSON",
+   "model": "SOFTAIL",
+   "models": [
+    "SOFTAIL"
+   ],
+   "model_years": [
+    2011
+   ],
+   "rows": [
+    {
+     "model": "SOFTAIL",
+     "year": 2011
+    }
+   ],
+   "component": "ENGINE AND ENGINE COOLING:ENGINE",
+   "date": "31/01/2011",
+   "units": 6964,
+   "summary": "HARLEY-DAVIDSON IS RECALLING CERTAIN MODEL YEAR 2011 SOFTAIL MOTORCYCLES MANUFACTURED FROM JUNE 7, 2010 THROUGH OCTOBER 8, 2010. THE BODY CONTROL MODULES (BCM) INSTALLED ON THESE MOTORCYCLES (PART NUMBERS 69991-11 AND 69993-11) HAVE A CASE THAT MAY NOT HAVE BEEN PROPERLY SEALED DURING PRODUCTION. AN IMPROPER SEAL MAY ALLOW WATER INTRUSION INTO THE BCM WHICH MAY CAUSE ENGINE STALL.",
+   "consequence": "AN ENGINE STALL WHILE IN TRAFFIC CAN RESULT IN A CRASH, WHICH COULD LEAD TO INJURY OR DEATH TO THE RIDER.",
+   "remedy": "HARLEY-DAVIDSON WILL NOTIFY OWNERS AND DEALERS WILL REPLACE THE BCM FREE OF CHARGE. THE SAFETY RECALL BEGAN ON FEBRUARY 21, 2011. OWNERS MAY CONTACT HARLEY-DAVIDSON AT 1-414-343-4056.",
+   "notes": "OWNERS MAY ALSO CONTACT THE NATIONAL HIGHWAY TRAFFIC SAFETY ADMINISTRATION'S VEHICLE SAFETY HOTLINE AT 1-888-327-4236 (TTY 1-800-424-9153), OR GO TO <A HREF=HTTP://WWW.SAFERCAR.GOV>HTTP://WWW.SAFERCAR.GOV</A> ."
+  },
+  {
+   "campaign": "11V506000",
+   "make": "HARLEY-DAVIDSON",
+   "model": "FLHP",
+   "models": [
+    "FLHP",
+    "FLHPE",
+    "FLHR",
+    "FLHRC",
+    "FLHT",
+    "FLHTC",
+    "FLHTCU",
+    "FLHTCUSE4",
+    "FLHTCUSE5",
+    "FLHTCUSE6",
+    "FLHTCUSE7",
+    "FLHTCUTG",
+    "FLHTK",
+    "FLHTP",
+    "FLHX",
+    "FLHXSE",
+    "FLHXSE2",
+    "FLHXSE3",
+    "FLHXXX",
+    "FLTR",
+    "FLTRSE3",
+    "FLTRU",
+    "FLTRUSE",
+    "FLTRX",
+    "FLTRXSE"
+   ],
+   "model_years": [
+    2009,
+    2010,
+    2011,
+    2012
+   ],
+   "rows": [
+    {
+     "model": "FLHP",
+     "year": 2009
+    },
+    {
+     "model": "FLHPE",
+     "year": 2009
+    },
+    {
+     "model": "FLHR",
+     "year": 2009
+    },
+    {
+     "model": "FLHRC",
+     "year": 2009
+    },
+    {
+     "model": "FLHT",
+     "year": 2009
+    },
+    {
+     "model": "FLHTC",
+     "year": 2009
+    },
+    {
+     "model": "FLHTCU",
+     "year": 2009
+    },
+    {
+     "model": "FLHTCUSE4",
+     "year": 2009
+    },
+    {
+     "model": "FLHTCUTG",
+     "year": 2009
+    },
+    {
+     "model": "FLHTP",
+     "year": 2009
+    },
+    {
+     "model": "FLHX",
+     "year": 2009
+    },
+    {
+     "model": "FLTR",
+     "year": 2009
+    },
+    {
+     "model": "FLTRSE3",
+     "year": 2009
+    },
+    {
+     "model": "FLHP",
+     "year": 2010
+    },
+    {
+     "model": "FLHPE",
+     "year": 2010
+    },
+    {
+     "model": "FLHR",
+     "year": 2010
+    },
+    {
+     "model": "FLHRC",
+     "year": 2010
+    },
+    {
+     "model": "FLHT",
+     "year": 2010
+    },
+    {
+     "model": "FLHTC",
+     "year": 2010
+    },
+    {
+     "model": "FLHTCU",
+     "year": 2010
+    },
+    {
+     "model": "FLHTCUSE5",
+     "year": 2010
+    },
+    {
+     "model": "FLHTCUTG",
+     "year": 2010
+    },
+    {
+     "model": "FLHTK",
+     "year": 2010
+    },
+    {
+     "model": "FLHTP",
+     "year": 2010
+    },
+    {
+     "model": "FLHX",
+     "year": 2010
+    },
+    {
+     "model": "FLHXSE",
+     "year": 2010
+    },
+    {
+     "model": "FLTRU",
+     "year": 2010
+    },
+    {
+     "model": "FLTRX",
+     "year": 2010
+    },
+    {
+     "model": "FLHP",
+     "year": 2011
+    },
+    {
+     "model": "FLHPE",
+     "year": 2011
+    },
+    {
+     "model": "FLHR",
+     "year": 2011
+    },
+    {
+     "model": "FLHRC",
+     "year": 2011
+    },
+    {
+     "model": "FLHTC",
+     "year": 2011
+    },
+    {
+     "model": "FLHTCU",
+     "year": 2011
+    },
+    {
+     "model": "FLHTCUSE6",
+     "year": 2011
+    },
+    {
+     "model": "FLHTCUTG",
+     "year": 2011
+    },
+    {
+     "model": "FLHTK",
+     "year": 2011
+    },
+    {
+     "model": "FLHTP",
+     "year": 2011
+    },
+    {
+     "model": "FLHX",
+     "year": 2011
+    },
+    {
+     "model": "FLHXSE2",
+     "year": 2011
+    },
+    {
+     "model": "FLHXXX",
+     "year": 2011
+    },
+    {
+     "model": "FLTRU",
+     "year": 2011
+    },
+    {
+     "model": "FLTRUSE",
+     "year": 2011
+    },
+    {
+     "model": "FLTRX",
+     "year": 2011
+    },
+    {
+     "model": "FLHP",
+     "year": 2012
+    },
+    {
+     "model": "FLHR",
+     "year": 2012
+    },
+    {
+     "model": "FLHRC",
+     "year": 2012
+    },
+    {
+     "model": "FLHTC",
+     "year": 2012
+    },
+    {
+     "model": "FLHTCU",
+     "year": 2012
+    },
+    {
+     "model": "FLHTCUSE7",
+     "year": 2012
+    },
+    {
+     "model": "FLHTCUTG",
+     "year": 2012
+    },
+    {
+     "model": "FLHTK",
+     "year": 2012
+    },
+    {
+     "model": "FLHTP",
+     "year": 2012
+    },
+    {
+     "model": "FLHX",
+     "year": 2012
+    },
+    {
+     "model": "FLHXSE3",
+     "year": 2012
+    },
+    {
+     "model": "FLTRU",
+     "year": 2012
+    },
+    {
+     "model": "FLTRX",
+     "year": 2012
+    },
+    {
+     "model": "FLTRXSE",
+     "year": 2012
+    }
+   ],
+   "component": "EXTERIOR LIGHTING:BRAKE LIGHTS:SWITCH",
+   "date": "19/10/2011",
+   "units": 250757,
+   "summary": "HARLEY-DAVIDSON IS RECALLING CERTAIN MODEL YEAR 2009-2012 TOURING, CVO TOURING AND TRIKE VEHICLES MANUFACTURED FROM JUNE 6, 2008, THROUGH SEPTEMBER 16, 2011. SEE THE ABOVE LIST FOR THE MODELS INCLUDED IN THE RECALL. THE REAR BRAKE LIGHT SWITCH MAY BE EXPOSED TO EXCESSIVE HEAT FROM THE EXHAUST SYSTEM.",
+   "consequence": "THE EXCESSIVE HEAT MAY CAUSE THE SWITCH TO NOT ACTIVATE THE BRAKE LAMP OR ACTIVATE THE BRAKE LAMP WHEN NO BRAKE IS APPLIED AND/OR CAUSE A BRAKE FLUID LEAK AT THE BRAKE LIGHT SWITCH, AFFECTING REAR BRAKE PERFORMANCE. EITHER CONDITION MAY INCREASE THE RISK OF A CRASH.",
+   "remedy": "HARLEY-DAVIDSON WILL NOTIFY OWNERS, AND DEALERS WILL A INSTALL A REAR BRAKE LIGHT SWITCH KIT, FREE OF CHARGE. THE SAFETY RECALL IS EXPECTED TO BEGIN DURING OCTOBER 31, 2011. OWNERS MAY CONTACT HARLEY-DAVIDSON AT 1-414-343-4056.",
+   "notes": "HARLEY-DAVIDSON SAFETY RECALL NUMBER IS 0145. CUSTOMERS OWNERS MAY ALSO CONTACT THE NATIONAL HIGHWAY TRAFFIC SAFETY ADMINISTRATION'S VEHICLE SAFETY HOTLINE AT 1-888-327-4236 (TTY 1-800-424-9153), OR GO TO <A HREF=HTTP://WWW.SAFERCAR.GOV>HTTP://WWW.SAFERCAR.GOV</A> ."
+  },
+  {
+   "campaign": "14V794000",
+   "make": "HARLEY-DAVIDSON",
+   "model": "DYNA",
+   "models": [
+    "DYNA",
+    "SOFTAIL"
+   ],
+   "model_years": [
+    2012
+   ],
+   "rows": [
+    {
+     "model": "DYNA",
+     "year": 2012
+    },
+    {
+     "model": "SOFTAIL",
+     "year": 2012
+    }
+   ],
+   "component": "SERVICE BRAKES, HYDRAULIC:FOUNDATION COMPONENTS:MASTER CYLINDER",
+   "date": "16/12/2014",
+   "units": 19015,
+   "summary": "Harley-Davidson Motor Company (Harley-Davidson) is recalling certain model year 2012 FXST103, FLSTC, FLSTC103, FLSTF, FLSTF103, FXDL, FXDWG, FXDWG103, FXDC, FXDB, FLSTN, FLSTN103, FLSTC103Shrine, FLSTFB, FLSTFB103, FXS, FXS103, FLS, FLS103, FLD, FLD103, FXDF, and FXDF103 Dyna and Softail motorcycles manufactured August 22, 2011, through February 24, 2012. In the affected motorcycles, the threads for the brake line banjo bolt in the front brake master cylinder may corrode.",
+   "consequence": "If the threads corrode, a sudden loss of brake fluid could result, causing a loss of the front brakes, and increasing the risk of a crash.",
+   "remedy": "Harley-Davidson will notify owners, and dealers will flush and inspect the front brake master cylinder and, if necessary, replace the master cylinder, free of charge. The recall is expected to begin on January 22, 2015. Owners may contact Harley-Davidson customer service at 1-800-258-2464. Harley-Davidson's number for this recall is 0163 and 0164.",
+   "notes": "Owners may also contact the National Highway Traffic Safety Administration Vehicle Safety Hotline at 1-888-327-4236 (TTY 1-800-424-9153), or go to www.safercar.gov."
+  },
+  {
+   "campaign": "18V076000",
+   "make": "HARLEY-DAVIDSON",
+   "model": "FLHP",
+   "models": [
+    "FLHP",
+    "FLHPE",
+    "FLHR",
+    "FLHRC",
+    "FLHRC103",
+    "FLHRSE4",
+    "FLHT",
+    "FLHTC",
+    "FLHTCU",
+    "FLHTCUSE3",
+    "FLHTCUSE4",
+    "FLHTCUSE5",
+    "FLHTCUSE6",
+    "FLHTK",
+    "FLHTP",
+    "FLHX",
+    "FLHX103",
+    "FLHXSE",
+    "FLHXSE2",
+    "FLTR",
+    "FLTRSE3",
+    "FLTRU103",
+    "FLTRUSE",
+    "FLTRX",
+    "FLTRX103",
+    "VRSCAW",
+    "VRSCAWA",
+    "VRSCDA",
+    "VRSCDX",
+    "VRSCDXA",
+    "VRSCF"
+   ],
+   "model_years": [
+    2008,
+    2009,
+    2010,
+    2011
+   ],
+   "rows": [
+    {
+     "model": "FLHP",
+     "year": 2008
+    },
+    {
+     "model": "FLHPE",
+     "year": 2008
+    },
+    {
+     "model": "FLHR",
+     "year": 2008
+    },
+    {
+     "model": "FLHRC",
+     "year": 2008
+    },
+    {
+     "model": "FLHRSE4",
+     "year": 2008
+    },
+    {
+     "model": "FLHT",
+     "year": 2008
+    },
+    {
+     "model": "FLHTC",
+     "year": 2008
+    },
+    {
+     "model": "FLHTCU",
+     "year": 2008
+    },
+    {
+     "model": "FLHTCUSE3",
+     "year": 2008
+    },
+    {
+     "model": "FLHTP",
+     "year": 2008
+    },
+    {
+     "model": "FLHX",
+     "year": 2008
+    },
+    {
+     "model": "FLTR",
+     "year": 2008
+    },
+    {
+     "model": "VRSCAWA",
+     "year": 2008
+    },
+    {
+     "model": "VRSCDA",
+     "year": 2008
+    },
+    {
+     "model": "VRSCDXA",
+     "year": 2008
+    },
+    {
+     "model": "FLHP",
+     "year": 2009
+    },
+    {
+     "model": "FLHPE",
+     "year": 2009
+    },
+    {
+     "model": "FLHR",
+     "year": 2009
+    },
+    {
+     "model": "FLHRC",
+     "year": 2009
+    },
+    {
+     "model": "FLHT",
+     "year": 2009
+    },
+    {
+     "model": "FLHTC",
+     "year": 2009
+    },
+    {
+     "model": "FLHTCU",
+     "year": 2009
+    },
+    {
+     "model": "FLHTCUSE4",
+     "year": 2009
+    },
+    {
+     "model": "FLHTP",
+     "year": 2009
+    },
+    {
+     "model": "FLHX",
+     "year": 2009
+    },
+    {
+     "model": "FLTR",
+     "year": 2009
+    },
+    {
+     "model": "FLTRSE3",
+     "year": 2009
+    },
+    {
+     "model": "VRSCAW",
+     "year": 2009
+    },
+    {
+     "model": "VRSCDX",
+     "year": 2009
+    },
+    {
+     "model": "VRSCF",
+     "year": 2009
+    },
+    {
+     "model": "FLHP",
+     "year": 2010
+    },
+    {
+     "model": "FLHPE",
+     "year": 2010
+    },
+    {
+     "model": "FLHR",
+     "year": 2010
+    },
+    {
+     "model": "FLHRC",
+     "year": 2010
+    },
+    {
+     "model": "FLHTC",
+     "year": 2010
+    },
+    {
+     "model": "FLHTCU",
+     "year": 2010
+    },
+    {
+     "model": "FLHTCUSE5",
+     "year": 2010
+    },
+    {
+     "model": "FLHTK",
+     "year": 2010
+    },
+    {
+     "model": "FLHTP",
+     "year": 2010
+    },
+    {
+     "model": "FLHX",
+     "year": 2010
+    },
+    {
+     "model": "FLHXSE",
+     "year": 2010
+    },
+    {
+     "model": "FLTRX",
+     "year": 2010
+    },
+    {
+     "model": "VRSCAW",
+     "year": 2010
+    },
+    {
+     "model": "VRSCDX",
+     "year": 2010
+    },
+    {
+     "model": "VRSCF",
+     "year": 2010
+    },
+    {
+     "model": "FLHP",
+     "year": 2011
+    },
+    {
+     "model": "FLHPE",
+     "year": 2011
+    },
+    {
+     "model": "FLHR",
+     "year": 2011
+    },
+    {
+     "model": "FLHRC103",
+     "year": 2011
+    },
+    {
+     "model": "FLHTC",
+     "year": 2011
+    },
+    {
+     "model": "FLHTCU",
+     "year": 2011
+    },
+    {
+     "model": "FLHTCUSE6",
+     "year": 2011
+    },
+    {
+     "model": "FLHTK",
+     "year": 2011
+    },
+    {
+     "model": "FLHTP",
+     "year": 2011
+    },
+    {
+     "model": "FLHX",
+     "year": 2011
+    },
+    {
+     "model": "FLHX103",
+     "year": 2011
+    },
+    {
+     "model": "FLHXSE2",
+     "year": 2011
+    },
+    {
+     "model": "FLTRU103",
+     "year": 2011
+    },
+    {
+     "model": "FLTRUSE",
+     "year": 2011
+    },
+    {
+     "model": "FLTRX",
+     "year": 2011
+    },
+    {
+     "model": "FLTRX103",
+     "year": 2011
+    },
+    {
+     "model": "VRSCDX",
+     "year": 2011
+    },
+    {
+     "model": "VRSCF",
+     "year": 2011
+    }
+   ],
+   "component": "SERVICE BRAKES, HYDRAULIC:FLUID",
+   "date": "29/01/2018",
+   "units": 174636,
+   "summary": "Harley-Davidson Motor Company (Harley-Davidson) is recalling all 2008-2011 Touring, CVO Touring and VSRC motorcycles equipped with anti-lock brakes (ABS), including Road King (FLHR), Road King Police (EFI) (FLHP), Road King Police (EFI) (FLHPE), Electra Glide Standard Police (EFI) (FLHTP), Electra Glide Classic (EFI) (FLHTC), Electra Glide Ultra Classic (EFI) (FLHTCU) and Street Glide (EFI) (FLHX), 2008 VROD (VRSCAWA), CVO Road King 4 (FLHRSE4), Night Rod (VRSCDA), CVO Ultra Classic 3 (FLHTCUSE3), Night Rod Special (VRSCDXA), 2008-2010 Road King Classic (EFI) (FLHRC), 2008-2009 Road Glide (EFI) (FLTR) and Electra Glide Standard (EFI) (FLHT), 2009-2010 V-Rod (VRSCAW), 2009 CVO Ultra Classic (FLHTCUSE4) and CVO Road Glide 3 (FLTRSE3), 2009-2011 Night Rod Special (VRSCDX) and V-Rod Muscle (VRSCF), 2010 CVO Ultra Classic 5 (FLHTCUSE5) and CVO Street Glide (FLHXSE), 2010-2011 Electra Glide Ultra Limited (FLHTK) and Road Glide Custom (FLTRX), 2011 Road Glide Ultra 103 (FLTRU103), Street Glide 103 (FLHX103), Road King Classic 103 (FLHRC103), CVO Ultra Classic 6 (FLHTCUSE6), CVO Road Glide Ultra (FLTRUSE), Road Glide Custom 103 (FLTRX103), and CVO Street Glide 2 (FLHXSE2) motorcycles. Deposits may form on components within the brake system if the DOT 4 brake fluid is not replaced for a prolonged period of time beyond the 2-year maintenance schedule specified in the Owner\u0092s Manual.",
+   "consequence": "These deposits may cause a valve within the ABS Hydraulic Control Unit to stick, reducing braking ability and increasing the risk of a crash.",
+   "remedy": "Harley-Davidson will notify owners, and dealers will flush the entire brake system with new Platinum Label DOT 4 brake fluid, free of charge. The recall began on February 14, 2018. Owners may contact Harley-Davidson customer service at 1-800-258-2464. Harley-Davidson's number for this recall is 0171.",
+   "notes": "Owners may also contact the National Highway Traffic Safety Administration Vehicle Safety Hotline at 1-888-327-4236 (TTY 1-800-424-9153), or go to www.safercar.gov."
+  },
+  {
+   "campaign": "86V041000",
+   "make": "HARLEY-DAVIDSON",
+   "model": "FLST",
+   "models": [
+    "FLST",
+    "FXST SERIES",
+    "FXSTC"
+   ],
+   "model_years": [
+    1986
+   ],
+   "rows": [
+    {
+     "model": "FLST",
+     "year": 1986
+    },
+    {
+     "model": "FXST SERIES",
+     "year": 1986
+    },
+    {
+     "model": "FXSTC",
+     "year": 1986
+    }
+   ],
+   "component": "POWER TRAIN:AUTOMATIC TRANSMISSION",
+   "date": "11/03/1986",
+   "units": 4164,
+   "summary": "TRANSMISSION MAGNETIC DRAIN PLUGS MAY HAVE BEEN BROKEN DURING ASSEMBLY. CONSEQUENCE OF DEFECT: THE BROKEN MAGNET MAY BECOME LODGED BETWEEN THE TRANSMISSION GEARS CAUSING THE TRANSMISSION TO LOCKUP. IF THE MOTORCYCLE IS OPERATING, THE REAR WHEEL WILL LOCK-UP WHICH MAY LEAD TO AN ACCIDENT.",
+   "consequence": "",
+   "remedy": "REPLACE THE DRAIN PLUG WITH A SHORTER, NON INTERFERING MAGNETIC DRAIN PLUG.",
+   "notes": "SYSTEM: TRANSMISSION DRAIN PLUG. VEHICLE DESCRIPTION: 1340CC \"RIGID MOUNT\" MOTORCYCLES."
+  },
+  {
+   "campaign": "86V087000",
+   "make": "HARLEY-DAVIDSON",
+   "model": "FLT SERIES",
+   "models": [
+    "FLT SERIES",
+    "FXR SERIES"
+   ],
+   "model_years": [
+    1986
+   ],
+   "rows": [
+    {
+     "model": "FLT SERIES",
+     "year": 1986
+    },
+    {
+     "model": "FXR SERIES",
+     "year": 1986
+    }
+   ],
+   "component": "SUSPENSION:REAR",
+   "date": "09/07/1986",
+   "units": 2097,
+   "summary": "BOLTS IN PIVOT SHAFT THAT ATTACHES THE SWING ARM TO THE FRAME MAY NOT BE TORQUED TO SPECIFICATIONS. CONSEQUENCE OF DEFECT: BOLTS COULD LOSE ALL TORQUE AND VIBRATE FREE OF THE MOTORCYCLE, CAUSING A SEVERE HANDLING PROBLEM WHICH COULD RESULT IN LOSS OF CONTROL WHICH MAY LEAD TO AN ACCIDENT.",
+   "consequence": "",
+   "remedy": "PROPERLY TORQUE SWING ARM PIVOT SHAFT BOLT.",
+   "notes": "SYSTEM: SWING ARM PIVOT SHAFT BOLT. VEHICLE DESCRIPTION: MOTORCYCLES."
+  },
+  {
+   "campaign": "86V153000",
+   "make": "HARLEY-DAVIDSON",
+   "model": "XL SERIES",
+   "models": [
+    "XL SERIES"
+   ],
+   "model_years": [
+    1987
+   ],
+   "rows": [
+    {
+     "model": "XL SERIES",
+     "year": 1987
+    }
+   ],
+   "component": "POWER TRAIN",
+   "date": "13/11/1986",
+   "units": 2829,
+   "summary": "A PIECE OF GEAR COULD BREAK AT THE MAINSHAFT FIRST GEAR IN THE TRANSMISSION CASE. CONSEQUENCE OF DEFECT: IF GEAR TOOTH BECOMES LODGED BETWEEN TRANSMISSION GEARS, DRIVE TRAIN AND REAR WHEEL COULD LOCK UP POSSIBLY RESULTING IN AN ACCIDENT.",
+   "consequence": "",
+   "remedy": "REPLACE GEAR WITH ONE THAT HAS BEEN PROVEN AND TESTED.",
+   "notes": "SYSTEM: TRANSMISSION GEARS. VEHICLE DESCRIPTION: MOTORCYCLES."
+  },
+  {
+   "campaign": "87V129000",
+   "make": "HARLEY-DAVIDSON",
+   "model": "FXR SERIES",
+   "models": [
+    "FXR SERIES",
+    "XL SERIES"
+   ],
+   "model_years": [
+    1987
+   ],
+   "rows": [
+    {
+     "model": "FXR SERIES",
+     "year": 1987
+    },
+    {
+     "model": "XL SERIES",
+     "year": 1987
+    }
+   ],
+   "component": "WHEELS",
+   "date": "14/08/1987",
+   "units": 13303,
+   "summary": "CRACKS IN FRONT AND REAR WHEELS COULD DEVELOP AND CONTINUE THROUGH WHEEL SPOKES.",
+   "consequence": "HUB AND RIM COULD SEPARATE CREATING HANDLING PROBLEMSWHICH COULD RESULT IN LOSS OF CONTROL.",
+   "remedy": "REPLACE WHEELS WITH DIFFERENT TESTED WHEELS.",
+   "notes": "SYSTEM: WHEEL SPOKEVEHICLE DESCRIPTION: MOTORCYCLES"
+  },
+  {
+   "campaign": "89V115000",
+   "make": "HARLEY-DAVIDSON",
+   "model": "FLHTC",
+   "models": [
+    "FLHTC",
+    "FLTC"
+   ],
+   "model_years": [
+    1989
+   ],
+   "rows": [
+    {
+     "model": "FLHTC",
+     "year": 1989
+    },
+    {
+     "model": "FLTC",
+     "year": 1989
+    }
+   ],
+   "component": "VEHICLE SPEED CONTROL",
+   "date": "20/07/1989",
+   "units": 2509,
+   "summary": "CRUISE CONTROL SYSTEM IS SUSCEPTIBLE TO WATER CONTAMINATION AND, IF IT BECOMES WET WHILE IN USE, COULD CREATE A SHORT CIRCUIT.",
+   "consequence": "MOTORCYCLE SPEED WOULD INCREASE AUTOMATICALLY WITHOUTANY ACTION ON THE PART OF THE DRIVER PRESENTING THE POTENTIAL FOR AN ACCIDENT.",
+   "remedy": "REPLACE CRUISE CONTROL MODULE.",
+   "notes": "SYSTEM: CRUISE CONTROL.VEHICLE DESCRIPTION: MOTORCYCLES."
+  },
+  {
+   "campaign": "89V184000",
+   "make": "HARLEY-DAVIDSON",
+   "model": "FXST",
+   "models": [
+    "FXST",
+    "FXSTC",
+    "FXSTS"
+   ],
    "model_years": [
     1989,
     1990
    ],
+   "rows": [
+    {
+     "model": "FXST",
+     "year": 1989
+    },
+    {
+     "model": "FXSTC",
+     "year": 1989
+    },
+    {
+     "model": "FXSTS",
+     "year": 1989
+    },
+    {
+     "model": "FXST",
+     "year": 1990
+    },
+    {
+     "model": "FXSTC",
+     "year": 1990
+    },
+    {
+     "model": "FXSTS",
+     "year": 1990
+    }
+   ],
+   "component": "SERVICE BRAKES, HYDRAULIC:FOUNDATION COMPONENTS:HOSES, LINES/PIPING, AND FITTINGS",
+   "date": "02/11/1989",
+   "units": 12422,
+   "summary": "A FATIGUE CRACK IN THE REAR BRAKE LINE ASSEMBLY COULD DEVELOP.",
+   "consequence": "THIS COULD RESULT IN LOSS OF BRAKE FLUID AND LOSS OF REARBRAKE OPERATION WHICH WOULD REDUCE STOPPING ABILITY AND INCREASE POTENTIAL FORAN ACCIDENT.",
+   "remedy": "INSTALL REPLACEMENT REAR BRAKE LINE COMPONENTS.",
+   "notes": "SYSTEM: REAR BRAKE LINE.VEHICLE DESCRIPTION: MOTORCYCLE."
+  },
+  {
+   "campaign": "90V002000",
+   "make": "HARLEY-DAVIDSON",
+   "model": "XL",
+   "models": [
+    "XL"
+   ],
+   "model_years": [
+    1989,
+    1990
+   ],
+   "rows": [
+    {
+     "model": "XL",
+     "year": 1989
+    },
+    {
+     "model": "XL",
+     "year": 1990
+    }
+   ],
    "component": "ELECTRICAL SYSTEM:12V/24V/48V BATTERY:CABLES",
+   "date": "04/11/1990",
+   "units": 1914,
    "summary": "A SHORT CIRCUIT COULD DEVELOP DUE TO POSSIBLE CHAFING WHERE THE BATTERY CABLE IS CLOSE TO THE EVAPORATIVE EMISSIONS CONTROL SYSTEM.",
    "consequence": "BATTERY CABLE MIGHT OVERHEAT AND RESULT IN A FIRE.",
    "remedy": "REPLACE BATTERY CABLE AND OTHER APPROPRIATE PARTS.",
-   "notes": "SYSTEM: BATTERY CABLE.  VEHICLE CATEGORY: MOTORCYCLES.",
-   "report_received": "04/11/1990"
+   "notes": "SYSTEM: BATTERY CABLE. VEHICLE CATEGORY: MOTORCYCLES."
   },
   {
    "campaign": "90V102000",
    "make": "HARLEY-DAVIDSON",
    "model": "XL",
+   "models": [
+    "XL"
+   ],
    "model_years": [
     1990
    ],
+   "rows": [
+    {
+     "model": "XL",
+     "year": 1990
+    }
+   ],
    "component": "ELECTRICAL SYSTEM:12V/24V/48V BATTERY:CABLES",
+   "date": "01/06/1990",
+   "units": 3268,
    "summary": "WIREFORM THAT SECURES RUBBER GROMMETS, WHICH SERVE AS A ROUTING GUIDE FOR THE POSITIVE BATTERY CABLE, MAY NOT MEET SPECIFICATIONS.",
    "consequence": "WIREFORMS COULD CHAFE THE POSITIVE BATTERY CABLE ANDCAUSE A SHORT CIRCUIT TO THE MOTORCYCLE CHASSIS DURING OPERATION.",
    "remedy": "REPLACE POSITIVE BATTERY CABLE WIREFORM WITH WIREFORM THAT THAT MEETS SPECIFICATIONS.",
-   "notes": "SYSTEM: POSITIVE BATTERY CABLE WIREFORM.VEHICLE DESCRIPTION: LARGE MOTORCYCLE.",
-   "report_received": "01/06/1990"
+   "notes": "SYSTEM: POSITIVE BATTERY CABLE WIREFORM.VEHICLE DESCRIPTION: LARGE MOTORCYCLE."
+  },
+  {
+   "campaign": "90V113000",
+   "make": "HARLEY-DAVIDSON",
+   "model": "FLHTC ULTRA",
+   "models": [
+    "FLHTC ULTRA",
+    "FLTC ULTRA"
+   ],
+   "model_years": [
+    1990
+   ],
+   "rows": [
+    {
+     "model": "FLHTC ULTRA",
+     "year": 1990
+    },
+    {
+     "model": "FLTC ULTRA",
+     "year": 1990
+    }
+   ],
+   "component": "VEHICLE SPEED CONTROL",
+   "date": "06/06/1990",
+   "units": 404,
+   "summary": "IF THE WIRING OF CRUISE CONTROL SYSTEM BECOMES WET WHILE ENGAGED, THERE IS A POSSIBILITY OF CREATING A SHORT CIRCUIT AND CRUISE CONTROL MALFUNCTION.",
+   "consequence": "THIS COULD CAUSE THE SPEED TO BEGIN INCREASINGAUTOMATICALLY WITH POTENTIAL FOR LOSS OF CONTROL AND AN ACCIDENT.",
+   "remedy": "REPLACE CRUISE CONTROL MODULE.",
+   "notes": "SYSTEM: CRUISE CONTROL MODULE.VEHICLE DESCRIPTION: LARGE MOTORCYCLES."
   },
   {
    "campaign": "90V188000",
    "make": "HARLEY-DAVIDSON",
    "model": "FXR",
+   "models": [
+    "FXR",
+    "XLH"
+   ],
    "model_years": [
     1987,
     1988,
     1989,
     1990
    ],
+   "rows": [
+    {
+     "model": "FXR",
+     "year": 1987
+    },
+    {
+     "model": "XLH",
+     "year": 1987
+    },
+    {
+     "model": "FXR",
+     "year": 1988
+    },
+    {
+     "model": "XLH",
+     "year": 1988
+    },
+    {
+     "model": "FXR",
+     "year": 1989
+    },
+    {
+     "model": "XLH",
+     "year": 1989
+    },
+    {
+     "model": "FXR",
+     "year": 1990
+    },
+    {
+     "model": "XLH",
+     "year": 1990
+    }
+   ],
    "component": "SERVICE BRAKES, HYDRAULIC:FOUNDATION COMPONENTS:DISC:CALIPER",
+   "date": "01/11/1990",
+   "units": 42321,
    "summary": "THE UPPER MOUNTING BOLT FOR FRONT BRAKE CALIPER(S) MIGHT FRACTURE WHILE IN USE.",
    "consequence": "THE FRONT BRAKE SYSTEM WILL REMAIN FUNCTIONAL, HOWEVER,THE BOLT'S MATING THREADED BUSHING CAN GRADUALLY MOVE OUT OF POSITION FAR ENOUGHFOR THE BUSHING TO CONTACT SPOKES ON THE MOTORCYCLE'S FRONT WHEEL. FRONT WHEELLOCKUP COULD OCCUR AND RESULT IN AN ACCIDENT.",
    "remedy": "REPLACE UPPER CALIPER MOUNTING BOLTS.",
-   "notes": "SYSTEM: FRONT BRAKE CALIPERS.VEHICLE DESCRIPTION: MOTORCYCLES.",
-   "report_received": "01/11/1990"
+   "notes": "SYSTEM: FRONT BRAKE CALIPERS.VEHICLE DESCRIPTION: MOTORCYCLES."
+  },
+  {
+   "campaign": "91V001000",
+   "make": "HARLEY-DAVIDSON",
+   "model": "FLT",
+   "models": [
+    "FLT",
+    "HARLEY DAVIDSON"
+   ],
+   "model_years": [
+    1990,
+    1991
+   ],
+   "rows": [
+    {
+     "model": "FLT",
+     "year": 1990
+    },
+    {
+     "model": "HARLEY DAVIDSON",
+     "year": 1991
+    }
+   ],
+   "component": "EXTERIOR LIGHTING:TURN SIGNAL:SWITCH",
+   "date": "02/10/1991",
+   "units": 19950,
+   "summary": "TURN SIGNAL CONTROL MODULES MAY CONTINUE TO FLASH IN THE PRESENCE OF A NON-FUNCTIONING TURN SIGNAL LAMP WHICH IS NONCONFORMANCE TO FMVSS 108.",
+   "consequence": "DRIVER WOULD NOT BE AWARE THAT TURN SIGNAL LAMP IS NOTFLASHING. OTHER DRIVERS WOULD NOT BE WARNED WHEN THE MOTORCYCLE WAS CHANGINGLANES OR MAKING A TURN, AND COULD RESULT IN AN ACCIDENT.",
+   "remedy": "REPLACE TURN SIGNAL CONTROL MODULE, AS NECESSARY.",
+   "notes": "SYSTEM: TURN SIGNAL CONTROL MODULES; FMVSS 108.VEHICLE DESCRIPTION: MOTORCYCLES."
+  },
+  {
+   "campaign": "91V117000",
+   "make": "HARLEY-DAVIDSON",
+   "model": "HARLEY DAVIDSON",
+   "models": [
+    "HARLEY DAVIDSON"
+   ],
+   "model_years": [
+    1990,
+    1991
+   ],
+   "rows": [
+    {
+     "model": "HARLEY DAVIDSON",
+     "year": 1990
+    },
+    {
+     "model": "HARLEY DAVIDSON",
+     "year": 1991
+    }
+   ],
+   "component": "ELECTRICAL SYSTEM:WIRING:FUSES AND CIRCUIT BREAKERS",
+   "date": "01/07/1991",
+   "units": 61386,
+   "summary": "MALFUNCTIONING 30 AMP CIRCUIT BREAKERS DURING OPERATION CAN RESULT IN DISRUPTION OF THE ELECTRICAL SYSTEM, INCLUDING LIGHTS, IGNITION, AND ACCESSORIES WITHOUT PRIOR WARNING.",
+   "consequence": "DISRUPTION OF THE ELECTRICAL SYSTEM RESULTS IN LOSS OFHEADLIGHTS AND STOPLIGHTS, MAKING VEHICLE LESS VISIBLE AND INCREASING ACCIDENTPOTENTIAL OF THE RIDER.",
+   "remedy": "REPLACE 30 AMP CIRCUIT BREAKER.",
+   "notes": "SYSTEM: ELECTRICAL.VEHICLE DESCRIPTION: MOTORCYCLES."
+  },
+  {
+   "campaign": "91V138000",
+   "make": "HARLEY-DAVIDSON",
+   "model": "HARLEY DAVIDSON",
+   "models": [
+    "HARLEY DAVIDSON"
+   ],
+   "model_years": [
+    1992
+   ],
+   "rows": [
+    {
+     "model": "HARLEY DAVIDSON",
+     "year": 1992
+    }
+   ],
+   "component": "SERVICE BRAKES, HYDRAULIC:FOUNDATION COMPONENTS:DISC:PADS",
+   "date": "21/08/1991",
+   "units": 8405,
+   "summary": "FRICTION PAD SEPARATES FROM THE BACKING PLATE AND SUBSEQUENTLY FROM THE FRONT OR REAR BRAKE CALIPER ASSEMBLY.",
+   "consequence": "SEPARATION OF THE FRICTION PAD MAY CAUSE A REDUCTION INSTOPPING ABILITY, WHICH MAY RESULT IN AN ACCIDENT.",
+   "remedy": "REPLACE FRICTION PADS.",
+   "notes": "SYSTEM: BRAKES.VEHICLE DESCRIPTION: LARGE MOTORCYCLE."
   },
   {
    "campaign": "92V011000",
    "make": "HARLEY-DAVIDSON",
    "model": "FL",
+   "models": [
+    "FL",
+    "FX"
+   ],
    "model_years": [
     1988,
     1989,
     1990
    ],
+   "rows": [
+    {
+     "model": "FL",
+     "year": 1988
+    },
+    {
+     "model": "FX",
+     "year": 1988
+    },
+    {
+     "model": "FL",
+     "year": 1989
+    },
+    {
+     "model": "FX",
+     "year": 1989
+    },
+    {
+     "model": "FL",
+     "year": 1990
+    },
+    {
+     "model": "FX",
+     "year": 1990
+    }
+   ],
    "component": "ELECTRICAL SYSTEM:12V/24V/48V BATTERY:CABLES",
+   "date": "22/01/1992",
+   "units": 34693,
    "summary": "THE POSITIVE BATTERY CABLE CAN CHAFE BECAUSE OF ITS PROXIMITY TO THE OIL TANK, CAUSING A SHORT CIRCUIT IF THE CABLE SHOULD GROUND.",
    "consequence": "THE HEAT FROM A SHORT CIRCUIT COULD RESULT IN A VEHICLEFIRE.",
    "remedy": "REPLACE THE POSTIVE BATTERY CABLE.",
-   "notes": "SYSTEM: ELECTRICAL SYSTEM.VEHICLE DESCRIPTION: HEAVY MOTORCYCLE; SOFTAIL MODEL.",
-   "report_received": "22/01/1992"
+   "notes": "SYSTEM: ELECTRICAL SYSTEM.VEHICLE DESCRIPTION: HEAVY MOTORCYCLE; SOFTAIL MODEL."
   },
   {
    "campaign": "92V108000",
    "make": "HARLEY-DAVIDSON",
-   "model": "FXR",
+   "model": "FXD",
+   "models": [
+    "FXD",
+    "FXR"
+   ],
    "model_years": [
     1986,
     1987,
@@ -78,383 +2533,2529 @@
     1991,
     1992
    ],
+   "rows": [
+    {
+     "model": "FXD",
+     "year": 1986
+    },
+    {
+     "model": "FXR",
+     "year": 1986
+    },
+    {
+     "model": "FXD",
+     "year": 1987
+    },
+    {
+     "model": "FXR",
+     "year": 1987
+    },
+    {
+     "model": "FXD",
+     "year": 1988
+    },
+    {
+     "model": "FXR",
+     "year": 1988
+    },
+    {
+     "model": "FXD",
+     "year": 1989
+    },
+    {
+     "model": "FXR",
+     "year": 1989
+    },
+    {
+     "model": "FXD",
+     "year": 1990
+    },
+    {
+     "model": "FXR",
+     "year": 1990
+    },
+    {
+     "model": "FXD",
+     "year": 1991
+    },
+    {
+     "model": "FXR",
+     "year": 1991
+    },
+    {
+     "model": "FXD",
+     "year": 1992
+    },
+    {
+     "model": "FXR",
+     "year": 1992
+    }
+   ],
    "component": "FUEL SYSTEM, GASOLINE:STORAGE:TANK ASSEMBLY",
+   "date": "22/07/1992",
+   "units": 29986,
    "summary": "THE FUEL TANK LEAKED AS A RESULT OF IMPACT TESTING PERFORMED BY HARLEY-DAVIDSON.",
    "consequence": "SPILLED FUEL CAN IGNITE WHEN EXPOSED TO A SOURCE OFIGNITION.",
    "remedy": "REPAIR THE MOTORCYCLES TO AVOID THE FUEL SPILLAGE CONDITION.",
-   "notes": "SYSTEM: FUEL SYSTEMS.VEHICLE DESCRIPTION: LARGE MOTORCYCLES.",
-   "report_received": "22/07/1992"
+   "notes": "SYSTEM: FUEL SYSTEMS.VEHICLE DESCRIPTION: LARGE MOTORCYCLES."
   },
   {
    "campaign": "92V125000",
    "make": "HARLEY-DAVIDSON",
    "model": "FL",
+   "models": [
+    "FL",
+    "FX"
+   ],
    "model_years": [
     1989,
     1990
    ],
+   "rows": [
+    {
+     "model": "FL",
+     "year": 1989
+    },
+    {
+     "model": "FX",
+     "year": 1989
+    },
+    {
+     "model": "FL",
+     "year": 1990
+    },
+    {
+     "model": "FX",
+     "year": 1990
+    }
+   ],
    "component": "ELECTRICAL SYSTEM:12V/24V/48V BATTERY:CABLES",
+   "date": "04/09/1992",
+   "units": 6838,
    "summary": "THE POSITIVE BATTERY CABLES INSTALLED AS PART OF HARLEY- DAVIDSON'S PREVIOUS RECALL 077 (NHTSA RECALL 92V011000) CAN FAIL IN SERVICE.",
    "consequence": "FAILURE OF THE POSITIVE BATTERY CABLE RESULTS IN LOSS OFELECTRICAL SYSTEM FUNCTIONS OF IGNITION, LIGHTS, AND ACCESSORIES.",
    "remedy": "INSTALL NEW REPLACEMENT BATTERY CABLES.",
-   "notes": "SYSTEM: ELECTRICAL SYSTEM: CABLES.VEHICLE DESCRIPTION: LARGE MOTORCYCLES, SOFTAIL MODEL.NOTE: THIS RECALL ONLY EFFECTS THE 3,826 MOTORCYCLES PREVIOUSLY REPAIRED INHARLEY-DAVIDSON RECALL 077 (NHTSA RECALL 92V011000).",
-   "report_received": "04/09/1992"
+   "notes": "SYSTEM: ELECTRICAL SYSTEM: CABLES.VEHICLE DESCRIPTION: LARGE MOTORCYCLES, SOFTAIL MODEL.NOTE: THIS RECALL ONLY EFFECTS THE 3,826 MOTORCYCLES PREVIOUSLY REPAIRED INHARLEY-DAVIDSON RECALL 077 (NHTSA RECALL 92V011000)."
   },
   {
    "campaign": "92V173000",
    "make": "HARLEY-DAVIDSON",
    "model": "FL",
+   "models": [
+    "FL",
+    "FX",
+    "FXD",
+    "FXR"
+   ],
    "model_years": [
     1990,
     1991
    ],
+   "rows": [
+    {
+     "model": "FL",
+     "year": 1990
+    },
+    {
+     "model": "FX",
+     "year": 1990
+    },
+    {
+     "model": "FXD",
+     "year": 1990
+    },
+    {
+     "model": "FXR",
+     "year": 1990
+    },
+    {
+     "model": "FL",
+     "year": 1991
+    },
+    {
+     "model": "FX",
+     "year": 1991
+    },
+    {
+     "model": "FXD",
+     "year": 1991
+    },
+    {
+     "model": "FXR",
+     "year": 1991
+    }
+   ],
    "component": "FUEL SYSTEM, GASOLINE",
+   "date": "30/11/1992",
+   "units": 66046,
    "summary": "THE FUEL INLET NEEDLE DOES NOT SEAL PROPERLY AGAINST THE FUEL INLET SEAT.",
    "consequence": "THE FUEL OVERFLOW SYSTEM ALLOWS FUEL TO LEAK ONTO THEGROUND, WHICH COULD RESULT IN A FIRE IF EXPOSED TO A SOURCE OF IGNITION.",
    "remedy": "REPLACE THE FUEL INLET NEEDLE.",
-   "notes": "SYSTEM: FUEL.VEHICLE DESCRIPTION: HEAVY MOTORCYCLE.",
-   "report_received": "30/11/1992"
+   "notes": "SYSTEM: FUEL.VEHICLE DESCRIPTION: HEAVY MOTORCYCLE."
+  },
+  {
+   "campaign": "92V180000",
+   "make": "HARLEY-DAVIDSON",
+   "model": "FLSTC",
+   "models": [
+    "FLSTC",
+    "FLSTF",
+    "FLSTS",
+    "FXST",
+    "FXSTC",
+    "FXSTS"
+   ],
+   "model_years": [
+    1989,
+    1990,
+    1991,
+    1992
+   ],
+   "rows": [
+    {
+     "model": "FLSTC",
+     "year": 1989
+    },
+    {
+     "model": "FLSTF",
+     "year": 1989
+    },
+    {
+     "model": "FLSTS",
+     "year": 1989
+    },
+    {
+     "model": "FXST",
+     "year": 1989
+    },
+    {
+     "model": "FXSTC",
+     "year": 1989
+    },
+    {
+     "model": "FXSTS",
+     "year": 1989
+    },
+    {
+     "model": "FLSTC",
+     "year": 1990
+    },
+    {
+     "model": "FLSTF",
+     "year": 1990
+    },
+    {
+     "model": "FLSTS",
+     "year": 1990
+    },
+    {
+     "model": "FXST",
+     "year": 1990
+    },
+    {
+     "model": "FXSTC",
+     "year": 1990
+    },
+    {
+     "model": "FXSTS",
+     "year": 1990
+    },
+    {
+     "model": "FLSTC",
+     "year": 1991
+    },
+    {
+     "model": "FLSTF",
+     "year": 1991
+    },
+    {
+     "model": "FLSTS",
+     "year": 1991
+    },
+    {
+     "model": "FXST",
+     "year": 1991
+    },
+    {
+     "model": "FXSTC",
+     "year": 1991
+    },
+    {
+     "model": "FXSTS",
+     "year": 1991
+    },
+    {
+     "model": "FLSTC",
+     "year": 1992
+    },
+    {
+     "model": "FLSTF",
+     "year": 1992
+    },
+    {
+     "model": "FLSTS",
+     "year": 1992
+    },
+    {
+     "model": "FXST",
+     "year": 1992
+    },
+    {
+     "model": "FXSTC",
+     "year": 1992
+    },
+    {
+     "model": "FXSTS",
+     "year": 1992
+    }
+   ],
+   "component": "ELECTRICAL SYSTEM:STARTER ASSEMBLY:RELAY",
+   "date": "14/12/1992",
+   "units": 77407,
+   "summary": "THE STARTER RELAY MAY SHORT CIRCUIT WHEN THE VEHICLE IS PARKED.",
+   "consequence": "THE SHORT CIRCUIT IN THE STARTER RELAY MAY DEVELOP ENOUGHHEAT TO CAUSE A FIRE IN THE RELAY, OTHER PARTS OF THE MOTORCYCLE, AND OTHERITEMS IN THE SURROUNDING AREA.",
+   "remedy": "REPLACE THE STARTER RELAY.",
+   "notes": "SYSTEM: ELECTRICAL SYSTEM; STARTER.VEHICLE DESCRIPTION: MOTORCYCLES."
+  },
+  {
+   "campaign": "93E030000",
+   "make": "HARLEY-DAVIDSON",
+   "model": "FLST",
+   "models": [
+    "FLST",
+    "FLSTC",
+    "FLSTN"
+   ],
+   "model_years": [
+    1986,
+    1987,
+    1988,
+    1989,
+    1990,
+    1991
+   ],
+   "rows": [
+    {
+     "model": "FLST",
+     "year": 1986
+    },
+    {
+     "model": "FLSTC",
+     "year": 1986
+    },
+    {
+     "model": "FLSTN",
+     "year": 1986
+    },
+    {
+     "model": "FLST",
+     "year": 1987
+    },
+    {
+     "model": "FLSTC",
+     "year": 1987
+    },
+    {
+     "model": "FLSTN",
+     "year": 1987
+    },
+    {
+     "model": "FLST",
+     "year": 1988
+    },
+    {
+     "model": "FLSTC",
+     "year": 1988
+    },
+    {
+     "model": "FLSTN",
+     "year": 1988
+    },
+    {
+     "model": "FLST",
+     "year": 1989
+    },
+    {
+     "model": "FLSTC",
+     "year": 1989
+    },
+    {
+     "model": "FLSTN",
+     "year": 1989
+    },
+    {
+     "model": "FLST",
+     "year": 1990
+    },
+    {
+     "model": "FLSTC",
+     "year": 1990
+    },
+    {
+     "model": "FLSTN",
+     "year": 1990
+    },
+    {
+     "model": "FLST",
+     "year": 1991
+    },
+    {
+     "model": "FLSTC",
+     "year": 1991
+    },
+    {
+     "model": "FLSTN",
+     "year": 1991
+    }
+   ],
+   "component": "STRUCTURE:BODY:BUMPERS",
+   "date": "19/08/1993",
+   "units": 715,
+   "summary": "THE SCREWS ISSUED IN A KIT TO MOUNT THE FENDER AND AN ACCESSORY FRONT BUMPER ONTO THE MOTORCYCLES CAN BREAK, CAUSING THE FENDER AND BUMPER TO LOOSEN AND POSSIBLY CONTACT THE FRONT TIRE.",
+   "consequence": "CONTACT BETWEEN THE FENDER AND BUMPER AND THE FRONTTIRE MAY RESULT IN TIRE FAILURE AND POSSIBLE LOSS OF VEHICLE CONTROL.",
+   "remedy": "REPLACE THE SCREWS IN THE KITS WHICH ARE LOCATED AT DEALERSHIPS. OWNERS OF INSTALLED KITS WILL BE NOTIFIED TO HAVE THE MOUNTING SCREWS REPLACED.",
+   "notes": "SYSTEM: STRUCTURE; BUMPER ASSEMBLY.VEHICLE DESCRIPTION: HEAVY DUTY MOTORCYCLES."
+  },
+  {
+   "campaign": "93V211000",
+   "make": "HARLEY-DAVIDSON",
+   "model": "FLHTC",
+   "models": [
+    "FLHTC",
+    "FLTC"
+   ],
+   "model_years": [
+    1993,
+    1994
+   ],
+   "rows": [
+    {
+     "model": "FLHTC",
+     "year": 1993
+    },
+    {
+     "model": "FLTC",
+     "year": 1993
+    },
+    {
+     "model": "FLHTC",
+     "year": 1994
+    },
+    {
+     "model": "FLTC",
+     "year": 1994
+    }
+   ],
+   "component": "VEHICLE SPEED CONTROL",
+   "date": "13/12/1993",
+   "units": 4038,
+   "summary": "THE COMPONENTS WITHIN THE RIGHT-HAND SWITCH ASSEMBLY MAY GENERATE HEAT, WHICH IS CONDUCTED BY THE METAL THROTTLE GUIDE TUBES, SUFFICIENT TO MELT THE INTERLINER BETWEEN THE CABLE HOUSING AND THE THROTTLE CABLE, THUS RESTRICTING THE MOVEMENT OF THE THROTTLE CABLE.",
+   "consequence": "RESTRICTION OF THE THROTTLE CABLE MOVEMENT MAY CAUSE THETHROTTLE TO BIND, WHICH MAY RESULT IN LOSS OF VEHICLE CONTROL AND AN ACCIDENT.",
+   "remedy": "REPAIR THE THROTTLE CABLE.",
+   "notes": "SYSTEM: FUEL; THROTTLE LINKAGES AND CONTROL.VEHICLE DESCRIPTION: MOTORCYCLES.NOTE: IF YOUR MOTORCYCLE IS PRESENTED TO AN AUTHORIZED DEALER ON AN AGREED UPONSERVICE DATE AND THE REMEDY IS NOT PROVIDED WITHIN A REASONABLE TIME AND FREEOF CHARGE OR THE REMEDY DOES NOT CORRECT THE DEFECT OR NONCOMPLIANCE, PLEASECONTACT HARLEY-DAVIDSON SERVICE CENTER AT 1-800-424-1708. ALSO, CONTACT THENATIONAL HIGHWAY TRAFFIC SAFETY ADMINISTRATION'S AUTO SAFETY HOTLINE AT1-800-424-9393."
+  },
+  {
+   "campaign": "95E037000",
+   "make": "HARLEY-DAVIDSON",
+   "model": "1200",
+   "models": [
+    "1200",
+    "1340",
+    "883",
+    "AIR CLEANER"
+   ],
+   "model_years": [
+    1988,
+    1989,
+    1990,
+    1991,
+    1992,
+    1993,
+    1994,
+    1995,
+    1996,
+    9999
+   ],
+   "rows": [
+    {
+     "model": "1200",
+     "year": 1988
+    },
+    {
+     "model": "883",
+     "year": 1988
+    },
+    {
+     "model": "1200",
+     "year": 1989
+    },
+    {
+     "model": "883",
+     "year": 1989
+    },
+    {
+     "model": "1200",
+     "year": 1990
+    },
+    {
+     "model": "883",
+     "year": 1990
+    },
+    {
+     "model": "1200",
+     "year": 1991
+    },
+    {
+     "model": "1340",
+     "year": 1991
+    },
+    {
+     "model": "883",
+     "year": 1991
+    },
+    {
+     "model": "1200",
+     "year": 1992
+    },
+    {
+     "model": "1340",
+     "year": 1992
+    },
+    {
+     "model": "883",
+     "year": 1992
+    },
+    {
+     "model": "1200",
+     "year": 1993
+    },
+    {
+     "model": "1340",
+     "year": 1993
+    },
+    {
+     "model": "883",
+     "year": 1993
+    },
+    {
+     "model": "1200",
+     "year": 1994
+    },
+    {
+     "model": "1340",
+     "year": 1994
+    },
+    {
+     "model": "883",
+     "year": 1994
+    },
+    {
+     "model": "1200",
+     "year": 1995
+    },
+    {
+     "model": "1340",
+     "year": 1995
+    },
+    {
+     "model": "883",
+     "year": 1995
+    },
+    {
+     "model": "1200",
+     "year": 1996
+    },
+    {
+     "model": "1340",
+     "year": 1996
+    },
+    {
+     "model": "883",
+     "year": 1996
+    },
+    {
+     "model": "AIR CLEANER",
+     "year": 9999
+    }
+   ],
+   "component": "VEHICLE SPEED CONTROL",
+   "date": "03/10/1995",
+   "units": 1558,
+   "summary": "THE AIR CLEANER BAFFLE PLATE CAN DETACH AND LODGE IN THE THROAT OF THE CARBURETOR.",
+   "consequence": "THIS CONDITION CAN IMPEDE THE ABILITY OF THE THROTTLEPLATE TO RETURN TO THE IDLE POSITION INCREASING THE POTENTIAL FOR A VEHICLEACCIDENT OR LOSS OF CONTROL OF THE MOTORCYCLE.",
+   "remedy": "DEALERS WILL REPLACE THE AIR CLEANER FILTER ON THE AFFECTED MOTORCYCLES. IF OWNERS HAVE PURCHASED A FILTER AND HAVE NOT INSTALLED IT ON THEIR MOTORCYCLES, THEY CAN RETURN THE FILTER FOR A REPLACEMENT OR A REFUND OF THEIR MONEY.",
+   "notes": "SYSTEM: FUEL; THROTTLE LINKAGES AND CONTROL; MOTORCYCLES.EQUIPMENT DESCRIPTION: REPLACEMENT AIR CLEANER FILTERS FOR 883CC, 1200CC AND1380CC MOTORCYCLES.NOTE: OWNERS WHO TAKE THEIR VEHICLES TO AN AUTHORIZED DEALER ON AN AGREED UPONSERVICE DATE AND DO NOT RECEIVE THE FREE REMEDY WITHIN A REASONABLE TIME,SHOULD CONTACT HARLEY-DAVIDSON AT 1-414-342-4680. ALSO CONTACT THE NATIONALHIGHWAY TRAFFIC SAFETY ADMINISTRATION'S AUTO SAFETY HOTLINE AT 1-800-424-9393."
   },
   {
    "campaign": "96V103000",
    "make": "HARLEY-DAVIDSON",
-   "model": "FL",
+   "model": "DYNA",
+   "models": [
+    "DYNA",
+    "FL",
+    "FX",
+    "SPORTSTER"
+   ],
    "model_years": [
     1996
    ],
+   "rows": [
+    {
+     "model": "DYNA",
+     "year": 1996
+    },
+    {
+     "model": "FL",
+     "year": 1996
+    },
+    {
+     "model": "FX",
+     "year": 1996
+    },
+    {
+     "model": "SPORTSTER",
+     "year": 1996
+    }
+   ],
    "component": "SERVICE BRAKES, HYDRAULIC",
+   "date": "14/06/1996",
+   "units": 251,
    "summary": "THE SEAL ON THE REAR MASTER CYLINDER PISTON CAN MOVE OUT OF POSITION.",
    "consequence": "THIS CONDITION CAN RESULT IN A LOSS OF REAR BRAKING PERFORMANCE INCREASING THE POTENTIAL FOR A VEHICLE ACCIDENT.",
    "remedy": "DEALERS WILL INSPECT AND, IF NECESSARY, REPLACE THE REAR BRAKE MASTER CYLINDER.",
-   "notes": "SYSTEM: BRAKES; MECHANICAL. VEHICLE DESCRIPTION: MOTORCYCLES. OWNER NOTIFICATION: OWNER NOTIFICATION IS EXPECTED TO BEGIN IN JULY 1996. NOTE: OWNERS WHO TAKE THEIR MOTORCYCLES TO AN AUTHORIZED DEALER ON AN AGREED UPON SERVICE DATE AND DO NOT RECEIVE THE FREE REMEDY WITHIN A REASONABLE TIME SHOULD CONTACT HARLEY-DAVIDSON AT 1-414-342-4080. ALSO CONTACT THE NATIONAL HIGHWAY TRAFFIC SAFETY ADMINISTRATION'S AUTO SAFETY HOTLINE AT 1-800-424-9393.",
-   "report_received": "14/06/1996"
+   "notes": "SYSTEM: BRAKES; MECHANICAL. VEHICLE DESCRIPTION: MOTORCYCLES. OWNER NOTIFICATION: OWNER NOTIFICATION IS EXPECTED TO BEGIN IN JULY 1996. NOTE: OWNERS WHO TAKE THEIR MOTORCYCLES TO AN AUTHORIZED DEALER ON AN AGREED UPON SERVICE DATE AND DO NOT RECEIVE THE FREE REMEDY WITHIN A REASONABLE TIME SHOULD CONTACT HARLEY-DAVIDSON AT 1-414-342-4080. ALSO CONTACT THE NATIONAL HIGHWAY TRAFFIC SAFETY ADMINISTRATION'S AUTO SAFETY HOTLINE AT 1-800-424-9393."
   },
   {
    "campaign": "96V204000",
    "make": "HARLEY-DAVIDSON",
    "model": "FL",
+   "models": [
+    "FL",
+    "FX",
+    "SOFTAIL",
+    "XL"
+   ],
    "model_years": [
     1994,
     1995,
     1996,
     1997
    ],
+   "rows": [
+    {
+     "model": "FL",
+     "year": 1994
+    },
+    {
+     "model": "FL",
+     "year": 1995
+    },
+    {
+     "model": "FX",
+     "year": 1995
+    },
+    {
+     "model": "SOFTAIL",
+     "year": 1995
+    },
+    {
+     "model": "XL",
+     "year": 1995
+    },
+    {
+     "model": "FL",
+     "year": 1996
+    },
+    {
+     "model": "FX",
+     "year": 1996
+    },
+    {
+     "model": "SOFTAIL",
+     "year": 1996
+    },
+    {
+     "model": "XL",
+     "year": 1996
+    },
+    {
+     "model": "FL",
+     "year": 1997
+    },
+    {
+     "model": "FX",
+     "year": 1997
+    },
+    {
+     "model": "SOFTAIL",
+     "year": 1997
+    },
+    {
+     "model": "XL",
+     "year": 1997
+    }
+   ],
    "component": "FUEL SYSTEM, GASOLINE:FUEL INJECTION SYSTEM",
-   "summary": "THE EFFECTS OF REFORMULATED GASOLINE ALONG WITH CERTAIN USAGE OF THE FUEL SUPPLY VALVE AFFECTS THE SUPPLY OF GASOLINE TO THE CARBURETOR.   THIS CONDITION REQUIRES TWO FACTORS: (1) THE USE OF REFORMULATED FUELS CONTAINING MBTE AND (2) STARTING THE MOTORCYCLE WITH THE FUEL VALVE HANDLE IN THE OFF POSITION.",
+   "date": "22/10/1996",
+   "units": 176515,
+   "summary": "THE EFFECTS OF REFORMULATED GASOLINE ALONG WITH CERTAIN USAGE OF THE FUEL SUPPLY VALVE AFFECTS THE SUPPLY OF GASOLINE TO THE CARBURETOR. THIS CONDITION REQUIRES TWO FACTORS: (1) THE USE OF REFORMULATED FUELS CONTAINING MBTE AND (2) STARTING THE MOTORCYCLE WITH THE FUEL VALVE HANDLE IN THE OFF POSITION.",
    "consequence": "THIS CONDITION CAN CAUSE THE FUEL FLOW TO BE UNPREDICTABLE THUS CAUSING THE ENGINE TO SHUT DOWN INCREASING THE RISK OF A MOTORCYCLE ACCIDENT.",
    "remedy": "DEALERS THE REPLACE THE DIAPHRAGM IN THE FUEL VALVE.",
-   "notes": "OWNER NOTIFICATION:  OWNER NOTIFICATION IS EXPECTED TO BEGIN DURING OCTOBER 1996. \nNOTE:  OWNERS WHO TAKE THEIR MOTORCYCLES TO AN AUTHORIZED DEALER ON AN AGREED UPON SERVICE DATE AND DO NOT RECEIVE THE FREE REMEDY WITHIN A REASONABLE TIME SHOULD CONTACT HARLEY DAVIDSON AT 1-414-342-4680.  ALSO CONTACT THE NATIONAL HIGHWAY TRAFFIC SAFETY ADMINISTRATION'S AUTO SAFETY HOTLINE AT 1-800-424-9393.",
-   "report_received": "22/10/1996"
+   "notes": "OWNER NOTIFICATION: OWNER NOTIFICATION IS EXPECTED TO BEGIN DURING OCTOBER 1996. NOTE: OWNERS WHO TAKE THEIR MOTORCYCLES TO AN AUTHORIZED DEALER ON AN AGREED UPON SERVICE DATE AND DO NOT RECEIVE THE FREE REMEDY WITHIN A REASONABLE TIME SHOULD CONTACT HARLEY DAVIDSON AT 1-414-342-4680. ALSO CONTACT THE NATIONAL HIGHWAY TRAFFIC SAFETY ADMINISTRATION'S AUTO SAFETY HOTLINE AT 1-800-424-9393."
   },
   {
    "campaign": "97V227000",
    "make": "HARLEY-DAVIDSON",
    "model": "FL",
+   "models": [
+    "FL",
+    "SOFTAIL"
+   ],
    "model_years": [
     1998
    ],
+   "rows": [
+    {
+     "model": "FL",
+     "year": 1998
+    },
+    {
+     "model": "SOFTAIL",
+     "year": 1998
+    }
+   ],
    "component": "SERVICE BRAKES, HYDRAULIC:PEDALS AND LINKAGES",
-   "summary": "VEHICLE DESCRIPTION:  MOTORCYCLES.  THE REAR BRAKE PEDAL ASSEMBLY MAY HAVE AN INADEQUATE WELD.",
+   "date": "15/12/1997",
+   "units": 2012,
+   "summary": "VEHICLE DESCRIPTION: MOTORCYCLES. THE REAR BRAKE PEDAL ASSEMBLY MAY HAVE AN INADEQUATE WELD.",
    "consequence": "THIS CONDITION CAN ALLOW THE LEVER HUB TO SEPARATE FROM THE MASTER CYLINDER LEVER WHICH WOULD AFFECT REAR BRAKE PERFORMANCE.",
    "remedy": "DEALERS WILL PERFORM THE RECALL SERVICE ON THESE VEHICLES.",
-   "notes": "OWNER NOTIFICATION IS EXPECTED TO BEGIN DURING JANUARY 1998.   OWNERS WHO TAKE THEIR MOTORCYCLE TO AN AUTHORIZED DEALER ON AN AGREED UPON SERVICE DATE AND DO NOT RECEIVE THE FREE REMEDY WITHIN A REASONABLE TIME SHOULD CONTACT HARLEY-DAVIDSON AT 1-414-342-4680.  ALSO CONTACT THE NATIONAL HIGHWAY TRAFFIC SAFETY ADMINISTRATION'S AUTO SAFETY HOTLINE AT 1-800-424-9393.",
-   "report_received": "15/12/1997"
+   "notes": "OWNER NOTIFICATION IS EXPECTED TO BEGIN DURING JANUARY 1998. OWNERS WHO TAKE THEIR MOTORCYCLE TO AN AUTHORIZED DEALER ON AN AGREED UPON SERVICE DATE AND DO NOT RECEIVE THE FREE REMEDY WITHIN A REASONABLE TIME SHOULD CONTACT HARLEY-DAVIDSON AT 1-414-342-4680. ALSO CONTACT THE NATIONAL HIGHWAY TRAFFIC SAFETY ADMINISTRATION'S AUTO SAFETY HOTLINE AT 1-800-424-9393."
+  },
+  {
+   "campaign": "98V158000",
+   "make": "HARLEY-DAVIDSON",
+   "model": "FLHS",
+   "models": [
+    "FLHS",
+    "FLHT",
+    "FLHTC",
+    "FLHTCI",
+    "FLHTCU",
+    "FLHTCUI",
+    "FLHTP",
+    "FLHTPI",
+    "FLTC",
+    "FLTCU",
+    "FLTCUI",
+    "FLTR",
+    "FLTRI"
+   ],
+   "model_years": [
+    1994,
+    1995,
+    1996,
+    1997,
+    1998
+   ],
+   "rows": [
+    {
+     "model": "FLHS",
+     "year": 1994
+    },
+    {
+     "model": "FLHT",
+     "year": 1994
+    },
+    {
+     "model": "FLHTC",
+     "year": 1994
+    },
+    {
+     "model": "FLHTCI",
+     "year": 1994
+    },
+    {
+     "model": "FLHTCU",
+     "year": 1994
+    },
+    {
+     "model": "FLHTCUI",
+     "year": 1994
+    },
+    {
+     "model": "FLHTP",
+     "year": 1994
+    },
+    {
+     "model": "FLHTPI",
+     "year": 1994
+    },
+    {
+     "model": "FLTC",
+     "year": 1994
+    },
+    {
+     "model": "FLTCU",
+     "year": 1994
+    },
+    {
+     "model": "FLTCUI",
+     "year": 1994
+    },
+    {
+     "model": "FLTR",
+     "year": 1994
+    },
+    {
+     "model": "FLTRI",
+     "year": 1994
+    },
+    {
+     "model": "FLHS",
+     "year": 1995
+    },
+    {
+     "model": "FLHT",
+     "year": 1995
+    },
+    {
+     "model": "FLHTC",
+     "year": 1995
+    },
+    {
+     "model": "FLHTCU",
+     "year": 1995
+    },
+    {
+     "model": "FLHTCUI",
+     "year": 1995
+    },
+    {
+     "model": "FLHTP",
+     "year": 1995
+    },
+    {
+     "model": "FLTCU",
+     "year": 1995
+    },
+    {
+     "model": "FLTR",
+     "year": 1995
+    },
+    {
+     "model": "FLTRI",
+     "year": 1995
+    },
+    {
+     "model": "FLHS",
+     "year": 1996
+    },
+    {
+     "model": "FLHT",
+     "year": 1996
+    },
+    {
+     "model": "FLHTC",
+     "year": 1996
+    },
+    {
+     "model": "FLHTCI",
+     "year": 1996
+    },
+    {
+     "model": "FLHTCU",
+     "year": 1996
+    },
+    {
+     "model": "FLHTCUI",
+     "year": 1996
+    },
+    {
+     "model": "FLHTP",
+     "year": 1996
+    },
+    {
+     "model": "FLTC",
+     "year": 1996
+    },
+    {
+     "model": "FLTCU",
+     "year": 1996
+    },
+    {
+     "model": "FLTCUI",
+     "year": 1996
+    },
+    {
+     "model": "FLTR",
+     "year": 1996
+    },
+    {
+     "model": "FLTRI",
+     "year": 1996
+    },
+    {
+     "model": "FLHS",
+     "year": 1997
+    },
+    {
+     "model": "FLHT",
+     "year": 1997
+    },
+    {
+     "model": "FLHTC",
+     "year": 1997
+    },
+    {
+     "model": "FLHTCI",
+     "year": 1997
+    },
+    {
+     "model": "FLHTCU",
+     "year": 1997
+    },
+    {
+     "model": "FLHTCUI",
+     "year": 1997
+    },
+    {
+     "model": "FLHTP",
+     "year": 1997
+    },
+    {
+     "model": "FLHTPI",
+     "year": 1997
+    },
+    {
+     "model": "FLTC",
+     "year": 1997
+    },
+    {
+     "model": "FLTCU",
+     "year": 1997
+    },
+    {
+     "model": "FLTCUI",
+     "year": 1997
+    },
+    {
+     "model": "FLTR",
+     "year": 1997
+    },
+    {
+     "model": "FLTRI",
+     "year": 1997
+    },
+    {
+     "model": "FLHS",
+     "year": 1998
+    },
+    {
+     "model": "FLHT",
+     "year": 1998
+    },
+    {
+     "model": "FLHTC",
+     "year": 1998
+    },
+    {
+     "model": "FLHTCI",
+     "year": 1998
+    },
+    {
+     "model": "FLHTCU",
+     "year": 1998
+    },
+    {
+     "model": "FLHTCUI",
+     "year": 1998
+    },
+    {
+     "model": "FLHTPI",
+     "year": 1998
+    },
+    {
+     "model": "FLTC",
+     "year": 1998
+    },
+    {
+     "model": "FLTCU",
+     "year": 1998
+    },
+    {
+     "model": "FLTCUI",
+     "year": 1998
+    },
+    {
+     "model": "FLTR",
+     "year": 1998
+    },
+    {
+     "model": "FLTRI",
+     "year": 1998
+    }
+   ],
+   "component": "ELECTRICAL SYSTEM:IGNITION:SWITCH",
+   "date": "14/07/1998",
+   "units": 55013,
+   "summary": "VEHICLE DESCRIPTION: FL TOURING MOTORCYCLES. A LOSS OF ELECTRICAL POWER THROUGH THE IGNITION SWITCH CAN OCCUR DUE TO EXCESSIVE CURRENT AND OTHER FACTORS.",
+   "consequence": "THIS CONDITION CAN CAUSE THE ENGINE TO FAIL TO START, OPERATE ERRATICALLY, OR STALL.",
+   "remedy": "DEALERS WILL REPLACE THE IGNITION SWITCH/CIRCUIT BREAKER AND INSTALL A RELAY KIT.",
+   "notes": "OWNER NOTIFICATION BEGAN JULY 20, 1998. OWNERS WHO TAKE THEIR MOTORCYCLES TO AN AUTHORIZED DEALER ON AN AGREED UPON SERVICE DATE AND DO NOT RECEIVE THE FREE REMEDY WITHIN A REASONABLE TIME SHOULD CONTACT HARLEY-DAVIDSON AT 1-414-342-4680. ALSO CONTACT THE NATIONAL HIGHWAY TRAFFIC SAFETY ADMINISTRATION'S AUTO SAFETY HOTLINE AT 1-888-DASH-2-DOT (1-888-327-4236)."
   },
   {
    "campaign": "98V267000",
    "make": "HARLEY-DAVIDSON",
    "model": "SPORTSTER",
+   "models": [
+    "SPORTSTER"
+   ],
    "model_years": [
     1999
    ],
+   "rows": [
+    {
+     "model": "SPORTSTER",
+     "year": 1999
+    }
+   ],
    "component": "EQUIPMENT:OTHER:LABELS",
-   "summary": "VEHICLE DESCRIPTION:  MOTORCYCLES.  THE CERTIFICATION LABEL INCORRECTLY INDICATES THE FRONT TIRE SIZE AS 100/90-19 57H INSTEAD OF THE CORRET DESIGNATION MH90-21 56H.  ALSO THE CERTIFICATION LABELS DO NOT CONTAIN THE CORRECT MODEL DESIGNATION. THIS DOES NOT MEET THE REQUIREMENTS OF FMVSS NO. 120, \"TIRE SELECTION AND RIMS FOR MOTOR VEHICLES OTHER THAN PASSENGER CARS.\"",
+   "date": "23/10/1998",
+   "units": 232,
+   "summary": "VEHICLE DESCRIPTION: MOTORCYCLES. THE CERTIFICATION LABEL INCORRECTLY INDICATES THE FRONT TIRE SIZE AS 100/90-19 57H INSTEAD OF THE CORRET DESIGNATION MH90-21 56H. ALSO THE CERTIFICATION LABELS DO NOT CONTAIN THE CORRECT MODEL DESIGNATION. THIS DOES NOT MEET THE REQUIREMENTS OF FMVSS NO. 120, \"TIRE SELECTION AND RIMS FOR MOTOR VEHICLES OTHER THAN PASSENGER CARS.\"",
    "consequence": "IF INCORRECT TIRE INFORMATION IS GIVEN, UNDERRATED TIRES COULD BE PLACED ON THE MOTORCYCLE CAUSING EXCESSIVE TIRE WEAR OR, IN EXTREME CASES, POSSIBLE TIRE BLOWOUTS.",
-   "remedy": "OWNERS WILL BE PROVIDED WITH NEW CERTIFICATION LABELS AND INSTALLATION INSTRUCTIONS.  IF AN OWNER DESIRES, THEIR DEALER CAN INSTALL THE LABEL FOR THEM.",
-   "notes": "OWNER NOTIFICATION BEGAN NOVEMBER 16, 1998.  OWNERS WHO TAKE THEIR VEHICLES TO AN AUTHORIZED DEALER ON AN AGREED UPON SERVICE DATE AND DO NOT RECEIVE THE FREE REMEDY WITHIN A REASONABLE TIME SHOULD CONTACT HARLEY-DAVIDSON AT 1-414-342-4680.   ALSO CONTACT THE NATIONAL HIGHWAY TRAFFIC SAFETY ADMINISTRATION'S AUTO SAFETY HOTLINE AT 1-888-DASH-2-DOT (1-888-327-4236).",
-   "report_received": "23/10/1998"
+   "remedy": "OWNERS WILL BE PROVIDED WITH NEW CERTIFICATION LABELS AND INSTALLATION INSTRUCTIONS. IF AN OWNER DESIRES, THEIR DEALER CAN INSTALL THE LABEL FOR THEM.",
+   "notes": "OWNER NOTIFICATION BEGAN NOVEMBER 16, 1998. OWNERS WHO TAKE THEIR VEHICLES TO AN AUTHORIZED DEALER ON AN AGREED UPON SERVICE DATE AND DO NOT RECEIVE THE FREE REMEDY WITHIN A REASONABLE TIME SHOULD CONTACT HARLEY-DAVIDSON AT 1-414-342-4680. ALSO CONTACT THE NATIONAL HIGHWAY TRAFFIC SAFETY ADMINISTRATION'S AUTO SAFETY HOTLINE AT 1-888-DASH-2-DOT (1-888-327-4236)."
+  },
+  {
+   "campaign": "99V003000",
+   "make": "HARLEY-DAVIDSON",
+   "model": "FLHP",
+   "models": [
+    "FLHP",
+    "FLHPI",
+    "FLHR",
+    "FLHRCI",
+    "FLHT",
+    "FLHTC",
+    "FLHTCI",
+    "FLHTCUI",
+    "FLHTPI",
+    "FLTR",
+    "FLTRI",
+    "FXD",
+    "FXDL",
+    "FXDS CONV",
+    "FXDWG",
+    "FXDX"
+   ],
+   "model_years": [
+    1999
+   ],
+   "rows": [
+    {
+     "model": "FLHP",
+     "year": 1999
+    },
+    {
+     "model": "FLHPI",
+     "year": 1999
+    },
+    {
+     "model": "FLHR",
+     "year": 1999
+    },
+    {
+     "model": "FLHRCI",
+     "year": 1999
+    },
+    {
+     "model": "FLHT",
+     "year": 1999
+    },
+    {
+     "model": "FLHTC",
+     "year": 1999
+    },
+    {
+     "model": "FLHTCI",
+     "year": 1999
+    },
+    {
+     "model": "FLHTCUI",
+     "year": 1999
+    },
+    {
+     "model": "FLHTPI",
+     "year": 1999
+    },
+    {
+     "model": "FLTR",
+     "year": 1999
+    },
+    {
+     "model": "FLTRI",
+     "year": 1999
+    },
+    {
+     "model": "FXD",
+     "year": 1999
+    },
+    {
+     "model": "FXDL",
+     "year": 1999
+    },
+    {
+     "model": "FXDS CONV",
+     "year": 1999
+    },
+    {
+     "model": "FXDWG",
+     "year": 1999
+    },
+    {
+     "model": "FXDX",
+     "year": 1999
+    }
+   ],
+   "component": "ENGINE AND ENGINE COOLING:ENGINE:GASOLINE",
+   "date": "13/01/1999",
+   "units": 14211,
+   "summary": "VEHICLE DESCRIPTION: MOTORCYCLES. THE ENGINE CAM BOLT CAN LOSE ITS CLAMP LOAD AND/OR BREAK.",
+   "consequence": "THIS CONDITION CAN CAUSE THE ENGINE TO QUIT RUNNING WITH OR WITHOUT PRIOR WARNING. IN SOME INSTANCES, THE ENGINE COULD RUN ERRATICALLY BEFORE QUITTING.",
+   "remedy": "DEALERS WILL REPLACE THE ENGINE CAM BOLTS AND WASHERS.",
+   "notes": "OWNER NOTIFICATION BEGAN JANUARY 27, 1999. OWNERS WHO TAKE THEIR VEHICLES TO AN AUTHORIZED DEALER ON AN AGREED UPON SERVICE DATE AND DO NOT RECEIVE THE FREE REMEDY WITHIN A REASONABLE TIME SHOULD CONTACT HARLEY-DAVIDSON AT 1-414-342-4680. ALSO CONTACT THE NATIONAL HIGHWAY TRAFFIC SAFETY ADMINISTRATION'S AUTO SAFETY HOTLINE AT 1-888-DASH-2-DOT (1-888-327-4236)."
   },
   {
    "campaign": "99V200000",
    "make": "HARLEY-DAVIDSON",
-   "model": "SOFTAIL",
+   "model": "DYNA GLIDE",
+   "models": [
+    "DYNA GLIDE",
+    "FLSTC",
+    "FLSTF",
+    "FLSTS",
+    "FXD",
+    "FXDL",
+    "FXDS-CON",
+    "FXDWG",
+    "FXDX",
+    "FXR2",
+    "FXR3",
+    "FXST",
+    "FXSTB",
+    "FXSTC",
+    "FXSTS",
+    "SOFTAIL"
+   ],
    "model_years": [
     1999
    ],
+   "rows": [
+    {
+     "model": "DYNA GLIDE",
+     "year": 1999
+    },
+    {
+     "model": "FLSTC",
+     "year": 1999
+    },
+    {
+     "model": "FLSTF",
+     "year": 1999
+    },
+    {
+     "model": "FLSTS",
+     "year": 1999
+    },
+    {
+     "model": "FXD",
+     "year": 1999
+    },
+    {
+     "model": "FXDL",
+     "year": 1999
+    },
+    {
+     "model": "FXDS-CON",
+     "year": 1999
+    },
+    {
+     "model": "FXDWG",
+     "year": 1999
+    },
+    {
+     "model": "FXDX",
+     "year": 1999
+    },
+    {
+     "model": "FXR2",
+     "year": 1999
+    },
+    {
+     "model": "FXR3",
+     "year": 1999
+    },
+    {
+     "model": "FXST",
+     "year": 1999
+    },
+    {
+     "model": "FXSTB",
+     "year": 1999
+    },
+    {
+     "model": "FXSTC",
+     "year": 1999
+    },
+    {
+     "model": "FXSTS",
+     "year": 1999
+    },
+    {
+     "model": "SOFTAIL",
+     "year": 1999
+    }
+   ],
    "component": "FUEL SYSTEM, GASOLINE:STORAGE:TANK ASSEMBLY",
-   "summary": "VEHICLE DESCRIPTION:  MOTORCYCLES.    THESE MOTORCYCLES WERE BUILT WITH A FUEL TANK VENT FITTING THAT COULD BE PLUGGED ALLOWING THE CARBURETOR TO OVERFLOW FUEL.",
+   "date": "23/07/1999",
+   "units": 10241,
+   "summary": "VEHICLE DESCRIPTION: MOTORCYCLES. THESE MOTORCYCLES WERE BUILT WITH A FUEL TANK VENT FITTING THAT COULD BE PLUGGED ALLOWING THE CARBURETOR TO OVERFLOW FUEL.",
    "consequence": "THIS COULD RESULT IN A FIRE.",
    "remedy": "DEALERS WILL INSPECT THE FUEL TANK VENT FITTING AND, IF PLUGGED, WILL CORRECT THIS CONDITION.",
-   "notes": "OWNER NOTIFICATION BEGAN AUGUST 12, 1999.  OWNERS WHO TAKE THEIR VEHICLES TO AN AUTHORIZED DEALER ON AN AGREED UPON SERVICE DATE AND DO NOT RECEIVE THE FREE REMEDY WITHIN A REASONABLE TIME SHOULD CONTACT HARLEY-DAVIDSON AT 1-414-342-4680.    ALSO CONTACT THE NATIONAL HIGHWAY TRAFFIC SAFETY ADMINISTRATION'S AUTO SAFETY HOTLINE AT 1-888-DASH-2-DOT (1-888-327-4236).",
-   "report_received": "23/07/1999"
+   "notes": "OWNER NOTIFICATION BEGAN AUGUST 12, 1999. OWNERS WHO TAKE THEIR VEHICLES TO AN AUTHORIZED DEALER ON AN AGREED UPON SERVICE DATE AND DO NOT RECEIVE THE FREE REMEDY WITHIN A REASONABLE TIME SHOULD CONTACT HARLEY-DAVIDSON AT 1-414-342-4680. ALSO CONTACT THE NATIONAL HIGHWAY TRAFFIC SAFETY ADMINISTRATION'S AUTO SAFETY HOTLINE AT 1-888-DASH-2-DOT (1-888-327-4236)."
+  },
+  {
+   "campaign": "99V290000",
+   "make": "HARLEY-DAVIDSON",
+   "model": "1200",
+   "models": [
+    "1200"
+   ],
+   "model_years": [
+    1999,
+    2000
+   ],
+   "rows": [
+    {
+     "model": "1200",
+     "year": 1999
+    },
+    {
+     "model": "1200",
+     "year": 2000
+    }
+   ],
+   "component": "STEERING: STEERING WHEEL/HANDLE BAR",
+   "date": "28/10/1999",
+   "units": 9890,
+   "summary": "VEHICLE DESCRIPTION: MOTORCYCLES. THE HANDLE BARS ON THESE MOTORCYCLES CAN BREAK.",
+   "consequence": "THIS CONDITION COULD CAUSE THE DRIVER TO LOSE CONTROL OF THE MOTORCYCLE, INCREASING THE RISK OF A CRASH.",
+   "remedy": "DEALERS WILL REPLACE THESE HANDLE BARS.",
+   "notes": "HARLEY-DAVIDSON RECALL NO. 0100. OWNER NOTIFICATION BEGAN NOVEMBER 17, 1999. OWNERS WHO TAKE THEIR VEHICLES TO AN AUTHORIZED DEALER ON AN AGREED UPON SERVICE DATE AND DO NOT RECEIVE THE FREE REMEDY WITHIN A REASONABLE TIME SHOULD CONTACT HARLEY-DAVIDSON AT 1-414-342-4680. ALSO CONTACT THE NATIONAL HIGHWAY TRAFFIC SAFETY ADMINISTRATION'S AUTO SAFETY HOTLINE AT 1-888-DASH-2-DOT (1-888-327-4236)."
   }
  ],
- "tsbs_harley_1995_1999": [
+ "tsbs_harley": [
+  {
+   "raw": "40007\t\t19951101\tCAMP/M1044\t19940601\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1994\tENGINE AND ENGINE COOLING:ENGINE\t\t\t HARLEY DAVIDSON HAS LEARNED THAT HTE PRIMARY CHAINS USED IN PRODUCTION ON A NUMBER OF 1994 1340 CC SOFTAIL AND DYNA MODEL VEHICLES MAY HAVE EXPERIENCED SOME PREMATURE WEAR.  THE ROLLERS OF THESE CHAINS HAVE BEEN FOUND TO HAVE A HARDNESS THAT IS SUBSTANTIALLY LOWER THAN THAT REQUIRED FOR PROPER PERFORMANCE UNDER EXISTING CONDITIONS.  TO CORRECT THIS CONDITION, HARLEY DAVIDSON HAS ELECTED TO REPLACE THE PRIMARY CHAINS OF AFFECTED VEHICLES.   *TW",
+   "years": [
+    "1994"
+   ]
+  },
+  {
+   "raw": "600143\t\t19980427\tM1068\t19970926\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1994\tTIRES\t\t\tINFORMATION ON TIRE AND RIM IDENTIFICATION.   *YC",
+   "years": [
+    "1994",
+    "1997",
+    "1983",
+    "1984",
+    "1995",
+    "1996",
+    "1980",
+    "1998",
+    "1986",
+    "1987",
+    "1988",
+    "1989",
+    "1990",
+    "1991",
+    "1992",
+    "1993",
+    "1981",
+    "1985",
+    "1982"
+   ]
+  },
+  {
+   "raw": "10055745\t\t20140714\tSB-P-68\t20140411\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tFLHT\t1995\tEQUIPMENT\t\t\tHARLEY-DAVIDSON:  THE THERMOSTAT ASSEMBLY HAS BEEN UPDATED BY A DOT PAINTED ORANGE.   *PE",
+   "years": [
+    "1995"
+   ]
+  },
+  {
+   "raw": "604125\t\t20000620\t577\t19970509\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1996\tUNKNOWN OR OTHER\t\t\tBRIEF INFORMATION ON TIMER COVERS.   *TT",
+   "years": [
+    "1996"
+   ]
+  },
+  {
+   "raw": "10028305\t\t20090324\tM-1233\t20081020\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tSOFTAIL\t1997\tEQUIPMENT:OTHER:OWNERS/SERVICE/OTHER MANUAL \t\t\tHARLEY DAVIDSON: A CHANGE TO THE FINAL TORQUE OF THE FORK CAP (PART NUMBER 45419-80) AND FOR TUBE PLUG (PART NUMBER 45838-77). THE NEW TORQUE FOR BOTH PARTS IS 60-70 FT LBS (81.3-94.9NM).                                 *PE",
+   "years": [
+    "1997",
+    "1996",
+    "2006",
+    "2007",
+    "2008",
+    "2005",
+    "2004",
+    "2003",
+    "2002",
+    "2001",
+    "2000",
+    "1999",
+    "1998",
+    "1995",
+    "2009"
+   ]
+  },
+  {
+   "raw": "54210\t\t19980330\t97072268071\t19970722\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tDYNA\t1997\tVISIBILITY:POWER WINDOW DEVICES AND CONTROLS\t\t\tSUBJECT PERTAINING TO REPORTED ALARM MODULE FAILURES.   *YC",
+   "years": [
+    "1997"
+   ]
+  },
+  {
+   "raw": "603415\t\t19990219\t#48\t19980801\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tROAD KING\t1997\tEXTERIOR LIGHTING\t\t\tCONDITIONS WITH ROAD KING LIGHTING.   *YC",
+   "years": [
+    "1997",
+    "1998"
+   ]
+  },
+  {
+   "raw": "620560\t\t20010814\tM1112\t20010409\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tEVOLUTION\t1997\tELECTRICAL SYSTEM:IGNITION:MODULE\t\t\tSOME CUSTOMERS WITH AN EARLIER STOCK ECM MAY EXPERIENCE A COLD AMBIENT, LIGHT LOAD, 1800 - 2000 RPM STUMBLE OR COLD WEATHER PLUG FOULING.                *TT",
+   "years": [
+    "1997",
+    "1998",
+    "1999",
+    "2000",
+    "2001"
+   ]
+  },
+  {
+   "raw": "600139\t\t19980427\tPM105\t19980224\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1998\tSTRUCTURE\t\t\tAIR SPRING GUARD INSTALLATION.    *YC",
+   "years": [
+    "1998",
+    "1997"
+   ]
+  },
+  {
+   "raw": "602490\t\t19981105\t980223980223\t19980223\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1998\tSEAT BELTS\t\t\tINFORMATION AND PROCEDURES ON ROAD ZEPPELIN SEATS AND BACKRESTS.    *YC",
+   "years": [
+    "1998"
+   ]
+  },
+  {
+   "raw": "603271\t\t19990216\tM-1073A\t19981012\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1998\tENGINE AND ENGINE COOLING:ENGINE\t\t\tEXPERIENCING EXCESSIVE RATTLE ASSOCIATED WITH SOME TOUR - PAK LID GASKET MODIFICATION.    *YC",
+   "years": [
+    "1998",
+    "1997"
+   ]
+  },
+  {
+   "raw": "603396\t\t19990219\tW-125\t19980715\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1998\tSEATS:FRONT ASSEMBLY:POWER ADJUST\t\t\tPROVIDED INFORMATION ON WARRANTY INFORMATION ON  SEATS WITH RIDER BACKREST.    *YC",
+   "years": [
+    "1998"
+   ]
+  },
+  {
+   "raw": "603401\t\t19990219\t#48\t19980801\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1998\tELECTRICAL SYSTEM:12V/24V/48V BATTERY\t\t\tBRIEF INFORMATION CONCERNING SEALED BATTERIES.    *YC",
+   "years": [
+    "1998"
+   ]
+  },
+  {
+   "raw": "603403\t\t19990219\t#48\t19980801\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1998\tELECTRICAL SYSTEM:IGNITION:SWITCH\t\t\tCONDITIONS WITH THE TANK MOUNTED IGNITION SWITCH.   *YC",
+   "years": [
+    "1998"
+   ]
+  },
+  {
+   "raw": "603404\t\t19990219\t#48\t19980801\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1998\tELECTRICAL SYSTEM:12V/24V/48V BATTERY\t\t\tBRIEF INFORMATION REGARDING BATTERY CHARGERS.    *YC",
+   "years": [
+    "1998"
+   ]
+  },
+  {
+   "raw": "603405\t\t19990219\t#48\t19980801\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1998\tELECTRICAL SYSTEM\t\t\tINFORMATION REGARDING S.E. PROGRAMMING MODULE.   *YC ",
+   "years": [
+    "1998"
+   ]
+  },
+  {
+   "raw": "603406\t\t19990219\t#48\t19980801\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1998\tPOWER TRAIN:AUTOMATIC TRANSMISSION\t\t\tPROCEDURES REGARDING TWIN TRANSMISSION COVERS.    *YC",
+   "years": [
+    "1998"
+   ]
+  },
+  {
+   "raw": "603407\t\t19990219\t#48\t19980801\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1998\tENGINE AND ENGINE COOLING:ENGINE\t\t\tBRIEF INFORMATION REGARDING THE ROCKER BOX HEAD GASKETS.   *YC",
+   "years": [
+    "1998"
+   ]
+  },
+  {
+   "raw": "603408\t\t19990219\t#48\t19980801\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1998\tENGINE AND ENGINE COOLING:ENGINE\t\t\tCRANKCASE INFORMATION.    *YC",
+   "years": [
+    "1998"
+   ]
+  },
+  {
+   "raw": "603409\t\t19990219\t#48\t19980801\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1998\tELECTRICAL SYSTEM:IGNITION:SWITCH\t\t\tBRIEF INFORMATION ON 091 RECALL.    *YC",
+   "years": [
+    "1998"
+   ]
+  },
+  {
+   "raw": "603410\t\t19990219\t#48\t19980801\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1998\tPOWER TRAIN:CLUTCH ASSEMBLY\t\t\tCONCERNS WITH STARTER CLUTCH FAILURE.   *YC",
+   "years": [
+    "1998"
+   ]
+  },
+  {
+   "raw": "603411\t\t19990219\t#48\t19980801\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1998\tELECTRICAL SYSTEM\t\t\tSHORT TIP ON SHORT CIRCUITS.   *YC",
+   "years": [
+    "1998"
+   ]
+  },
+  {
+   "raw": "603412\t\t19990219\t#48\t19980801\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1998\tSTRUCTURE:BODY\t\t\tSUBJECT REGARDING HISTORIC CODE 56.   *YC",
+   "years": [
+    "1998"
+   ]
+  },
+  {
+   "raw": "603413\t\t19990219\t#48\t19980801\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1998\tELECTRICAL SYSTEM\t\t\tMORE ON DIAGNOSTICS.    *YC",
+   "years": [
+    "1998"
+   ]
+  },
+  {
+   "raw": "603414\t\t19990219\t#48\t19980801\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1998\tVEHICLE SPEED CONTROL\t\t\tINFORMATION PERTAINING TO CRUISE CONTROL KITS.   *YC",
+   "years": [
+    "1998"
+   ]
+  },
+  {
+   "raw": "603416\t\t19990219\t#48\t19980801\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1998\tSTRUCTURE:BODY\t\t\tSOME VEHICLES EXPERIENCING FRONT END SQUEAK.",
+   "years": [
+    "1998"
+   ]
+  },
+  {
+   "raw": "603417\t\t19990219\t#48\t19980801\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1998\tENGINE AND ENGINE COOLING:ENGINE\t\t\tSUBJECT REGARDING FASTENER CHANGE.   *YC",
+   "years": [
+    "1998"
+   ]
+  },
+  {
+   "raw": "603418\t\t19990219\t#48\t19980801\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1998\tSTRUCTURE:BODY\t\t\tEXTRA PARTS.   *YC",
+   "years": [
+    "1998"
+   ]
+  },
+  {
+   "raw": "603419\t\t19990219\t#48\t19980801\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1998\tSTRUCTURE:BODY\t\t\tA QUANTITY OF SADDLEBAG HINGES PRODUCED BY THE SUPPLIER WERE IMPROPERLY FOUND.   *YC",
+   "years": [
+    "1998"
+   ]
+  },
+  {
+   "raw": "603428\t\t19990222\t#48\t19980801\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1998\tSTRUCTURE:BODY\t\t\tTECHNICAL TIPS FROM THE FIELD.   *YC",
+   "years": [
+    "1998"
+   ]
+  },
+  {
+   "raw": "604120\t\t20000620\t585\t19970724\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tFLHRCI\t1998\tSEATS:MOTORCYCLE\t\t\tSUBJECT ON INSTALLATION OF 52900-98 AND 52914-98 RIDER BACKREST KITS.   *AK",
+   "years": [
+    "1998"
+   ]
+  },
+  {
+   "raw": "604122\t\t19990414\t591\t19970919\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tXL\t1998\tELECTRICAL SYSTEM:IGNITION\t\t\tSUBJECT ON SCREAMIN' EAGLE IGNITION MODULES & COILS ON SOME VEHICLES.   *TT",
+   "years": [
+    "1998"
+   ]
+  },
+  {
+   "raw": "609092\t\t19991213\t50\t19990602\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1999\tEQUIPMENT:ELECTRICAL:RADIO/TAPE DECK/CD ETC.\t\t\tINFORMATION REGARDING RADIO AVC ADJUSTMENT ON 1999 VEHICLES SHIPPED AFTER MARCH 15, 1999.        *TT",
+   "years": [
+    "1999"
+   ]
+  },
+  {
+   "raw": "613474\t\t20000719\tM1098\t20000428\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tXL\t1999\tENGINE AND ENGINE COOLING:ENGINE\t\t\tINFORMATION REGARDING THE XL GEARCASE GASKETS.      *TT",
+   "years": [
+    "1999"
+   ]
+  },
+  {
+   "raw": "619082\t\t20010514\tM111\t20010216\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tFLT\t1999\tENGINE AND ENGINE COOLING:ENGINE\t\t\tSUBJECT REGARDING NEW STATOR FOR 1999 AND LATER FLT MODELS.           *TT",
+   "years": [
+    "1999"
+   ]
+  },
+  {
+   "raw": "619835\t\t20010702\tM1106\t20010216\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tFLHTCUI\t1999\tVEHICLE SPEED CONTROL\t\t\tSERVICE BULLETIN REGARDING CRUISE CONTROL INOPERATIVE DIAGNOSTIC UPDATE.           *TT",
+   "years": [
+    "1999"
+   ]
+  },
+  {
+   "raw": "620614\t\t20010817\tP50\t20010430\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tFLT\t1999\tELECTRICAL SYSTEM:ALTERNATOR/GENERATOR/REGULATOR\t\t\tINFORMATION ON THE IMPROVED STATOR USED TO INCORPORATE NEW WINDING TECHNIQUES AND LARGER DIAMETER WIRE FOR IMPROVED OUTPUT AND A REDUCTION IN STATOR TEMPERATURE.                          *TT",
+   "years": [
+    "1999"
+   ]
+  },
+  {
+   "raw": "10001056\t\t20030411\t120202\t20030110\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tDYNA\t2000\tSTRUCTURE\t\t\tNEW STYLE CRUCIFIX SEALS FOR OIL LEAKAGE FROM REAR MAIN BEARING AREA.                              *TT",
+   "years": [
+    "2000"
+   ]
+  },
+  {
+   "raw": "10001074\t\t20030414\t56\t20030114\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tDYNA\t2000\tWHEELS:HUB\t\t\tCHROME HARDWARE TORQUE PROCEDURE.              *TT",
+   "years": [
+    "2000"
+   ]
+  },
+  {
+   "raw": "614056\t\t20000927\tM1100\t20000710\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tTWIN CAM 88B\t2000\tENGINE AND ENGINE COOLING:ENGINE\t\t\tSUBJECT REGARDING TWO REPAIR KITS NOW AVAILABLE TO EXPEDITE REAR CAM BEARING REPAIR ON TWIN CAM 88 AND TWIN CAM 88B ENGINES.      *TT",
+   "years": [
+    "2000",
+    "1999"
+   ]
+  },
+  {
+   "raw": "620622\t\t20010817\t54\t20010601\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t2000\tEXTERIOR LIGHTING:HEADLIGHTS\t\t\tINFORMATION CONCERNING VIBRATION OF THE SPRINGER AND DEUCE HEADLIGHT ON 2000 AND EARLY 2001 MODELYEAR VEHICLES.                     *TT",
+   "years": [
+    "2000",
+    "2001"
+   ]
+  },
+  {
+   "raw": "632464\t\t20020716\tM1116\t20010910\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tSPORTSTER\t2000\tENGINE AND ENGINE COOLING:ENGINE\t\t\tSUBJECT REGARDING ENGINE SPROCKET NUT.        *TT",
+   "years": [
+    "2000",
+    "2001"
+   ]
+  },
+  {
+   "raw": "615934\t\t20010202\tM1110\t20001222\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tFLT\t2001\tELECTRICAL SYSTEM\t\t\tSUBJECT REGARDING HIGH CURRENT DRAW ON 2001 FLT MODLES EQUIPPED EFI.           *TT",
+   "years": [
+    "2001"
+   ]
+  },
+  {
+   "raw": "615935\t\t20010202\t53\t20001229\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tFL\t2001\tELECTRICAL SYSTEM:12V/24V/48V BATTERY\t\t\tA CONDITION COULD EXIST ALLOWING THE BATTERY ON 2001 FL FUEL INJECTED MOTORCYCLES TO GRADUALLY DISCHARGE IF THE ENGINE WAS SHUT OFF USING THE RUN / OFF SWITCH ON THE RIGHT HANDLEBAR.    IF SO, THE BATTERY VOLTAGE COULD DROP LOW ENOUGH IN TWO WEEKS TO CREATE A NO START CONDITION.          *TT",
+   "years": [
+    "2001"
+   ]
+  },
+  {
+   "raw": "619834\t\t20010702\tM1108\t20010402\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tSPORTSTER\t2001\tEQUIPMENT:OTHER:LABELS\t\t\tHARLEY-DAVIDSON HAS DETERMINED THAT CERTAIN  MOTORCYCLES WERE MANUFACTURED WITH THE INCORRECT VEHICLE EMISSION CONTROL INFORMATION LABEL.            *TT",
+   "years": [
+    "2001"
+   ]
+  },
+  {
+   "raw": "620618\t\t20010817\t54\t20010601\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t2001\tUNKNOWN OR OTHER\t\t\tINFORMATION ON 2001 MODELS EQUIPPED WITH OPTIONAL SECURITY SYSTEM EXHIBITING KEY FOBS THAT DO NOT FUNCTION PROPERLY.                    *TT",
+   "years": [
+    "2001"
+   ]
+  },
+  {
+   "raw": "620624\t\t20010817\t54\t20010601\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tSOFTAIL\t2001\tVEHICLE SPEED CONTROL:CRUISE CONTROL\t\t\tINFORMATION ON CHANGING THE IDLE SPEED SETTING ON 2001 SOFTAIL EFI VEHICLES.              *TT",
+   "years": [
+    "2001"
+   ]
+  },
+  {
+   "raw": "620625\t\t20010817\t54\t20010601\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tSOFTAIL\t2001\tEQUIPMENT:OTHER:OWNERS/SERVICE/OTHER MANUAL \t\t\tSUBJECT REGARDING 2001 SOFTAIL OWNERS MANUAL CORRECTIONS.                   *TT",
+   "years": [
+    "2001"
+   ]
+  },
+  {
+   "raw": "620626\t\t20010817\t54\t20010601\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tSOFTAIL\t2001\tUNKNOWN OR OTHER\t\t\tINFORMATION ON MISSING LABOR CODES.                     *TT",
+   "years": [
+    "2001"
+   ]
+  },
+  {
+   "raw": "620631\t\t20010817\t54\t20010601\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tXL SERIES\t2001\tELECTRICAL SYSTEM\t\t\tSUBJECT REGARDING 2001 XL ELECTRICAL DIAGNOSTIC MANUAL ERROR.               *TT",
+   "years": [
+    "2001"
+   ]
+  },
+  {
+   "raw": "620642\t\t20010820\t54\t20010601\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tSOFTAIL\t2001\tENGINE AND ENGINE COOLING:ENGINE\t\t\tON SOME VEHICLES, THE POSSIBILITY EXISTS THAT CAM TO CAM TIMING COULD BE INCORRECT AFTER REPLACEMENT CAMSHAFTS ARE ASSEMBLED IN THE SUPPORT PLATE.   SEE THIS INFORMATION REGARDING TC-88 CAMSHAFT REPLACEMENT.                       *TT",
+   "years": [
+    "2001"
+   ]
+  },
+  {
+   "raw": "10003265\t\t20031015\tP57\t20030530\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tFLHTCUI\t2002\tSTRUCTURE:BODY\t\t\tFAT BOY FRONT FENDER ADAPTER KIT SHOULD NOT BE INSTALLED ON 2000 AND LATER FLHTCUI MODELS OR OTHER TOURING MODELS WITH FAIRING LOWERS INSTALLED.      *TT",
+   "years": [
+    "2002",
+    "2001",
+    "2000"
+   ]
+  },
+  {
+   "raw": "626981\t\t20020204\tM1115\t20011109\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t2002\tEXTERIOR LIGHTING:TURN SIGNAL\t\t\tINFORMATION REGARDING TSM/TSSM LIGHT BULB VOLTAGE DETECTION. MOTORCYCLES INVOLVED ALL 2001-2002 MODELS EXCEPT SPORTSTER.    *YH",
+   "years": [
+    "2002",
+    "2001"
+   ]
+  },
+  {
+   "raw": "632460\t\t20020716\tM1122\t20020408\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t2002\tEXTERIOR LIGHTING:TURN SIGNAL\t\t\tSUBJECT REGARDING 2002 FLHRSEI  MODEL TURN SIGNAL BRACKET.        *TT",
+   "years": [
+    "2002"
+   ]
+  },
+  {
+   "raw": "633546\t\t20020923\tM1124\t20020806\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t2002\tVEHICLE SPEED CONTROL:CRUISE CONTROL\t\t\tSOME OWNERS OF 2002 SCREAMIN EAGLE V-RODS HAVE EXPEREINCED A CONDITION WHERE THE IDLE SPEED DROPS BELOW THE RECOMMENDED LIMIT.    *TT",
+   "years": [
+    "2002"
+   ]
+  },
+  {
+   "raw": "10000496\t\t20030228\t1126\t20021101\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tFLHR\t2003\tENGINE AND ENGINE COOLING:ENGINE\t\t\tFLHRSEI AND FXSTDSE BREATHER BAFFLE REPLACEMENT.    *TT",
+   "years": [
+    "2003"
+   ]
+  },
+  {
+   "raw": "10000497\t\t20030228\t1129\t20021122\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t2003\tFUEL SYSTEM, GASOLINE:FUEL INJECTION SYSTEM\t\t\tFLASHING TROUBLE CODES ON 2003 FUEL INJECTED MOTORCYCLES.    *TT",
+   "years": [
+    "2003"
+   ]
+  },
+  {
+   "raw": "10001423\t\t20030505\t1131\t20030207\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tSPORTSTER\t2003\tWHEELS\t\t\tREAR WHEEL SPACER IDENTIFICATION.            *TT",
+   "years": [
+    "2003"
+   ]
+  },
+  {
+   "raw": "10001424\t\t20030505\t1133\t20030304\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tSPORTSTER\t2003\tEQUIPMENT:OTHER:OWNERS/SERVICE/OTHER MANUAL \t\t\tSERVICE MANUAL INCORRECTLY DESCRIBED THE REAR BELT DEFLECTION ADJUSTMENT PROCEDURE.      *SCC",
+   "years": [
+    "2003"
+   ]
+  },
+  {
+   "raw": "10007489\t\t20040628\t58\t20040507\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tWIDE GLIDE\t2004\tFUEL SYSTEM, OTHER:STORAGE:FUEL GAUGE SYSTEM\t\t\tWIRING HARNESSES IN ACCESSORY LED FUEL GAUGES PART NO. 75237-03 WERE MANUFACTUREED IMPROPERLY.  MODEL YEAR UNKNOWN.     *MJ",
+   "years": [
+    "2004",
+    "2003",
+    "2002",
+    "2001"
+   ]
+  },
+  {
+   "raw": "10007490\t\t20040628\t1154\t20040508\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tSPRINGER\t2004\tVEHICLE SPEED CONTROL\t\t\tTHROTTLE/IDLE CABLE GUIDE PRODUCT PROGRAM NO. P10.      *MJ",
+   "years": [
+    "2004"
+   ]
+  },
+  {
+   "raw": "10010329\t\t20041116\t1155\t20040816\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tV-ROD\t2004\tEQUIPMENT:OTHER:LABELS\t\t\tEMISSIONS DECAL REPLACEMENT.  PRODUCT PROGRAM P11.    *TT",
+   "years": [
+    "2004"
+   ]
+  },
+  {
+   "raw": "10016390\t\t20050910\t1142\t20031024\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tTOURING\t2004\tEQUIPMENT:OTHER:OWNERS/SERVICE/OTHER MANUAL \t\t\t2004 SERVICE LITERATURE UPDATE.  HARLEY DAVIDSON SPORTSTER 2004  *SC ",
+   "years": [
+    "2004"
+   ]
+  },
+  {
+   "raw": "10017979\t\t20051212\t1168A\t20051110\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tXL1200R\t2004\tENGINE AND ENGINE COOLING\t\t\tINNER ROCKER COVERS.    *TT",
+   "years": [
+    "2004",
+    "2005",
+    "2006"
+   ]
+  },
+  {
+   "raw": "10017997\t\t20051213\t826\t20041112\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tFXDWGI\t2004\tFUEL SYSTEM, GASOLINE:DELIVERY:HOSES, LINES/PIPING, AND FITTINGS\t\t\tDYNA BRAIDED STAINLESS STEEL FUEL CROSSOVER LINES.    *TT",
+   "years": [
+    "2004",
+    "2005",
+    "2006"
+   ]
+  },
+  {
+   "raw": "10055747\t\t20140715\tHD-TT-426-A\t20140424\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tV-ROD\t2004\tELECTRICAL SYSTEM\t\t\tHARLEY DAVIDSON:  WHEN FUEL PUMP IS INSTALLED, A CONFUSION OF DIAGNOSING HISTORIC DTC, THERE  IS A RISE IN PDI SYSTEM RELAY WARRANTY CLAIMS.                  *PE",
+   "years": [
+    "2004",
+    "2005"
+   ]
+  },
+  {
+   "raw": "10015358\t\t20050714\t836\t20050211\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tTOURING\t2005\tFUEL SYSTEM, GASOLINE:STORAGE:TANK ASSEMBLY\t\t\tUPDATE FITMENT INFORMATION REGARDING THE EFI FUEL TANK FITTING COVER.  HARLEY-DAVIDSON.   *TT",
+   "years": [
+    "2005"
+   ]
+  },
+  {
+   "raw": "10015557\t\t20050728\t0120\t20050624\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tFLHTPI\t2005\tSERVICE BRAKES, HYDRAULIC:ANTILOCK/TRACTION CONTROL/ELECTRONIC LIMITED SLIP\t\t\tANTI-LOCK BRAKE SYSTEM (ABS) BRAKE LINE ROUTING.  SAFETY RECALL 0120.   HARLEY-DAVIDSON 2005 FLHTPI, FLHIP AND FLHPEI MODEL YEAR POLICE AND ESCORT MOTORCYCLES.   *TT",
+   "years": [
+    "2005"
+   ]
+  },
+  {
+   "raw": "10020647\t\t20061208\t1188\t20060616\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tFLHTCSE2\t2005\tINTERIOR LIGHTING\t\t\tTOUR-PAK INTERIOR LIGHT REPLACEMENT.  *KB",
+   "years": [
+    "2005"
+   ]
+  },
+  {
+   "raw": "10056034\t\t20140819\tHD-PA-1022\t20140630\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tV-ROD\t2005\tFUEL SYSTEM, OTHER\t\t\tHARLEY DAVIDSON:  A RETROFIT ASSEMBLY AND KIT HAS BEEN DEVELOPED, BY ENGINEERING, USING CURRENT V ROD FUEL SENDER AND FUEL MODULE, DUE TO PARTS NO LONGER PRODUCED AND RESOURCING OPTIONS ARE EXHAUSTED.  MODEL 2002-2006 V ROD.   *PE",
+   "years": [
+    "2005",
+    "2004"
+   ]
+  },
+  {
+   "raw": "10056035\t\t20140819\tHD-M-1372\t20140603\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tSPORTSTER\t2005\tEQUIPMENT\t\t\tHARLEY-DAVIDSON:   SEE DOCUMENT SEARCH BUTTON FOR OWNER LETTER.  ON SOME MOTORCYCLES, A DEFECT EXIST WITH SOME CHROME HAND CONTROL LEVER KITS HAVING EXCESSIVE CHROME PLATING ON BRAKE LEVERS.  MODEL 2014 SPORTSTER.      *PE",
+   "years": [
+    "2005"
+   ]
+  },
+  {
+   "raw": "10015357\t\t20050714\t840\t20050218\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tVRSCR\t2006\tTIRES\t\t\tRECOMMENDED REPLACEMENT P/N FOR THE FRONT TIRE.    *TT",
+   "years": [
+    "2006"
+   ]
+  },
+  {
+   "raw": "10016496\t\t20050914\t854\t20050823\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tVRSCR\t2006\tSERVICE BRAKES, HYDRAULIC:FOUNDATION COMPONENTS\t\t\tVRSC CHROME FORK SLIDER FITMENT-A TIGHTER DIMENSIONAL TOLERANCE IS REQUIRED TO BE HELD AT THE CALIPER MOUNTING BOSSES ON CHROME FORK SLIDERS.  *SC ",
+   "years": [
+    "2006"
+   ]
+  },
+  {
+   "raw": "10016677\t\t20050927\t852\t20050725\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tDYNA\t2006\tVEHICLE SPEED CONTROL\t\t\tTHROTTLE AND IDLE CABLE FITMENT.    *TT",
+   "years": [
+    "2006"
+   ]
+  },
+  {
+   "raw": "10017976\t\t20051212\t867\t20051027\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tVRSCSE2\t2006\tVEHICLE SPEED CONTROL\t\t\tFITMENT CORRECTION FOR SCREAMIN' EAGLE PRO 50MM EFI THROTTLE BODY KIT.   *TT",
+   "years": [
+    "2006"
+   ]
+  },
+  {
+   "raw": "10023052\t\t20071017\t1212\t20070820\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tFLTRI\t2006\tVISIBILITY:WINDSHIELD\t\t\tHARLEY-DAVIDSON - 2006-07 FLTR/I WINDSHIELD SILKSCREEN REPAIR.    *NJ",
+   "years": [
+    "2006",
+    "2007"
+   ]
+  },
+  {
+   "raw": "10023140\t\t20071030\t1211\t20070913\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tDYNA\t2006\tSUSPENSION\t\t\tHARLEY-DAVIDSON - 2006-2007 DYNA SHOCK SCREW REPAIR.   *NJ                  ",
+   "years": [
+    "2006",
+    "2007"
+   ]
+  },
+  {
+   "raw": "10025364\t\t20080805\tM-1215B\t20080129\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tVRSCA\t2006\tSTEERING\t\t\tSTEERING STEM NUT/WASHER.  THIS BULLETIN IS TO INFORM DEALERS OF UPDATED PARTS AND SERVICE PROCEDURES TO ELIMINATE LOSS OF CLAMP LOAD ON UPPER STEERING STEM NUT.    *PE",
+   "years": [
+    "2006",
+    "2007",
+    "2008"
+   ]
+  },
+  {
+   "raw": "10020283\t\t20060901\t888\t20060716\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tFLTR\t2007\tWHEELS\t\t\tCHANGE IN SOME FLT REAR WHEEL KITS THAT WILL AFFECT THE INSTALLATION OF REAR WHEELS AND DRIVE SPROCKETS.    *TT",
+   "years": [
+    "2007"
+   ]
+  },
+  {
+   "raw": "10020649\t\t20061208\t1195\t20060818\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tFLSTF\t2007\tSTRUCTURE\t\t\tFORK SLIDER COVER PRODUCT PROGRAM 0901.  *KB",
+   "years": [
+    "2007"
+   ]
+  },
+  {
+   "raw": "10023331\t\t20071129\t1210\t20070725\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tFLHPE\t2007\tENGINE AND ENGINE COOLING:ENGINE\t\t\t2007 POLICE VEHICLE AUTOMATIC COMPRESSION RELEASE PRODUCT PROGRAM 0904 (MOTORCYCLES).       *NJ",
+   "years": [
+    "2007"
+   ]
+  },
+  {
+   "raw": "10026281\t\t20081015\tM-1231\t20080926\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tSOFTAIL\t2007\tELECTRICAL SYSTEM:STARTER ASSEMBLY\t\t\tHARLEY DAVIDSON MOTORCYCLE:  THE STARTER FASTENERS MAY LOSE CLAMP LOAD.  THIS CAN CAUSE THE STARTER TO LOOSEN AND LEAD TO POOR GROUND CONTACT RESULTING IN POOR STARTING AS WELL AS POSSIBLE DAMAGE TO STARTER.        *PE",
+   "years": [
+    "2007",
+    "2006"
+   ]
+  },
+  {
+   "raw": "10026802\t\t20081218\tM-1186\t20081030\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tFLSTSC\t2007\tENGINE AND ENGINE COOLING:ENGINE\t\t\tHARLEY-DAVIDSON MOTORCYCLE:  REFINEMENT TO THE ECM CALIBRATION FOR 2007 BIG TWIN MODEL  WILL SMOOTH THE TORQUE CURVE APPLICATION IN A MANNER THAT MINIMIZES HIGH SHOCK LOADS TO DRIVE TRAIN COMPONENTS, WHICH COULD CAUSE ENGINE DAMAGE.      *PE",
+   "years": [
+    "2007"
+   ]
+  },
+  {
+   "raw": "10055746\t\t20140715\tHD-TT-345-C\t20140404\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tTOURING\t2007\tELECTRICAL SYSTEM\t\t\tHARLEY-DAVIDSON:   INFORMATION REFLECTING CHANGE IN SERVICE VENDOR TO CTDI FROM UNITED RADIO. THERE APPEARS  AN ERRATIC OR INTERMITTENT ELECTRICAL OPERATION ON MOTORCYCLES WITH ADVANCED AUDIO SYSTEM.  MODEL 2006-2013 TOURING.         *PE",
+   "years": [
+    "2007",
+    "2008",
+    "2006",
+    "2009",
+    "2010"
+   ]
+  },
+  {
+   "raw": "10025550\t\t20080820\tM-1218\t20080318\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tSOFTAIL\t2008\tWHEELS\t\t\tSERVICE MANUAL SUPPLEMENT (PART NO. 99525-08) 2008 FXDSE2, SPORTSTER, SOFTAIL, AND TOURING MOTORCYCLES.    *PE",
+   "years": [
+    "2008"
+   ]
+  },
+  {
+   "raw": "10026168\t\t20081003\t21-018-08\t20080712\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tTOURING\t2008\tPOWER TRAIN:AUTOMATIC TRANSMISSION\t\t\tCHRYSLER/DODGE/JEEP:  FLASH:DIAGNOSTIC TROUBLE CODE, DTC P0740 OR P1798 AND AUTOMATIC TRANSMISSION SHIFT IMPROVEMENTS 1-2 OR 2-3 COLD SHIFT IMPROVEMENTS.      *PE",
+   "years": [
+    "2008"
+   ]
+  },
+  {
+   "raw": "10032164\t\t20100213\tSB-M-1239\t20090108\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tTOURING\t2008\tEQUIPMENT:ELECTRICAL\t\t\tHARLEY DAVIDSON:  CALIBRATION UPGRADE FOR 2008 TOURING MODELS WITH ABS.  A RECENT REFINEMENT TO THE ABS (ANTI-LOCK BRAKE SYSTEM) CALIBRATION OF 2008 TOURING MODEL MOTORCYCLES ADDS COMPATIBILITY WITH MICHELIN REPLACEMENT TIRES OFFERED BY PARTS AND ACCESSORIES, ACCOMMODATES POLICE USAGE PERFORMANCE REQUIREMENTS AND PERMITS RE-USE OF HYDRAULIC CONTROL UNIT (HCU) IF ELECTRICAL CONTROL UNIT (ECU) REPLACEMENT IS REQUIRED.          *PE",
+   "years": [
+    "2008"
+   ]
+  },
+  {
+   "raw": "10055755\t\t20140715\tHD-M-1365\t20140407\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tSPORTSTER\t2008\tSERVICE BRAKES, HYDRAULIC:PEDALS AND LINKAGES\t\t\tHARLEY DAVIDSON:  INFORMATION REGARDING A KIT THAT IS AVAILABLE TO REPLACE AN INCORRECTLY MANUFACTURED BRAKE PEDAL.  MODEL 2014 SPORTSTER.",
+   "years": [
+    "2008"
+   ]
+  },
+  {
+   "raw": "10027004\t\t20090107\tM-1230-A\t20081029\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tFLHTCUTG\t2009\tEQUIPMENT ADAPTIVE/MOBILITY\t\t\tHARLEY DAVIDSON MOTORCYCLE: TRI GLIDE MODELS PALLETS MUST BE MOVED WITH A FORKLIFT UTILIZING 54\" (1372 MM) OR LONGER FORKS. REQUIREMENT HAS NOT CHANGED SINCE THE INTRODUCTION OF RETURNABLE PALLETS.     *PE",
+   "years": [
+    "2009"
+   ]
+  },
+  {
+   "raw": "10032371\t\t20100313\tSB-M-1238\t20081218\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tFXDF\t2009\tSTRUCTURE:MOTORCYCLE:KICKSTAND/CENTER STAND\t\t\tHARLEY DAVIDSON:  JIFFY STAND SPRING ANCHOR SAFETY RECALL 0137.  A CONDITION AFFECTING THE MOTORCYCLE SAFETY EXISTS ON CERTAIN MODEL YEAR DYNA FXD, FXDF, FXDC, FXDL, FXDB, MOTORCYCLES.  THESE MOTORCYCLES HAVE A JIFFY STAND SPRING ANCHOR PART NO. 47318-98, THAT MAY HAVE BEEN MADE WITH A DEFECTIVE WELD THAT MAY ALLOW THE JIFFY STAND ASSEMBLY TO NOT RETRACT AS INTENDED.             *PE",
+   "years": [
+    "2009"
+   ]
+  },
+  {
+   "raw": "10032468\t\t20100329\tSB-955\t20091009\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tTOURING\t2010\tSTRUCTURE\t\t\tHARLEY DAVIDSON:  KITS (50378-07A, 50379-00A AND 50789-99B) RECENTLY UPDATED TO FIT 2010 MODELS AND WERE INTENDED TO RETROFIT BACK.  HOWEVER A COMPONENT REQUIRED FOR INSTALLATION ON 2009 AND EARLIER MODELS WAS OMITTED FROM 50378-07A AND 50379-00A.     *PE",
+   "years": [
+    "2010"
+   ]
+  },
+  {
+   "raw": "10032469\t\t20100329\tSB-956\t20091013\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tTOURING\t2010\tSTRUCTURE:MOTORCYCLE:KICKSTAND/CENTER STAND\t\t\tHARLEY DAVIDSON:  JAM NUT SERVICE KIT FOR CHROME CENTER STAND 91573-09.   THE CATALOG FITMENT FOR THE CHROME CENTER STAND INDICATES THAT THE PART FITS 09-LATER TOURING MODELS (EXCEPT TRIKE) WITH ORIGINAL EQUIPMENT OR PROFILE LOW SUSPENSION.         *PE",
+   "years": [
+    "2010",
+    "2009"
+   ]
+  },
+  {
+   "raw": "10032470\t\t20100329\tSB-M-1261\t20091001\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tFLHX\t2010\tEXTERIOR LIGHTING:TAIL LIGHTS\t\t\tHARLEY DAVIDSON:  THE REAR LIGHTING HARNESS AND ANTENNA CABLE ROUTING IS DIFFERENT FOR 2010 FLHX AND FLTRX MODELS AS COMPARED TO PREVIOUS MODELS.  HARNESS AND ANTENNA CABLE ARE ROUTED OUTSIDE THE REAR FRAME DOWNTUBE.  DO NOT CHANGE THIS ROUTING.        *PE",
+   "years": [
+    "2010"
+   ]
+  },
+  {
+   "raw": "10032782\t\t20100524\tSB-M-1264\t20091211\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tTOURING\t2010\tFUEL SYSTEM, GASOLINE:STORAGE:TANK ASSEMBLY:MOUNTING\t\t\tHARLEY DAVIDSON:  FUEL TANK MOUNT SAFETY RECALL 0141.  THE POPULATION DESCRIBED HAVE FUEL TANK FRONT MOUNTS WHICH MAY DISTORT IN REACTION TO SEVERE FRAME DAMAGE FROM A FRONTAL COLLISION IN A MANNER THAT MAY CAUSE A FUEL LEAK AT THE WELD OF THE FRONT BRACKET TO THE TUNNEL.          *PE",
+   "years": [
+    "2010",
+    "2009"
+   ]
+  },
+  {
+   "raw": "10055297\t\t20140506\tSB-M-1322\t20120403\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tSOFTAIL\t2010\tEQUIPMENT ADAPTIVE/MOBILITY\t\t\tHARLEY DAVIDSON MC:  INFORMATION PROVIDED REGARDING THE UNSECURED ATTACHMENT OF SADDLEBAGS ON SOME MOTORCYCLE.  MODEL 2012 DYNA FLD, 2010-2012 SOFTAIL CVO.                *PE",
+   "years": [
+    "2010",
+    "2012",
+    "2011"
+   ]
+  },
+  {
+   "raw": "10055753\t\t20140715\tHD-1019\t20140328\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tTOURING\t2010\tELECTRICAL SYSTEM:WIRING\t\t\tHARLEY DAVIDSON:  THE 7\" ELECTRA GLO LIGHT RINGS HAVE WIRING THAT IS TOO SHORT TO BE PROPERLY INSTALLED ON SOME MODELS.         *PE",
+   "years": [
+    "2010"
+   ]
+  },
+  {
+   "raw": "10056038\t\t20140822\tHD-TT-437\t20140624\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tTOURING\t2010\tVISIBILITY:WINDSHIELD\t\t\tHARLEY DAVIDSON:   INFORMATION PROVIDED REGARDING THE REPLACEMENT AND INSTALLATION FOR WINDSHIELDS, UNDER WARRANTY, TO BE REPLACE DUE TO SHARP CUTTING TOOL DAMAGE AND CRACKS AND/OR SCRATCHES WHEN INSTALLING WINDSHIELD.  MODEL 2014 TOURING.            *PE",
+   "years": [
+    "2010"
+   ]
+  },
+  {
+   "raw": "10055749\t\t20140715\tHD-TT-434\t20140414\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tSOFTAIL\t2011\tEXTERIOR LIGHTING:HEADLIGHTS\t\t\tHARLEY DAVIDSON:   INFORMATION REGARDING DAYMAKER HEADLAMP EXPERIENCING LOWER CURRENT ON LED HEADLAMP COMPARED TO HALOGEN HEADLAMP.  MODEL 2011-13 SOFTAIL, 2012-13 DYNA.             *PE",
+   "years": [
+    "2011",
+    "2012"
+   ]
+  },
+  {
+   "raw": "10055756\t\t20140715\tHD-M-1366\t20140408\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tSOFTAIL\t2012\tEQUIPMENT\t\t\tHARLEY DAVIDSON:  INFORMATION REGARDING THE EFFORTS OF RETRIEVING THE VOLTAGE REGULATOR KITS 0912, IN THE U.S.             *PE",
+   "years": [
+    "2012",
+    "2010",
+    "2008",
+    "2009"
+   ]
+  },
+  {
+   "raw": "10055790\t\t20140718\tHD-M-1368\t20140416\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tFLTRXSE\t2012\tVEHICLE SPEED CONTROL\t\t\tHARLEY DAVIDSON:  SEE DOCUMENT SEARCH BUTTON FOR OWNER LETTER.  THE SPEEDOMETER, ON SOME MOTORCYCLES, FAILS TO MEET THE REQUIRED OFFICIAL MEXICAN STANDARD BY DISPLAYING MPH/MILES INSTEAD OF KPH/KILOMETERS.        *PE",
+   "years": [
+    "2012",
+    "2013",
+    "2014",
+    "2009",
+    "2010",
+    "2011"
+   ]
+  },
+  {
+   "raw": "10056043\t\t20140823\tSB-M-1374\t20140618\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tSOFTAIL\t2012\tFUEL SYSTEM, GASOLINE:DELIVERY:FUEL PUMP\t\t\tHARLEY DAVIDSON:   FUEL PUMP WERE FOUND TO NOT HAVE PROBLEMS WITH STARING OR DRIVABILITY ISSUES, AFTER BEING RETURNED TO MANUFACTURER AND DIAGNOSIS DURING PDI.  MODEL 2013-14 SOFTAIL.  *PE",
+   "years": [
+    "2012"
+   ]
+  },
+  {
+   "raw": "10055744\t\t20140714\tSB-M-1369\t20140416\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tFXSB\t2013\tFUEL SYSTEM, OTHER:STORAGE:FUEL GAUGE SYSTEM\t\t\tHARLEY DAVIDSON:  SEE DOCUMENT SEARCH BUTTON FOR OWNER LETTER.   MOTORCYCLE RAN OUT OF FUEL DUE TO AN INACCURATE READING OF FUEL GAUGE, CAUSING ENGINE TO STOP AND STALL, UNEXPECTEDLY,  LEADING TO A CRASH.    *PE",
+   "years": [
+    "2013",
+    "2014"
+   ]
+  },
+  {
+   "raw": "10055752\t\t20140715\tHD-1001-A\t20140425\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tFLD\t2013\tEQUIPMENT\t\t\tHARLEY DAVIDSON:  INFORMATION ON OBTAINING A REFURBISHED COMPONENT, IF OUT OF WARRANTY REPAIR PROCESS HAS EXPIRED, FOR BOOM BOX AUDIO SYSTEM.                     *PE",
+   "years": [
+    "2013"
+   ]
+  },
+  {
+   "raw": "10056272\t\t20141018\tSB-M-1339-A\t20130624\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tTRIKE\t2013\tSERVICE BRAKES, HYDRAULIC:FOUNDATION COMPONENTS:DISC:ROTOR\t\t\tHARLEY DAVIDSON MC:  A CHANGE IN ROTOR MATERIAL FROM STEEL TO GRAY CAST IRON MAY REDUCE CERTAIN BRAKE NOISE, WHICH CAN BE CAUSED FROM MANY VARIABLES.  MODEL 2009-2013 TRIKE.    *PE",
+   "years": [
+    "2013",
+    "2014"
+   ]
+  },
+  {
+   "raw": "10055748\t\t20140715\tHD-TT-433\t20140403\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tFLHP\t2014\tFUEL SYSTEM, GASOLINE:STORAGE:TANK ASSEMBLY:FILLER PIPE AND CAP\t\t\tHARLEY-DAVIDSON:   UPDATED INFORMATION REGARDING LEAKAGE OF COOLANT, WHEN MOTORCYCLE WAS DELIVERED, AT BOTTOM OF CRATE, DUE TO INSTALLATION OF FUEL CAP.          *PE",
+   "years": [
+    "2014"
+   ]
+  },
+  {
+   "raw": "10055750\t\t20140715\tHD-TT-435\t20140415\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tFLHTCU\t2014\tEQUIPMENT\t\t\tHARLEY DAVIDSON:  INFORMATION REGARDING THE DIFFERENCE BETWEEN THE  ACCESS PANEL ON TWIN COOLED MODELS THAN THE ACCESS PANEL ON THE AIR COOLED MODELS.               *PE",
+   "years": [
+    "2014"
+   ]
+  },
+  {
+   "raw": "10055751\t\t20140715\tHD-912-A\t20140425\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tFLHP\t2014\tEQUIPMENT\t\t\tHARLEY DAVIDSON:  IN THE EVENT OF FAILURE OR DAMAGE, AFTER WARRANTY HAS EXPIRED,  A REFURBISHED COMPONENT (ADVANCED AUDIO SYSTEM) MAY BE OBTAINED, BY AN OUT OF WARRANTY REPAIR PROCESS.                 *PE",
+   "years": [
+    "2014"
+   ]
+  },
+  {
+   "raw": "10055754\t\t20140715\tHD-M-1399-A\t20130624\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tTRIKE\t2014\tSERVICE BRAKES\t\t\tHARLEY-DAVIDSON:  INFORMATION PROVIDED REGARDING THE REPLACEMENT OF REAR BRAKE ROTORS FROM STEEL TO GRAY CAST IRON TO REDUCE BRAKE NOISE.  MODEL 2009-13 TRIKE.     *PE",
+   "years": [
+    "2014"
+   ]
+  },
+  {
+   "raw": "10055789\t\t20140718\tHD-M-1367\t20140409\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tTRIKE\t2014\tPARKING BRAKE\t\t\tHARLEY DAVIDSON:  A CORRECTION, TO SERVICE MANUAL, REGARDING THE DIAGNOSTIC PROCEDURES FOR THE PARKING BRAKE LAMP.  MODEL 2014 TRIKE.              *PE",
+   "years": [
+    "2014"
+   ]
+  },
+  {
+   "raw": "10055876\t\t20140802\tTT-432\t20140210\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tXL SPORTSTER\t2014\tELECTRICAL SYSTEM\t\t\tHARLEY DAVIDSON:  DUE TO A LOOSE CONNECTION OF THE OIL PRESSURE SWITCH, THE  OIL PRESSURE INDICATOR LAMP FAILS TO ILLUMINATE WHEN IGNITION IS ON.  ALL MODEL 2014.        *PE",
+   "years": [
+    "2014"
+   ]
+  },
+  {
+   "raw": "10056032\t\t20140818\tHD-TT-436\t20140610\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tXL SPORTSTER\t2014\tELECTRICAL SYSTEM\t\t\tHARLEY DAVIDSON:   EVEN THOUGH VEHICLE SPEED SENSORS (VSS) ARE BEING REPLACED DUE TO CIRCUIT PROBLEMS AND ARE INOPERATIVE, ON SOME MOTORCYCLES, THEY ARE BEING TESTED AND COMING BACK WITH NO TROUBLE.       *PE",
+   "years": [
+    "2014",
+    "2012"
+   ]
+  },
   {
-   "raw": "40007\t\t19951101\tCAMP/M1044\t19940601\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1994\tENGINE AND ENGINE COOLING:ENGINE\t\t\t HARLEY DAVIDSON HAS LEARNED THAT HTE PRIMARY CHAINS USED IN PRODUCTION ON A NUMBER OF 1994 1340 CC SOFTAIL AND DYNA MODEL VEHICLES MAY HAVE EXPERIENCED SOME PREMATURE WEAR.  THE ROLLERS OF THESE CHAINS HAVE BEEN FOUND TO HAVE A HARDNESS THAT IS SUBSTANTIALLY LOWER THAN THAT REQUIRED FOR PROPER PERFORMANCE UNDER EXISTING CONDITIONS.  TO CORRECT THIS CONDITION, HARLEY DAVIDSON HAS ELECTED TO REPLACE THE PRIMARY CHAINS OF AFFECTED VEHICLES.   *TW"
+   "raw": "10000006\t\t20030207\t52\t20021203\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tPARKING BRAKE\t\t\tSIDECAR PARKING BRAKE KIT UPDATE FOR ALL TOURING MODELS BUILT AFTER 05/06/2002.    *TT",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "54210\t\t19980330\t97072268071\t19970722\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tDYNA\t1997\tVISIBILITY:POWER WINDOW DEVICES AND CONTROLS\t\t\tSUBJECT PERTAINING TO REPORTED ALARM MODULE FAILURES.   *YC"
+   "raw": "10001449\t\t20030506\t1132\t20030219\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tENGINE AND ENGINE COOLING:ENGINE\t\t\tCYLINDER HEAD TORQUE PROCEDURE UPDATE.             *TT",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "600139\t\t19980427\tPM105\t19980224\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1998\tSTRUCTURE\t\t\tAIR SPRING GUARD INSTALLATION.    *YC"
+   "raw": "10002201\t\t20030815\t1135\t20030408\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tELECTRICAL SYSTEM:IGNITION:SWITCH\t\t\tAN ISSUE WITH THE IGNITION SWITCH COVER NOT STAYING IN THE CLOSED POSITION ON CERTAIN VEHICLES FEATURING A FUEL TANK CONSOLE MOUNTED IGNITION SWITCH.   2003 ROAD KING (ALL MODELS), SOFTAIL (ALL MODELS), FXDWG, AND FXDP MODELS.       *TT",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "600139\t\t19980427\tPM105\t19980224\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1997\tSTRUCTURE\t\t\tAIR SPRING GUARD INSTALLATION.    *YC"
+   "raw": "10002248\t\t20030819\t1134\t20030331\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tSCREAMIN EAGLE\t9999\tENGINE AND ENGINE COOLING:ENGINE\t\t\t2003 SCREAMIN' EAGLE FLHRSEI2 MODEL MOTORCYCLES MAY BE EXPERIENCING LOW POWER LEVELS.  HARLEY-DAVIDSON HAS ELECTED TO UPGRADE THE ECM (ENGINE CONTROL MODULE) CALIBRATION OF ALL AFFECTED MOTORCYCLES.     *TT",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "600140\t\t19980427\tP39\t19970210\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tENGINE AND ENGINE COOLING:EXHAUST SYSTEM\t\t\tSOME SOFTTAIL DUAL EXHAUST SYSTEMS HAVE BEEN MANUFACTURED WITHOUT THE PROPER CLEARANCE FOR THE SHIFT LINKAGE.    *YC"
+   "raw": "10003266\t\t20031015\t768\t20030502\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tEQUIPMENT\t\t\tSOME SOFTAIL PASSENGER FOOTBOARD KITS MAY NOT FULLY FOLD UP WITH SELECT ACCESSORY FOOTBOARD INSERT KITS DUE TO VARIATION IN MANUFACTURING TOLERANCES.  WHEN IT DOES EXIST, THE FOOTBOARD INSERT MAY CONTACT THE FOOTBOARD SUPPORT IN THE LAST PORTION OF TRAVEL . THE CUSTOMER MAY BE ENTITLED TO A REPLACEMENT FOOTBOARD SUPPORT BRACKET AND POSSIBLY A REPLACEMENT FOOTBOARD INSERT IF THE EXISTING INSERT WAS MARRED.     *TT",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "600141\t\t19980427\t98838A\t19970625\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tFXDWG\t9999\tVISIBILITY\t\t\tPROVIDED INFORMATION FOR MOUNTING DETACHABLE WINDSHIELD KITS.     *YC"
+   "raw": "10004548\t\t20031219\tM1141A\t20031030\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tFUEL SYSTEM, GASOLINE:DELIVERY:HOSES, LINES/PIPING, AND FITTINGS\t\t\tFUEL MODULE FLANGE REPLACEMENT (PRODUCT PROGRAM NO. PP8 - UPDATE).   2003 AND EARLY 2004 VRSC MODELS.     *TT",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "600142\tM1066\t19980427\tM1066A\t19970718\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tFUEL SYSTEM, GASOLINE:FUEL INJECTION SYSTEM\t\t\tUPDATED INFORMATION ON ELECTRONIC FUEL INJECTION.   *YC"
+   "raw": "10004613\t\t20031224\tM1143\t20031111\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tENGINE AND ENGINE COOLING:ENGINE\t\t\t2004 SPORTSTER OIL TANK VENT HOSE ROUTING PRODUCT PROGRAM NO. PP9.            *TT",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "600143\t\t19980427\tM1068\t19970926\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1994\tTIRES\t\t\tINFORMATION ON TIRE AND RIM IDENTIFICATION.   *YC"
+   "raw": "10023053\tSB-919B\t20071017\t919\t20090402\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tXL SERIES\t9999\tSTRUCTURE:FRAME AND MEMBERS\t\t\tHARLEY-DAVIDSON - 2004 - 2007 XL FRAME PART NUMBER CHANGES (SPECIFIC MODELS UNKNOWN).     *NJ   UPDATED 7/16/09.    *PE",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "600143\t\t19980427\tM1068\t19970926\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1997\tTIRES\t\t\tINFORMATION ON TIRE AND RIM IDENTIFICATION.   *YC"
+   "raw": "10023055\t\t20071017\t920\t20070823\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tVISIBILITY:WINDSHIELD WIPER/WASHER:SWITCH/WIRING\t\t\tHARLEY-DAVIDSON - ILLUMINATED WINDSHIELD MOLDING KIT (P/N 57335-08) INTERNAL WIRING ERROR. (MODEL YEAR UNKNOWN)      *NJ",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "600143\t\t19980427\tM1068\t19970926\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1983\tTIRES\t\t\tINFORMATION ON TIRE AND RIM IDENTIFICATION.   *YC"
+   "raw": "10023056\t\t20071017\t64\t20070803\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tVISIBILITY:WINDSHIELD\t\t\tWINDSHIELD CLAMP (FROM KITS 57015-06, 57016-06, 57177-05, 57211-05, 57300-06, 57301-06, 58346-06, 58347-06, 58348-06, 58387-06, 58413-06, AND 58444-06)   HARLEY-DAVIDSON.        *NJ",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "600143\t\t19980427\tM1068\t19970926\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1984\tTIRES\t\t\tINFORMATION ON TIRE AND RIM IDENTIFICATION.   *YC"
+   "raw": "10026262\t\t20081010\t939\t20080916\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tSCREAMIN EAGLE\t9999\tEQUIPMENT:OTHER:OWNERS/SERVICE/OTHER MANUAL \t\t\tHARLEY DAVIDSON MOTORCYCLES:  AN INCORRECT SCREW WAS USED IN THE PACKAGING OF 29299-08, SCREAMIN EAGLE HEAVY BREATHER KIT.      *PE",
+   "years": [
+    "9999",
+    "2000"
+   ]
   },
   {
-   "raw": "600143\t\t19980427\tM1068\t19970926\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1995\tTIRES\t\t\tINFORMATION ON TIRE AND RIM IDENTIFICATION.   *YC"
+   "raw": "10027024\t\t20090107\t944\t20081031\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tAIR CLEANER\t9999\tEQUIPMENT\t\t\tHARLEY DAVIDSON MOTORCYCLE: HAVE REVISED BREATHER PLUG PARTS TO IMPROVE THE SEALING CHARACTERISTICS.  OCCASIONALLY BREATHER PLUG WILL HAVE ISSUES  WITH INADEQUATE SEALING OF THE BREATHER PLUG TO THE BACK PLATE.        *PE",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "600143\t\t19980427\tM1068\t19970926\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1996\tTIRES\t\t\tINFORMATION ON TIRE AND RIM IDENTIFICATION.   *YC"
+   "raw": "10030773\t\t20091201\tSB-M-1234\t20081205\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tSCREAMIN EAGLE\t9999\tUNKNOWN OR OTHER\t\t\tHARLEY DAVIDSON MOTORCYCLE:  FLYWHEEL END PLAY SPECIFICATIONS WERE CHANGED FROM 0.003-0.010 IN. (0.076-0.254MM) TO 0.003-0.013 IN. (0.076-0.330MM).  SPOKE TORQUE HAS CHANGED TO 55 IN-LBS (6.2 NM) ON ALL SPOKE WHEELS. USE SPOKE TORQUE WRENCH (HD-48985) WHEN CHECKING SPOKE TENSION.                 *PE",
+   "years": [
+    "9999",
+    "2009"
+   ]
   },
   {
-   "raw": "600143\t\t19980427\tM1068\t19970926\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1980\tTIRES\t\t\tINFORMATION ON TIRE AND RIM IDENTIFICATION.   *YC"
+   "raw": "10032652\t\t20100423\tSB-M-1220\t20081208\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tFXSTC\t9999\tENGINE AND ENGINE COOLING:ENGINE\t\t\tHARLEY DAVIDSON:  ENGINE IDLE TEMPERATURE MANAGEMENT SYSTEM. THE CALIBRATION OFFERS LIMITED REAR CYLINDER COOLING WITH THE MOTORCYCLE STOPPED WHILE THE ENGINE IS LEFT AT IDLE ONCE THE TEMPERATURE THRESHOLD IS EXCEEDED. MODELS 2007-08 DYNA AND SOFTAIL (FXD, FXDC, FXDL, FXDWG, FXDB, FXDF, FXDSE, FXDSE, FXST, FSXTB, FXSTC, FXSTD, FXCW, FXCWC, FLST, FLSTC, FLSTF, FLSTN, FLSTSB, FLSTSC, FXSTSSE AND FXSTSSE); 2009 DYNA AND SOFTAIL (FLST, FLSTC, FLSTF, FLSTN, FLSTSB, FXCW, FXCWC, FXST, FXSTB, FXSTC, FXD, FXDB, FXDC, FXDF, AND FXDL).        *PE",
+   "years": [
+    "9999",
+    "2007",
+    "2008",
+    "2009"
+   ]
   },
   {
-   "raw": "600143\t\t19980427\tM1068\t19970926\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1998\tTIRES\t\t\tINFORMATION ON TIRE AND RIM IDENTIFICATION.   *YC"
+   "raw": "10032907\t\t20100611\tSB-M-1265\t20100122\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tSEATS:MOTORCYCLE\t\t\tHARLEY DAVIDSON: TOURING MODELS SEAT RUNNING CHANGE.   INFORM DEALERS ABOUT THE RUNNING CHANGE OF SEAT, BACKREST AND SEAT STRAP AND THEIR PART NUMBERS.  THE NEW LOWER SEAT IS BEING INTRODUCED TO ACCOMMODATE CUSTOMER REQUESTS.  MODELS INCLUDE FLHTC, FLHTCU, FLHTK AND FLHTCUTG.        *PE",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "600143\t\t19980427\tM1068\t19970926\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1986\tTIRES\t\t\tINFORMATION ON TIRE AND RIM IDENTIFICATION.   *YC"
+   "raw": "10054214\t\t20140103\tSB-M-1357-A\t20131210\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tFUEL SYSTEM, GASOLINE:STORAGE:TANK ASSEMBLY:FILLER PIPE AND CAP\t\t\tHARLEY-DAVIDSON:  IMPROVEMENT TO ELIMINATE DEFORMATION OF PRESSURE CAP PORTION OF FILL NECK WHILE UNDER THERMAL LOADS AND CAUSES PRESSURE CAP TO NOT SEAL PROPERLY.  MODEL 2014 TWIN COOLED MC.        *PE",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "600143\t\t19980427\tM1068\t19970926\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1987\tTIRES\t\t\tINFORMATION ON TIRE AND RIM IDENTIFICATION.   *YC"
+   "raw": "10054735\t\t20140220\tSB-0916\t20131210\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tENGINE\t\t\tHARLEY-DAVIDSON: INFORMATION CONCERNING AN IMPROVEMENT THAT WILL ELIMINATE DEFORMATION OF PRESSURE CAP PORTION OF FILL NECK WHILE UNDER THERMAL LOADS WHICH CAN CAUSE THE PRESSURE CAP NOT TO SEAL PROPERLY.  MODEL 2014 TWIN COOLED MC.  *JS",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "600143\t\t19980427\tM1068\t19970926\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1988\tTIRES\t\t\tINFORMATION ON TIRE AND RIM IDENTIFICATION.   *YC"
+   "raw": "10054736\t\t20140221\tSB-M-1358\t20131220\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tELECTRICAL SYSTEM:HORN\t\t\tHARLEY-DAVIDSON: INFORMATION CONCERNING THE DURABILITY ISSUE WITH THE HORN BUTTON WHEN EXPOSED TO THE DUTY CYCLE OF THE INDIA MARKET. MODEL SPORTSTER MOTORCYCLE. *JS",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "600143\t\t19980427\tM1068\t19970926\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1989\tTIRES\t\t\tINFORMATION ON TIRE AND RIM IDENTIFICATION.   *YC"
+   "raw": "10055878\t\t20140802\tSB-M-1360\t20140214\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tELECTRICAL SYSTEM:SOFTWARE\t\t\tHARLEY DAVIDSON:  ON SOME MOTORCYCLES, A NEW SOFTWARE IS REQUIRED TO UPDATE ELECTRONIC CONTROL MODULE (ECM), OR WILL LOCK UP WITH NO OPTION OF RECOVERY, IF USING AN OBSOLETE SOFTWARE VERSION.      *PE",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "600143\t\t19980427\tM1068\t19970926\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1990\tTIRES\t\t\tINFORMATION ON TIRE AND RIM IDENTIFICATION.   *YC"
+   "raw": "10055880\t\t20140802\tSB-M-1344-A\t20140214\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tEQUIPMENT\t\t\tHARLEY DAVIDSON:  INFORMATION REGARDING UPDATE AND SERVICE BOOM! BOX AUDIO INFOTAINMENT SYSTEMS AND SOFTWARE REVISIONS FOR SOME MOTORCYCLES.            *PE",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "600143\t\t19980427\tM1068\t19970926\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1991\tTIRES\t\t\tINFORMATION ON TIRE AND RIM IDENTIFICATION.   *YC"
+   "raw": "10055881\tSB-M-1361-A\t20140802\tSB-M-1361\t20140501\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tEQUIPMENT ADAPTIVE/MOBILITY\t\t\tHARLEY DAVIDSON:  INFORMATION REGARDING THE INITIAL CARE PROGRAM FOR STREET MODELS AND MONITOR REPAIR TRENDS ON SIGNIFICANT COMPONENTS AND PROVIDE RAPID RESOLUTION.         *PE    UPDATED 8/22/14.     *PE",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "600143\t\t19980427\tM1068\t19970926\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1992\tTIRES\t\t\tINFORMATION ON TIRE AND RIM IDENTIFICATION.   *YC"
+   "raw": "10056033\t\t20140818\tHD-M-1373-A\t20140618\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tSERVICE BRAKES, AIR:ANTILOCK\t\t\tHARLEY DAVIDSON:   SEE DOCUMENT SEARCH BUTTON FOR OWNER LETTER.  DURING ASSEMBLY,  BETWEEN FUEL TANK AND FRAME, FRONT ABS BRAKE LINE CAN BECOME PINCHED AND IF UNDETECTED CAN CAUSE FRONT BRAKE FLUID PRESSURE TO INCREASE AND WHEEL TO LOCK UP.  MODEL 2014 TOURING.    *PE",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "600143\t\t19980427\tM1068\t19970926\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1993\tTIRES\t\t\tINFORMATION ON TIRE AND RIM IDENTIFICATION.   *YC"
+   "raw": "10056039\t\t20140822\tHD-PA-1020\t20140514\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tSTEERING: STEERING WHEEL/HANDLE BAR\t\t\tHARLEY DAVIDSON:   PROVIDED INFORMATION REGARDING THE AVAILABILITY AND INSTALLATION OF AN UPDATED VERSION OF HANDLEBAR REQUIREMENTS. *PE ",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "600143\t\t19980427\tM1068\t19970926\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1981\tTIRES\t\t\tINFORMATION ON TIRE AND RIM IDENTIFICATION.   *YC"
+   "raw": "10056041\t\t20140823\tHD-PA-1021\t20140514\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tEQUIPMENT\t\t\tHARLEY DAVIDSON:   A NEW 4 POINT DOCKING HARDWARE KIT, WITH CHANGES TO DESIGN, REPLACES THE OLD KIT HARDWARE KIT, IS NOW AVAILABLE FOR SOME MOTORCYCLES.     *PE",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "600143\t\t19980427\tM1068\t19970926\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1985\tTIRES\t\t\tINFORMATION ON TIRE AND RIM IDENTIFICATION.   *YC"
+   "raw": "10056042\t\t20140823\tSB-M-1371\t20140528\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tELECTRICAL SYSTEM:SOFTWARE\t\t\tHARLEY DAVIDSON:   THE NAVIGATION MAP DATABASE, IN SOME MOTORCYCLES, HAS BEEN UPDATED.      *PE",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "600143\t\t19980427\tM1068\t19970926\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1982\tTIRES\t\t\tINFORMATION ON TIRE AND RIM IDENTIFICATION.   *YC"
+   "raw": "10056045\t\t20140823\tSB-M-1370\t20140506\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tEQUIPMENT:ELECTRICAL:NAVIGATIONAL SYSTEM(GLOBAL POSITIONING SYSTEM)\t\t\tHARLEY DAVIDSON:  ON THE BOOM! BOX AUDIO SYSTEM NAVIGATION DATABASE, INACCURATE GLOBAL POSITIONING SYSTEM (GPS) INFORMATION IS BEING PROVIDED.     *PE",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "600144\t\t19980427\t46\t19971001\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tUNKNOWN OR OTHER\t\t\tVARIOUS TECHNICAL TIPS FOR MOTORCYCLES.   *YC"
+   "raw": "600140\t\t19980427\tP39\t19970210\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tENGINE AND ENGINE COOLING:EXHAUST SYSTEM\t\t\tSOME SOFTTAIL DUAL EXHAUST SYSTEMS HAVE BEEN MANUFACTURED WITHOUT THE PROPER CLEARANCE FOR THE SHIFT LINKAGE.    *YC",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "600144\t\t19980427\t46\t19971001\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tXL SERIES\t9999\tUNKNOWN OR OTHER\t\t\tVARIOUS TECHNICAL TIPS FOR MOTORCYCLES.   *YC"
+   "raw": "600141\t\t19980427\t98838A\t19970625\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tFXDWG\t9999\tVISIBILITY\t\t\tPROVIDED INFORMATION FOR MOUNTING DETACHABLE WINDSHIELD KITS.     *YC",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "600144\t\t19980427\t46\t19971001\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tFLHT\t9999\tUNKNOWN OR OTHER\t\t\tVARIOUS TECHNICAL TIPS FOR MOTORCYCLES.   *YC"
+   "raw": "600142\tM1066\t19980427\tM1066A\t19970718\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tFUEL SYSTEM, GASOLINE:FUEL INJECTION SYSTEM\t\t\tUPDATED INFORMATION ON ELECTRONIC FUEL INJECTION.   *YC",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "601978\t\t19980901\t980515-P-38A\t19980515\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tELECTRICAL SYSTEM:12V/24V/48V BATTERY\t\t\tINFORMATION PERTAINING TO MAINTAINING INVENTORY SHELF-LIFE FOR MAINTENANCE-FREE BATTERIES.    *YC"
+   "raw": "600144\t\t19980427\t46\t19971001\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tUNKNOWN OR OTHER\t\t\tVARIOUS TECHNICAL TIPS FOR MOTORCYCLES.   *YC",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "602083\t\t19980914\t98051298P-43\t19980512\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tTIRES\t\t\tINFORMATION ON SOFTTAIL WIDE TIRE KIT.    *YC"
+   "raw": "601978\t\t19980901\t980515-P-38A\t19980515\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tELECTRICAL SYSTEM:12V/24V/48V BATTERY\t\t\tINFORMATION PERTAINING TO MAINTAINING INVENTORY SHELF-LIFE FOR MAINTENANCE-FREE BATTERIES.    *YC",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "602490\t\t19981105\t980223980223\t19980223\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1998\tSEAT BELTS\t\t\tINFORMATION AND PROCEDURES ON ROAD ZEPPELIN SEATS AND BACKRESTS.    *YC"
+   "raw": "602083\t\t19980914\t98051298P-43\t19980512\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tTIRES\t\t\tINFORMATION ON SOFTTAIL WIDE TIRE KIT.    *YC",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "603271\t\t19990216\tM-1073A\t19981012\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1998\tENGINE AND ENGINE COOLING:ENGINE\t\t\tEXPERIENCING EXCESSIVE RATTLE ASSOCIATED WITH SOME TOUR - PAK LID GASKET MODIFICATION.    *YC"
+   "raw": "603297\t\t19990217\tP-44\t19981005\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tSCREAMIN EAGLE\t9999\tSTRUCTURE:BODY\t\t\tINFORMATION REGARDING IGNITION MODULES AND PERFORMANCE COIL KITS.    *YC",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "603271\t\t19990216\tM-1073A\t19981012\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1997\tENGINE AND ENGINE COOLING:ENGINE\t\t\tEXPERIENCING EXCESSIVE RATTLE ASSOCIATED WITH SOME TOUR - PAK LID GASKET MODIFICATION.    *YC"
+   "raw": "603397\t\t19990219\tW-126\t19980715\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tSEATS\t\t\tIMPORTANT INFORMATION ON ( BOTH WARRANTY AND NON0WARRANTY ) ON THE ROAD ZEPPELIN SEAT.    *YC",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "603297\t\t19990217\tP-44\t19981005\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tSCREAMIN EAGLE\t9999\tSTRUCTURE:BODY\t\t\tINFORMATION REGARDING IGNITION MODULES AND PERFORMANCE COIL KITS.    *YC"
+   "raw": "603402\t\t19990219\t#48\t19980801\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\t883 HUGGER\t9999\tUNKNOWN OR OTHER\t\t\tSUBJECT ON 833 SPEEDO'S.    *YC",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "603396\t\t19990219\tW-125\t19980715\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1998\tSEATS:FRONT ASSEMBLY:POWER ADJUST\t\t\tPROVIDED INFORMATION ON WARRANTY INFORMATION ON  SEATS WITH RIDER BACKREST.    *YC"
+   "raw": "603420\t\t19990219\t#48\t19980801\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tROAD GLIDE\t9999\tEXTERIOR LIGHTING:HEADLIGHTS\t\t\tINFORMATION ON FLTR HEADLAMP ASSEMBLY.   *YC ",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "603397\t\t19990219\tW-126\t19980715\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tSEATS\t\t\tIMPORTANT INFORMATION ON ( BOTH WARRANTY AND NON0WARRANTY ) ON THE ROAD ZEPPELIN SEAT.    *YC"
+   "raw": "603421\t\t19990219\t48\t19980801\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tFLTR\t9999\tUNKNOWN OR OTHER\t\t\tINFORMATION ON FLTR FAIRING SCREWS.    *YC",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "603401\t\t19990219\t#48\t19980801\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1998\tELECTRICAL SYSTEM:12V/24V/48V BATTERY\t\t\tBRIEF INFORMATION CONCERNING SEALED BATTERIES.    *YC"
+   "raw": "603422\t\t19990219\t#48\t19980801\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tROAD GLIDE\t9999\tPOWER TRAIN\t\t\tAN UPDATED SPEEDO CABLE OFFERED FOR THE ROADGLIDE.   *YC",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "603402\t\t19990219\t#48\t19980801\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\t883 HUGGER\t9999\tUNKNOWN OR OTHER\t\t\tSUBJECT ON 833 SPEEDO'S.    *YC"
+   "raw": "603424\t\t19990222\t48\t19980801\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tPOWER TRAIN\t\t\tBRIEF INFORMATION REGARDING SPEEDOMETER CABLES.   *YC",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "603403\t\t19990219\t#48\t19980801\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1998\tELECTRICAL SYSTEM:IGNITION:SWITCH\t\t\tCONDITIONS WITH THE TANK MOUNTED IGNITION SWITCH.   *YC"
+   "raw": "603425\t\t19990222\t48\t19980801\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tFL\t9999\tSUSPENSION\t\t\tCONDITIONS REGARDING OIL NOTICED IN SUSPENSION AIR LINES.    *YC",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "603404\t\t19990219\t#48\t19980801\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1998\tELECTRICAL SYSTEM:12V/24V/48V BATTERY\t\t\tBRIEF INFORMATION REGARDING BATTERY CHARGERS.    *YC"
+   "raw": "603426\t\t19990222\t48\t19980801\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tUNKNOWN OR OTHER\t\t\tINFORMATION ON THE POLICY ADJUSTMENT REQUEST FORM.    *TT",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "603405\t\t19990219\t#48\t19980801\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1998\tELECTRICAL SYSTEM\t\t\tINFORMATION REGARDING S.E. PROGRAMMING MODULE.   *YC "
+   "raw": "603427\t\t19990222\t48\t19980801\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tEQUIPMENT\t\t\tINFORMATION ON TOOL TIPS.   *YC",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "603406\t\t19990219\t#48\t19980801\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1998\tPOWER TRAIN:AUTOMATIC TRANSMISSION\t\t\tPROCEDURES REGARDING TWIN TRANSMISSION COVERS.    *YC"
+   "raw": "604121\t\t20000620\t590\t19971007\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tFLHRC\t9999\tUNKNOWN OR OTHER\t\t\tBULLETIN REGARDING GENUINE MOTOR PARTS AND MOTOR ACCESSORIES.   *TT",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "603407\t\t19990219\t#48\t19980801\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1998\tENGINE AND ENGINE COOLING:ENGINE\t\t\tBRIEF INFORMATION REGARDING THE ROCKER BOX HEAD GASKETS.   *YC"
+   "raw": "604123\t\t20000620\t596\t19971112\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tFLSTC\t9999\tPOWER TRAIN\t\t\tBULLETIN  REGARDING MINI-TACHOMETER INSTALLATION PROCEDURES.    *AK",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "603408\t\t19990219\t#48\t19980801\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1998\tENGINE AND ENGINE COOLING:ENGINE\t\t\tCRANKCASE INFORMATION.    *YC"
+   "raw": "604126\t\t20000620\t578\t19970509\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tWHEELS:LUGS/NUTS/BOLTS/STUDS\t\t\tBULLETIN REGARDING 9/16\" HEX BOLT COVER KITS.   *TT",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "603409\t\t19990219\t#48\t19980801\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1998\tELECTRICAL SYSTEM:IGNITION:SWITCH\t\t\tBRIEF INFORMATION ON 091 RECALL.    *YC"
+   "raw": "604127\t\t20000620\t576\t19970327\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tENGINE AND ENGINE COOLING:EXHAUST SYSTEM\t\t\tSUBJECT ON SOFTAIL ACCESSORY EXHAUST SYSTEMS.   *TT",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "603410\t\t19990219\t#48\t19980801\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1998\tPOWER TRAIN:CLUTCH ASSEMBLY\t\t\tCONCERNS WITH STARTER CLUTCH FAILURE.   *YC"
+   "raw": "604213\t\t20000620\tP45\t19981116\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tFXDWG\t9999\tVISIBILITY:WINDSHIELD\t\t\tINFORMATION ON MOUNTING DETACHABLE SUPERSPORT WINDSHIELD KITS ( PART NO. 57965-97 ).   *AK",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "603411\t\t19990219\t#48\t19980801\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1998\tELECTRICAL SYSTEM\t\t\tSHORT TIP ON SHORT CIRCUITS.   *YC"
+   "raw": "604467\t\t20000619\t942\t19980417\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tSUSPENSION:REAR\t\t\tSUBJECT REGARDING SOFTAIL REAR SWING ARM AXLE COVER (PN #48056-97).    *AK",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "603412\t\t19990219\t#48\t19980801\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1998\tSTRUCTURE:BODY\t\t\tSUBJECT REGARDING HISTORIC CODE 56.   *YC"
+   "raw": "607356\t\t19990921\tM1080\t19990517\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tPOWER TRAIN:CLUTCH ASSEMBLY\t\t\tHARLEY DAVIDSON HAS LEARNED THAT COMPRESSION OF THE CLUTCH INSPECTION COVER O-RING ON SOME VEHICLES WITH 1998 AND EARLIER EVOLUTION ENGINES CAN LEAD TO DISTORTION OF THE COVER RESULTING IN LEAKAGE OF THE PRIMARY CHAINCASE LUBRICANT.   *TT",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "603413\t\t19990219\t#48\t19980801\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1998\tELECTRICAL SYSTEM\t\t\tMORE ON DIAGNOSTICS.    *YC"
+   "raw": "609075\t\t19991208\t50\t19990601\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tENGINE AND ENGINE COOLING:ENGINE\t\t\tINFORMATION ON THE FLY WHEEL PINION RACE PROGRAM.       *TT",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "603414\t\t19990219\t#48\t19980801\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1998\tVEHICLE SPEED CONTROL\t\t\tINFORMATION PERTAINING TO CRUISE CONTROL KITS.   *YC"
+   "raw": "609076\t\t19991208\t50\t19990601\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tUNKNOWN OR OTHER\t\t\tBRIEF INFORMATION ANNOUNCING THE SHOVELHEAD NO-LEAD HEAD EXCHANGE IS DISCONTINUED.       *TT",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "603415\t\t19990219\t#48\t19980801\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tROAD KING\t1997\tEXTERIOR LIGHTING\t\t\tCONDITIONS WITH ROAD KING LIGHTING.   *YC"
+   "raw": "609077\t\t19991208\t50\t19990601\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tENGINE AND ENGINE COOLING:ENGINE\t\t\tTWIN CAM LIFTER IS NOISY UNTIL THE HYDRAULIC UNITS COMPLETELY REFILL WITH OIL .      *TT",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "603415\t\t19990219\t#48\t19980801\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tROAD KING\t1998\tEXTERIOR LIGHTING\t\t\tCONDITIONS WITH ROAD KING LIGHTING.   *YC"
+   "raw": "609078\t\t19991208\t50\t19990601\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tFLHT\t9999\tENGINE AND ENGINE COOLING:ENGINE\t\t\tTWIN CAM OIL PRESSURE SENDER: WHEN INSTALLING USER 90 DEGREE CROWS FOOT WRENCH..       *TT",
+   "years": [
+    "9999",
+    "1999"
+   ]
   },
   {
-   "raw": "603416\t\t19990219\t#48\t19980801\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1998\tSTRUCTURE:BODY\t\t\tSOME VEHICLES EXPERIENCING FRONT END SQUEAK."
+   "raw": "609079\t\t19991208\t50\t19990601\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tUNKNOWN OR OTHER\t\t\tINFORMATION ON INSTALLING OLDER SIDECARS.      *TT",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "603417\t\t19990219\t#48\t19980801\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1998\tENGINE AND ENGINE COOLING:ENGINE\t\t\tSUBJECT REGARDING FASTENER CHANGE.   *YC"
+   "raw": "609091\t\t19991213\t50\t19990601\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tEXTERIOR LIGHTING\t\t\tBRIEF INFORMATION REGARDING THE HEADLAMP AND PASSING LAMP BEZEL.    *TT",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "603418\t\t19990219\t#48\t19980801\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1998\tSTRUCTURE:BODY\t\t\tEXTRA PARTS.   *YC"
+   "raw": "609093\t\t19991213\t50\t19990601\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tUNKNOWN OR OTHER\t\t\tBRIEF INFORMATION PERTAINING TO WARRANTY POLICIES AND PROCEDURES MANUAL.   *TT",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "603419\t\t19990219\t#48\t19980801\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1998\tSTRUCTURE:BODY\t\t\tA QUANTITY OF SADDLEBAG HINGES PRODUCED BY THE SUPPLIER WERE IMPROPERLY FOUND.   *YC"
+   "raw": "609094\t\t19991213\t50\t19990601\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tVEHICLE SPEED CONTROL:CRUISE CONTROL\t\t\tTECH TIP INFORMATION ON SETTING IDLE SPEEDS ON FUEL INJECTED VEHICLES.       *TT",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "603420\t\t19990219\t#48\t19980801\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tROAD GLIDE\t9999\tEXTERIOR LIGHTING:HEADLIGHTS\t\t\tINFORMATION ON FLTR HEADLAMP ASSEMBLY.   *YC "
+   "raw": "609095\t\t19991213\t50\t19990601\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tENGINE AND ENGINE COOLING:EXHAUST SYSTEM\t\t\tSUBJECT REGARDING THE USE OF OFF ROAD / RACE APPLICATION EXHAUST SYSTEMS ON HARLEY DAVIDSON MOTORCYCLES.      *TT",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "603421\t\t19990219\t48\t19980801\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tFLTR\t9999\tUNKNOWN OR OTHER\t\t\tINFORMATION ON FLTR FAIRING SCREWS.    *YC"
+   "raw": "609096\t\t19991213\t50\t19990601\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tFUEL SYSTEM, GASOLINE:DELIVERY:FUEL PUMP\t\t\tINFORMATION ON NOISY FUEL PUMPS.        *TT",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "603422\t\t19990219\t#48\t19980801\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tROAD GLIDE\t9999\tPOWER TRAIN\t\t\tAN UPDATED SPEEDO CABLE OFFERED FOR THE ROADGLIDE.   *YC"
+   "raw": "609097\t\t19991213\t50\t19990601\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tPOWER TRAIN:CLUTCH ASSEMBLY:PEDAL/HAND LEVER(MOTORCYCLE)\t\t\tBRIEF INFORMATION ON THE CLUTCH INSPECTION COVER QUAD RING.    *TT",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "603424\t\t19990222\t48\t19980801\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tPOWER TRAIN\t\t\tBRIEF INFORMATION REGARDING SPEEDOMETER CABLES.   *YC"
+   "raw": "609098\t\t19991213\t9950\t19990601\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tXL SERIES\t9999\tPOWER TRAIN:MANUAL TRANSMISSION\t\t\tTHIS BULLETIN MENTIONS THAT THERE WAS A CHANGE MADE TO THE SPORTSTER TRANSMISSION DETENT PLATE TO IMPROVE SHIFT QUALITY.        *TT",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "603425\t\t19990222\t48\t19980801\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tFL\t9999\tSUSPENSION\t\t\tCONDITIONS REGARDING OIL NOTICED IN SUSPENSION AIR LINES.    *YC"
+   "raw": "612080\t\t20000605\tM1097\t19991221\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tENGINE AND ENGINE COOLING:ENGINE\t\t\tINFORMATION REGARDING THE NEW REAR CAM ROLLER BEARING ASSEMBLY.    *MJS",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "603426\t\t19990222\t48\t19980801\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tUNKNOWN OR OTHER\t\t\tINFORMATION ON THE POLICY ADJUSTMENT REQUEST FORM.    *TT"
+   "raw": "612082\t\t20000605\tM1091\t19991012\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tENGINE AND ENGINE COOLING\t\t\tINFORMATION REGARDING THE UPDATED INTAKE MANIFOLD SEALS.   *MJS",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "603427\t\t19990222\t48\t19980801\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tEQUIPMENT\t\t\tINFORMATION ON TOOL TIPS.   *YC"
+   "raw": "612083\t\t20000605\tM1096\t19991116\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tFLHT\t9999\tENGINE AND ENGINE COOLING\t\t\tINFORMATION REGARDING MODIFICATION OF THE FLHT FAIRING LOWER FOR INCREASED RIDER COMFORT.    *MJS",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "603428\t\t19990222\t#48\t19980801\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1998\tSTRUCTURE:BODY\t\t\tTECHNICAL TIPS FROM THE FIELD.   *YC"
+   "raw": "612519\t\t20000608\tM1101\t20000425\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tFLTRSEI\t9999\tVEHICLE SPEED CONTROL:CRUISE CONTROL\t\t\tSUBJECT REGARDING IDLE SPEED SETTING PROCEDURE FOR FLTRSEI.        *TT",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "604122\t\t19990414\t591\t19970919\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tXL\t1998\tELECTRICAL SYSTEM:IGNITION\t\t\tSUBJECT ON SCREAMIN' EAGLE IGNITION MODULES & COILS ON SOME VEHICLES.   *TT"
+   "raw": "612520\t\t20000608\tM1101\t20000425\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tFLTRSEI\t9999\tELECTRICAL SYSTEM:WIRING\t\t\tINFORMATION CONTAINING WIRING DIAGRAM FOR FLTRSEI.      *TT",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "607356\t\t19990921\tM1080\t19990517\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tPOWER TRAIN:CLUTCH ASSEMBLY\t\t\tHARLEY DAVIDSON HAS LEARNED THAT COMPRESSION OF THE CLUTCH INSPECTION COVER O-RING ON SOME VEHICLES WITH 1998 AND EARLIER EVOLUTION ENGINES CAN LEAD TO DISTORTION OF THE COVER RESULTING IN LEAKAGE OF THE PRIMARY CHAINCASE LUBRICANT.   *TT"
+   "raw": "613477\t\t20000719\tM1102\t20000519\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tFLTRSEI\t9999\tPOWER TRAIN:CLUTCH ASSEMBLY\t\t\tTHIS BULLETIN IS TO INFORM YOU OF A MODIFIED CLUTCH CABLE ROUTING FOR CERTAIN MODELS.      *TT",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "609075\t\t19991208\t50\t19990601\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tENGINE AND ENGINE COOLING:ENGINE\t\t\tINFORMATION ON THE FLY WHEEL PINION RACE PROGRAM.       *TT"
+   "raw": "614835\t\t20001214\tM1105\t20000810\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tVEHICLE SPEED CONTROL:CRUISE CONTROL\t\t\tIDLE SPEED ADJUSTMENTS FOR ALL MAGNETTI-MARELLI EFI EQUIPPED VEHICLES WITH STOCK ECM CALIBRATIONS.     *TT",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "609076\t\t19991208\t50\t19990601\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tUNKNOWN OR OTHER\t\t\tBRIEF INFORMATION ANNOUNCING THE SHOVELHEAD NO-LEAD HEAD EXCHANGE IS DISCONTINUED.       *TT"
+   "raw": "615936\t\t20010202\tM1073\t19980916\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tEQUIPMENT:MECHANICAL:CARRIER/RACK\t\t\tHARLEY-DAVIDSON HAS BECOME AWARE OF THE POSSIBILITY OF EXCESSIVE RATTLE ASSOCIATED WITH SOME TOUR-PAK EQUIPPED MOTORCYCLES MANUFACTURED BETWEEN JAN 1, 1996 (LATE 1997 MODELS) AND JAN 1, 1997 (EARLY 1998 MODELS).    THE RATTLE IS CAUSED BY EXCESSIVE CLEARANCE BETWEEN LID AND GASEKT.             *TT",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "609077\t\t19991208\t50\t19990601\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tENGINE AND ENGINE COOLING:ENGINE\t\t\tTWIN CAM LIFTER IS NOISY UNTIL THE HYDRAULIC UNITS COMPLETELY REFILL WITH OIL .      *TT"
+   "raw": "619136\t\t20010515\tM1102A\t20010309\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tFLTRSEI\t9999\tPOWER TRAIN:CLUTCH ASSEMBLY:PEDAL/HAND LEVER(MOTORCYCLE)\t\t\tSUBJECT REGARDING CLUTCH CABLE MOUNTING UPDATE.             *TT",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "609078\t\t19991208\t50\t19990601\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tFLHT\t9999\tENGINE AND ENGINE COOLING:ENGINE\t\t\tTWIN CAM OIL PRESSURE SENDER: WHEN INSTALLING USER 90 DEGREE CROWS FOOT WRENCH..       *TT"
+   "raw": "619833\t\t20010702\tM1107\t20010220\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tFLT\t9999\tELECTRICAL SYSTEM\t\t\tSERVICE BULLETIN STATING THAT THE ROUTING OF THE STATOR WIRES AND THE PLACEMENT OF THE STATOR / VOLTAGE REGULATOR CONNECTOR MAY ALLOW PRIMARY CHAINCASE LUBRICANT TO SEEP FROM THE CHAINCASE INTO THE CONNECTOR ON SOME 1999 OR LATER FLT MODEL VEHICLES.              *TT",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "609078\t\t19991208\t50\t19990601\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tFLHR\t1999\tENGINE AND ENGINE COOLING:ENGINE\t\t\tTWIN CAM OIL PRESSURE SENDER: WHEN INSTALLING USER 90 DEGREE CROWS FOOT WRENCH..       *TT"
+   "raw": "620616\t\t20010817\t54\t20010601\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tEQUIPMENT\t\t\tBRIEF INFORMATION REGARDING THE PRIMARY CHAIN TENSION ANCHOR PLATE SCREW.                    *TT",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "609078\t\t19991208\t50\t19990601\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tFLHTC\t1999\tENGINE AND ENGINE COOLING:ENGINE\t\t\tTWIN CAM OIL PRESSURE SENDER: WHEN INSTALLING USER 90 DEGREE CROWS FOOT WRENCH..       *TT"
+   "raw": "620617\t\t20010817\t54\t20010601\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tELECTRICAL SYSTEM:HORN\t\t\tINFORMATION REGARDING NEW TORQUE VALUES FOR OPTIMAL SOUND QUALITY WHEN REPLACING THE HORN ASSEMBLY.                              *TT",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "609078\t\t19991208\t50\t19990601\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tFLHTCUI\t1999\tENGINE AND ENGINE COOLING:ENGINE\t\t\tTWIN CAM OIL PRESSURE SENDER: WHEN INSTALLING USER 90 DEGREE CROWS FOOT WRENCH..       *TT"
+   "raw": "620621\t\t20010817\t54\t20010601\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tENGINE AND ENGINE COOLING:ENGINE:GASOLINE\t\t\tINFORMATION THAT WILL AID IN PERFORMING SPARK DIAGNOSTICS ON EFI SOFTAILS WITH A NO START CONDITION OR MISFIRE.                      *TT",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "609079\t\t19991208\t50\t19990601\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tUNKNOWN OR OTHER\t\t\tINFORMATION ON INSTALLING OLDER SIDECARS.      *TT"
+   "raw": "620627\t\t20010817\t54\t20010601\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tUNKNOWN OR OTHER\t\t\tINFORMATION PERTAINING TO THE INITIAL CARE AUTHORIZATION PROGRAM.                *TT",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "609091\t\t19991213\t50\t19990601\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tEXTERIOR LIGHTING\t\t\tBRIEF INFORMATION REGARDING THE HEADLAMP AND PASSING LAMP BEZEL.    *TT"
+   "raw": "620628\t\t20010817\t54\t20010601\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tUNKNOWN OR OTHER\t\t\tSUBJECT REGARDING WARRANTY RETURN PARTS.                  *TT",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "609092\t\t19991213\t50\t19990602\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t1999\tEQUIPMENT:ELECTRICAL:RADIO/TAPE DECK/CD ETC.\t\t\tINFORMATION REGARDING RADIO AVC ADJUSTMENT ON 1999 VEHICLES SHIPPED AFTER MARCH 15, 1999.        *TT"
+   "raw": "620639\t\t20010820\t54\t20010601\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tEQUIPMENT\t\t\tSUBJECT PERTAINING TO NEW SERVICE REPLACEMENT PARTS.                    *TT",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "609093\t\t19991213\t50\t19990601\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tUNKNOWN OR OTHER\t\t\tBRIEF INFORMATION PERTAINING TO WARRANTY POLICIES AND PROCEDURES MANUAL.   *TT"
+   "raw": "620640\t\t20010820\t54\t20010601\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tENGINE AND ENGINE COOLING:ENGINE:GASOLINE\t\t\tINFORMATION ON ENGINE CASE DAMAGE WHEN USING SILICONE SEALANT.                                  *TT",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "609094\t\t19991213\t50\t19990601\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tVEHICLE SPEED CONTROL:CRUISE CONTROL\t\t\tTECH TIP INFORMATION ON SETTING IDLE SPEEDS ON FUEL INJECTED VEHICLES.       *TT"
+   "raw": "620641\t\t20010820\t54\t20010601\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tENGINE AND ENGINE COOLING:ENGINE\t\t\tSOME TC-88 ENGINES ARE EXPERIENCING OIL IN THE AIR CLEANER WHEN THE VEHICLE IS DRIVEN AT HIGH SPEEDS.    SEE THIS INFORMATION FOR TC-88 OIL PUMP ALIGNMENT.                        *TT",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "609095\t\t19991213\t50\t19990601\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tENGINE AND ENGINE COOLING:EXHAUST SYSTEM\t\t\tSUBJECT REGARDING THE USE OF OFF ROAD / RACE APPLICATION EXHAUST SYSTEMS ON HARLEY DAVIDSON MOTORCYCLES.      *TT"
+   "raw": "620643\t\t20010820\t54\t20010601\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tENGINE AND ENGINE COOLING:ENGINE:GASOLINE\t\t\tSUBJEC REGARDING TC-88 REAR CAM BEARING WARRANTY EXTENSION LETTERS.                       *TT",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "609096\t\t19991213\t50\t19990601\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tFUEL SYSTEM, GASOLINE:DELIVERY:FUEL PUMP\t\t\tINFORMATION ON NOISY FUEL PUMPS.        *TT"
+   "raw": "632461\t\t20020716\tM1120\t20020125\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tUNKNOWN OR OTHER\t\t\tSUBJECT REGARDING V-ROD TECHNICAL LITERATURE UPDATE.         *TT",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "609097\t\t19991213\t50\t19990601\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tPOWER TRAIN:CLUTCH ASSEMBLY:PEDAL/HAND LEVER(MOTORCYCLE)\t\t\tBRIEF INFORMATION ON THE CLUTCH INSPECTION COVER QUAD RING.    *TT"
+   "raw": "632462\t\t20020716\tM1121A\t20020319\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tELECTRICAL SYSTEM:IGNITION:MODULE\t\t\tSUBJECT REGARDING NEW BASE CALIBRATION ECM FOR DELPHI EFI BIG TWINS, THAT IS, 2001 AND LATER FUEL INJECTED SOFTAIL MODELS AND 2002 FUEL INJECTED TOURING MODELS.     *TT",
+   "years": [
+    "9999"
+   ]
   },
   {
-   "raw": "609098\t\t19991213\t9950\t19990601\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tXL SERIES\t9999\tPOWER TRAIN:MANUAL TRANSMISSION\t\t\tTHIS BULLETIN MENTIONS THAT THERE WAS A CHANGE MADE TO THE SPORTSTER TRANSMISSION DETENT PLATE TO IMPROVE SHIFT QUALITY.        *TT"
+   "raw": "632475\t\t20020716\t010402\t20020401\t\tService Bulletin/Repair Instructions\tHARLEY-DAVIDSON\tHARLEY DAVIDSON\t9999\tSTRUCTURE\t\t\tSUBJECT REGARDING HARLEY DAVIDSON TONNEAU PROGRAM.      *TT",
+   "years": [
+    "9999"
+   ]
   }
  ],
  "complaint_counts_by_component": {
-  "ENGINE AND ENGINE COOLING": 10,
-  "SERVICE BRAKES, HYDRAULIC": 9,
-  "FUEL SYSTEM, GASOLINE": 7,
-  "POWER TRAIN": 7,
-  "ELECTRICAL SYSTEM": 5,
-  "VISIBILITY": 5,
-  "EXTERIOR LIGHTING": 4,
-  "SUSPENSION": 3,
-  "WHEELS": 2,
-  "EQUIPMENT": 2,
-  "STEERING": 2,
-  "STRUCTURE": 2,
-  "FUEL SYSTEM, OTHER": 2,
-  "FUEL SYSTEM, GASOLINE,ELECTRICAL SYSTEM,EQUIPMENT": 1
+  "ENGINE AND ENGINE COOLING": 39,
+  "WHEELS": 28,
+  "POWER TRAIN": 23,
+  "FUEL SYSTEM, GASOLINE": 21,
+  "ELECTRICAL SYSTEM": 20,
+  "VISIBILITY": 16,
+  "SUSPENSION": 15,
+  "SERVICE BRAKES, HYDRAULIC": 12,
+  "EXTERIOR LIGHTING": 10,
+  "STRUCTURE": 10,
+  "STEERING": 9,
+  "EQUIPMENT": 7,
+  "ENGINE": 7,
+  "VEHICLE SPEED CONTROL": 6,
+  "UNKNOWN OR OTHER": 6,
+  "SERVICE BRAKES": 6,
+  "TIRES": 3,
+  "FUEL SYSTEM, OTHER": 3,
+  "ENGINE AND ENGINE COOLING,FUEL SYSTEM, GASOLINE": 3,
+  "ELECTRICAL SYSTEM,EXTERIOR LIGHTING": 3,
+  "EXTERIOR LIGHTING,VISIBILITY": 2,
+  "SEATS": 2,
+  "FUEL/PROPULSION SYSTEM": 2,
+  "POWER TRAIN,EXTERIOR LIGHTING": 2,
+  "STEERING,SUSPENSION": 2,
+  "FUEL SYSTEM, GASOLINE,ELECTRICAL SYSTEM,EQUIPMENT": 1,
+  "LATCHES/LOCKS/LINKAGES,UNKNOWN OR OTHER": 1,
+  "ENGINE AND ENGINE COOLING,POWER TRAIN": 1,
+  "FUEL SYSTEM, GASOLINE,ENGINE": 1,
+  "EQUIPMENT ADAPTIVE/MOBILITY": 1,
+  "POWER TRAIN,TIRES,EQUIPMENT": 1,
+  "SERVICE BRAKES, HYDRAULIC,POWER TRAIN": 1,
+  "CHILD SEAT,UNKNOWN OR OTHER": 1,
+  "POWER TRAIN,VISIBILITY": 1,
+  "STEERING,ENGINE AND ENGINE COOLING,STRUCTURE": 1,
+  "WHEELS,EQUIPMENT ADAPTIVE/MOBILITY": 1,
+  "POWER TRAIN,ELECTRICAL SYSTEM": 1,
+  "SERVICE BRAKES, HYDRAULIC,FUEL SYSTEM, GASOLINE": 1,
+  "POWER TRAIN,WHEELS,UNKNOWN OR OTHER": 1,
+  "SUSPENSION,UNKNOWN OR OTHER": 1,
+  "WHEELS,UNKNOWN OR OTHER": 1,
+  "ENGINE AND ENGINE COOLING,POWER TRAIN,SEATS": 1,
+  "STEERING,WHEELS,UNKNOWN OR OTHER": 1,
+  "SUSPENSION,STRUCTURE": 1,
+  "SUSPENSION,STRUCTURE,WHEELS": 1,
+  "STEERING,SUSPENSION,WHEELS": 1,
+  "STEERING,WHEELS": 1
  },
- "complaint_total": 61
+ "complaint_total": 279,
+ "complaint_scope": "models FL/FX/XL/SOFTAIL/SPORTSTER/FXR/DYNA/FLSTF/FLSTC/883/1200 x 1984-2013, deduped by ODI number; model-vocabulary misses remain possible"
 }

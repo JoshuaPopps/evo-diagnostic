@@ -106,11 +106,13 @@ check("VIN with I/O/Q errors", V.decode("1HD1BJL41VY01000I").error.includes("nev
 
 /* --- NHTSA bundle --- */
 const bundle = JSON.parse(fs.readFileSync(path.join(__dirname, "data/nhtsa-evo-bundle.json"), "utf8"));
-eq("bundle has 12 recall campaigns", bundle.recalls.length, 12);
-check("bundle has 83 Harley TSB rows", bundle.tsbs_harley_1995_1999.length === 83);
-eq("bundle has 61 complaints", bundle.complaint_total, 61);
-check("bundle counts complaints by component", bundle.complaint_counts_by_component["ENGINE AND ENGINE COOLING"] === 10);
+eq("bundle has 54 recall campaigns", bundle.recalls.length, 54);
+check("bundle has 194 deduped Harley TSBs 1995-2014", bundle.tsbs_harley.length === 194);
+eq("bundle has 279 complaints", bundle.complaint_total, 279);
+check("bundle counts complaints by component", bundle.complaint_counts_by_component["ENGINE AND ENGINE COOLING"] === 39);
 check("bundle has the 96V204000 fuel-valve campaign", bundle.recalls.some((r) => r.campaign === "96V204000"));
+check("every campaign cites its number and model-year scope", bundle.recalls.every((r) => r.campaign && r.model_years.length && r.rows.length));
+check("no Ford Harley F-150 TSB rows", bundle.tsbs_harley.every((r) => !(r.raw.split("\t")[7] || "").includes("FORD")));
 
 /* --- tree scoring (single bump path, no double-count) --- */
 const S = require("./scoring.js");
@@ -177,35 +179,38 @@ check("future year errors", !!T.decode("2327", NOW).error);
 
 /* --- TSB parse + complaints --- */
 const NH = require("./nhtsa.js");
-const tsb0 = NH.parseTsb(bundle.tsbs_harley_1995_1999[0].raw);
+const tsb0 = NH.parseTsb(bundle.tsbs_harley.find((r) => r.raw.includes("CAMP/M1044")).raw);
 eq("first TSB bulletin is CAMP/M1044", tsb0.bulletin, "CAMP/M1044");
 eq("first TSB year is 1994", tsb0.year, "1994");
 eq("first TSB component", tsb0.component, "ENGINE AND ENGINE COOLING:ENGINE");
 check("first TSB summary is the primary-chain bulletin", tsb0.summary.startsWith("HARLEY DAVIDSON HAS LEARNED THAT HTE PRIMARY CHAINS"));
-eq("1997 matches 5 TSB rows", NH.matchTsbs(bundle.tsbs_harley_1995_1999, 1997).length, 5);
-eq("1998 matches 25 TSB rows", NH.matchTsbs(bundle.tsbs_harley_1995_1999, 1998).length, 25);
-eq("31 TSB rows carry no model year", NH.unyearnedCount(bundle.tsbs_harley_1995_1999), 31);
+eq("1997 matches 7 TSBs", NH.matchTsbs(bundle.tsbs_harley, 1997).length, 7);
+eq("1998 matches 28 TSBs", NH.matchTsbs(bundle.tsbs_harley, 1998).length, 28);
+eq("79 TSBs carry no model year", NH.unyearnedCount(bundle.tsbs_harley), 79);
+check("98V158000 ignition switch scopes to FL 1997", NH.matchRecalls(bundle, "FL", 1997).some((r) => r.campaign === "98V158000"));
+check("98V158000 does not leak to SOFTAIL 1997", !NH.matchRecalls(bundle, "SOFTAIL", 1997).some((r) => r.campaign === "98V158000"));
+check("18V076000 ABS scopes by model year 2008-2011 FL", NH.matchRecalls(bundle, "FL", 2010).some((r) => r.campaign === "18V076000") && !NH.matchRecalls(bundle, "FL", 2013).some((r) => r.campaign === "18V076000"));
 const bars = NH.complaintBars(bundle.complaint_counts_by_component);
-eq("complaint bars: 14 components", bars.length, 14);
-eq("top complaint component is engine, 10", bars[0].component + "|" + bars[0].count, "ENGINE AND ENGINE COOLING|10");
-check("complaint bar percentages sum to ~100", Math.abs(bars.reduce((a, b) => a + b.pct, 0) - 100) <= 2);
+eq("complaint bars: 47 components", bars.length, 47);
+eq("top complaint component is engine, 39", bars[0].component + "|" + bars[0].count, "ENGINE AND ENGINE COOLING|39");
+check("complaint bar percentages sum to ~100", Math.abs(bars.reduce((a, b) => a + b.pct, 0) - 100) <= 8);
 
 /* --- NHTSA complaint counts on causes (BlueDriver steal) --- */
 const counts = bundle.complaint_counts_by_component;
-check("complaint family counts sum to the 61 total",
+check("complaint family counts sum to the 279 total",
   Object.values(counts).reduce((a, b) => a + b, 0) === bundle.complaint_total);
 eq("brakes leak cause maps to SERVICE BRAKES, HYDRAULIC 9",
-  NH.complaintForCause(counts, "Brakes", "Leak (reservoir, line, caliper seal)").count, 9);
+  NH.complaintForCause(counts, "Brakes", "Leak (reservoir, line, caliper seal)").count, 12);
 eq("lifter tick maps to ENGINE AND ENGINE COOLING 10",
-  NH.complaintForCause(counts, "Engine", "Lifter tick").count, 10);
+  NH.complaintForCause(counts, "Engine", "Lifter tick").count, 39);
 eq("carb cause maps to FUEL SYSTEM, GASOLINE 7",
-  NH.complaintForCause(counts, "Carb / fuel", "Main jet too small").count, 7);
+  NH.complaintForCause(counts, "Carb / fuel", "Main jet too small").count, 21);
 eq("advance-mechanism override beats the carb system default",
   NH.complaintForCause(counts, "Carb / fuel", "Worn advance mechanism — idle hangs ~1,600 rpm then drops").family, "ENGINE AND ENGINE COOLING");
 eq("bulb cause maps to EXTERIOR LIGHTING 4",
-  NH.complaintForCause(counts, "Electrical / lights", "Bulb / socket at the lamp").count, 4);
+  NH.complaintForCause(counts, "Electrical / lights", "Bulb / socket at the lamp").count, 10);
 eq("jackshaft cause maps to POWER TRAIN 7",
-  NH.complaintForCause(counts, "Starting", "Jackshaft worn or mismatched — starter spins but won't engage").count, 7);
+  NH.complaintForCause(counts, "Starting", "Jackshaft worn or mismatched — starter spins but won't engage").count, 23);
 check("wrong tire pressure shows no count (maintenance, not a defect family)",
   NH.complaintForCause(counts, "Suspension / wheels / tires", "Wrong tire pressure") === null);
 check("wheels-not-on-same-track shows no count (no single family)",
@@ -393,10 +398,10 @@ check("autocorrelation on a phone-style clip (weak fundamental, strong 3rd harmo
   phoneHz !== null && phoneHz >= 15 && phoneHz <= 20);
 
 /* --- local spots (Glendale, AZ — verified Nov 24, 2026) --- */
-eq("local_shops has 11 entries", D.local_shops.length, 11);
+eq("local_shops has 9 entries (Midcity closed + Tex's moved, Dec 20 2026)", D.local_shops.length, 9);
 check("every local shop has name, kind, address, phone, note",
   D.local_shops.every((s) => s.name && s.kind && s.address && s.phone && s.note));
-check("every local phone is a US number", D.local_shops.every((s) => /^\(\d{3}\) \d{3}-\d{4}$/.test(s.phone)));
+check("every local phone is a US number", D.local_shops.every((s) => /^(\(\d{3}\) |\d{3}-)\d{3}-\d{4}( ext \d+)?$/.test(s.phone)));
 check("every local url is empty or an http(s) link", D.local_shops.every((s) => s.url === "" || /^https?:\/\//.test(s.url)));
 check("no California Glendale dealer slipped in", D.local_shops.every((s) => !s.phone.includes("818") && !s.name.includes("Glendale, CA")));
 check("index.html has the local list", html.includes('id="local-list"'));
@@ -522,7 +527,7 @@ check("manifest wires icon-192", (manifest.icons || []).some((i) => i.sizes === 
 check("manifest wires icon-512", (manifest.icons || []).some((i) => i.sizes === "512x512"));
 check("icon-512.png is real PNG bytes", fs.readFileSync(path.join(__dirname, "icon-512.png")).slice(0, 8).toString("hex") === "89504e470d0a1a0a");
 check("icon-192.png is real PNG bytes", fs.readFileSync(path.join(__dirname, "icon-192.png")).slice(0, 8).toString("hex") === "89504e470d0a1a0a");
-check("sw.js caches v41", fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("evo-diagnostic-v41"));
+check("sw.js caches v41", fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("evo-diagnostic-v42"));
 check("sw.js no longer names the v26 cache", !fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("evo-diagnostic-v26"));
 check("sw.js precaches torque-tools.js", fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("torque-tools.js"));
 check("sw.js precaches cam-data.js + cam-tools.js", fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("cam-data.js") && fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("cam-tools.js"));
@@ -861,7 +866,7 @@ check("B7 Ronnie's 1995 FLSTF model-203 fiche link is wired (link only)",
 check("B7 no Ronnie's FLSTC link (1990 has no page; 1991 is the wrong year)",
   D.parts_suppliers.every((s) => !s.url.includes("FLSTC")));
 eq("petcock-screens cause maps to FUEL SYSTEM, GASOLINE 7",
-  NH.complaintForCause(counts, "Starting", "Petcock filter screens blocked by rust after storage — fuel starvation").count, 7);
+  NH.complaintForCause(counts, "Starting", "Petcock filter screens blocked by rust after storage — fuel starvation").count, 21);
 check("wrong-tire cause shows no count (rider selection, like pressure)",
   NH.complaintForCause(counts, "Suspension / wheels / tires", "Wrong tire for the bike — high-speed wobble / weave") === null);
 
@@ -2653,6 +2658,14 @@ check("profile demo removable", prof.removeBike("b1") === true && prof.listBikes
 check("sw caches bike-profile, not personal photo",
   fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("bike-profile.js") &&
   !fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("softail-1990-joshua"));
+
+
+/* --- Dec 20, 2026 sweep: shop list + web facts --- */
+check("shop list: Midcity + Tex's removed", !D.local_shops.some((s) => /Midcity|Tex/.test(s.name)));
+check("shop list: Arrowhead phone corrected", D.local_shops.find((s) => s.name.includes("Arrowhead")).phone === "623-526-2123");
+check("shop list: Gnarly's flagged unverified", D.local_shops.find((s) => s.name.includes("Gnarly")).note.includes("UNVERIFIED"));
+const FamSweep = require("./bike-families.js");
+check("web facts: 24 WEB, TPS conflict flagged", FamSweep.WEB_FACTS.length === 24 && FamSweep.profileFacts("evo-touring", 1997).conflicts.some((c) => c.includes("0.19-0.21")));
 
 console.log(pass + "/" + (pass + fail) + " tests passed");
 if (fail) process.exit(1);

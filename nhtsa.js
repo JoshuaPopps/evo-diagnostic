@@ -3,7 +3,9 @@
    (verified against the 83-row 1995-1999 chunk):
    [0] NHTSA id | [2] received date | [3] bulletin number | [4] bulletin date |
    [6] document type | [7]/[8] make | [9] model year (or 9999 = not listed) |
-   [10] component | [13] summary. 31 of 83 rows carry no model year. */
+   [10] component | [13] summary. Dec 20, 2026 rebuild: Harley rows
+   1995-2014 deduped by bulletin+summary (194 bulletins), each carrying
+   a `years` array of every model year its duplicate rows named. */
 const ED_NHTSA = (() => {
   function parseTsb(raw) {
     const f = String(raw || "").split("\t");
@@ -17,10 +19,40 @@ const ED_NHTSA = (() => {
   }
   function matchTsbs(rows, year) {
     const y = String(year);
-    return rows.map((r) => parseTsb(r.raw)).filter((t) => t.year === y);
+    return rows.filter((r) => (r.years && r.years.length ? r.years : [parseTsb(r.raw).year]).includes(y))
+      .map((r) => parseTsb(r.raw));
   }
   function unyearnedCount(rows) {
-    return rows.filter((r) => parseTsb(r.raw).year === "9999").length;
+    return rows.filter((r) => {
+      const ys = r.years && r.years.length ? r.years : [parseTsb(r.raw).year];
+      return ys.every((y) => y === "9999" || y === "");
+    }).length;
+  }
+  /* Recall scope is by model year: each campaign carries the affected
+     model/year rows from NHTSA. The lookup select offers families
+     (FL/SOFTAIL/FX/FXR/DYNA/SPORTSTER/XL); familyOf maps a model code
+     to its family so FLSTC answers a SOFTAIL lookup and FLHTC an FL
+     one. Unknown codes match only themselves. */
+  function familyOf(model) {
+    const m = String(model || "").toUpperCase();
+    if (/^XL/.test(m) || m === "883" || m === "1200") return "XL";
+    if (/^(FLST|FXST)/.test(m)) return "SOFTAIL";
+    if (/^FXR/.test(m)) return "FXR";
+    if (/^FXD/.test(m)) return "DYNA";
+    if (/^FL/.test(m)) return "FL";
+    if (/^FX/.test(m)) return "FX";
+    if (/SPORTSTER/.test(m)) return "SPORTSTER";
+    if (/SOFTAIL/.test(m)) return "SOFTAIL";
+    if (/DYNA/.test(m)) return "DYNA";
+    return m;
+  }
+  function matchRecalls(bundle, model, year) {
+    const want = String(model || "").toUpperCase();
+    return (bundle.recalls || []).filter((r) =>
+      (r.rows || []).some((row) => row.year === year &&
+        (String(row.model).toUpperCase() === want || familyOf(row.model) === want ||
+         (want === "SPORTSTER" && familyOf(row.model) === "XL") ||
+         (want === "XL" && familyOf(row.model) === "SPORTSTER"))));
   }
   function complaintBars(counts) {
     const total = Object.values(counts).reduce((a, b) => a + b, 0) || 1;
@@ -101,7 +133,7 @@ const ED_NHTSA = (() => {
   function complaintLabel(hit) {
     return hit.count + " owner complaints filed for this system (NHTSA — " + hit.family + ")";
   }
-  const api = { parseTsb, matchTsbs, unyearnedCount, complaintBars, complaintForCause, complaintLabel, SYSTEM_FAMILY, CAUSE_FAMILY };
+  const api = { parseTsb, matchTsbs, unyearnedCount, complaintBars, complaintForCause, complaintLabel, familyOf, matchRecalls, SYSTEM_FAMILY, CAUSE_FAMILY };
   if (typeof module !== "undefined") module.exports = api;
   return api;
 })();
