@@ -397,14 +397,8 @@ const phoneHz = A.autocorrelate(phoneBuf, 8000);
 check("autocorrelation on a phone-style clip (weak fundamental, strong 3rd harmonic) reads ~17.5 Hz, not ~52 (got " + (phoneHz && phoneHz.toFixed(1)) + ")",
   phoneHz !== null && phoneHz >= 15 && phoneHz <= 20);
 
-/* --- local spots (Glendale, AZ — verified Nov 24, 2026) --- */
-eq("local_shops has 9 entries (Midcity closed + Tex's moved, Dec 20 2026)", D.local_shops.length, 9);
-check("every local shop has name, kind, address, phone, note",
-  D.local_shops.every((s) => s.name && s.kind && s.address && s.phone && s.note));
-check("every local phone is a US number", D.local_shops.every((s) => /^(\(\d{3}\) |\d{3}-)\d{3}-\d{4}( ext \d+)?$/.test(s.phone)));
-check("every local url is empty or an http(s) link", D.local_shops.every((s) => s.url === "" || /^https?:\/\//.test(s.url)));
-check("no California Glendale dealer slipped in", D.local_shops.every((s) => !s.phone.includes("818") && !s.name.includes("Glendale, CA")));
-check("index.html has the local list", html.includes('id="local-list"'));
+/* --- local-spots card removed Dec 31, 2026 (cut-word fix) --- */
+check("local-spots card removed", !html.includes('id="local-list"') && !D.local_shops);
 
 /* --- torque & specs (FSM #99482-98 §2) ---
    Torque values live in the shared parts core; data.js holds only the
@@ -2660,10 +2654,7 @@ check("sw caches bike-profile, not personal photo",
   !fs.readFileSync(path.join(__dirname, "sw.js"), "utf8").includes("softail-1990-joshua"));
 
 
-/* --- Dec 20, 2026 sweep: shop list + web facts --- */
-check("shop list: Midcity + Tex's removed", !D.local_shops.some((s) => /Midcity|Tex/.test(s.name)));
-check("shop list: Arrowhead phone corrected", D.local_shops.find((s) => s.name.includes("Arrowhead")).phone === "623-526-2123");
-check("shop list: Gnarly's flagged unverified", D.local_shops.find((s) => s.name.includes("Gnarly")).note.includes("UNVERIFIED"));
+/* --- Dec 20, 2026 sweep: web facts (shop list removed Dec 31, 2026) --- */
 const FamSweep = require("./bike-families.js");
 check("web facts: 24 WEB, TPS conflict flagged", FamSweep.WEB_FACTS.length === 24 && FamSweep.profileFacts("evo-touring", 1997).conflicts.some((c) => c.includes("0.19-0.21")));
 

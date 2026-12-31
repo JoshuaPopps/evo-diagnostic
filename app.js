@@ -671,12 +671,6 @@
   renderCarbs();
   $("supplier-list").innerHTML = D.parts_suppliers.map((s) =>
     "<p><a href='" + s.url + "'>" + s.name + "</a> — " + s.note + "</p>").join("");
-  $("local-list").innerHTML = D.local_shops.map((s) =>
-    "<div class='ed-cause'><b>" + s.name + "</b> — " + s.kind +
-    "<br>" + s.address +
-    (s.phone ? "<br><a href='tel:" + String(s.phone).replace(/[^0-9]/g, "") + "'>" + s.phone + "</a>" : "") +
-    (s.url ? " · <a href='" + s.url + "'>Website</a>" : "") +
-    "<br><span class='ed-note'>" + s.note + "</span></div>").join("");
 
   /* ---------- "Before you start" safety block (batch 2): one consistent
      block at the top of every guided hands-on card. Generic shop safety
